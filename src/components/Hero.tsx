@@ -78,7 +78,7 @@ export default function Hero() {
 
           <div className="flex flex-wrap items-center justify-center gap-4 lg:justify-start">
             <div className="relative pt-3">
-              <span className="absolute -top-[5px] left-1/2 -translate-x-1/2 rounded-full bg-gold-400 px-3.5 py-0.5 font-display text-xs italic tracking-wide text-espresso-950 shadow-sm">
+              <span className="absolute -top-[6px] left-1/2 -translate-x-1/2 rounded-full bg-gold-400 px-3.5 py-0.5 font-display text-xs italic tracking-wide text-espresso-950 shadow-sm">
                 Order Now
               </span>
               <div className="rounded-2xl border border-cream-200/20 bg-cream-200/10 px-5 py-2 backdrop-blur">
