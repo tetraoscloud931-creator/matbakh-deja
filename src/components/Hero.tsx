@@ -77,27 +77,26 @@ export default function Hero() {
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-4 lg:justify-start">
-            <div className="relative pt-3">
-              <span className="absolute -top-[6px] left-1/2 -translate-x-1/2 rounded-full bg-gold-400 px-3.5 py-0.5 font-display text-xs italic tracking-wide text-espresso-950 shadow-sm">
+            <div className="rounded-2xl border border-cream-200/20 bg-cream-200/10 px-5 py-3 backdrop-blur">
+              <span className="inline-block rounded-full bg-gold-400 px-3.5 py-0.5 font-display text-xs italic tracking-wide text-espresso-950 shadow-sm">
                 Order Now
               </span>
-              <div className="rounded-2xl border border-cream-200/20 bg-cream-200/10 px-5 py-2 backdrop-blur">
-                <div className="flex items-center gap-3">
-                  <a
-                    href={`tel:${PHONE_DISPLAY}`}
-                    dir="ltr"
-                    className="font-display text-lg font-bold tracking-wider text-cream-100 transition hover:text-gold-400 sm:text-2xl"
-                  >
-                    {PHONE_DISPLAY}
-                  </a>
-                  <button
-                    type="button"
-                    onClick={copyPhone}
-                    className="rounded-lg bg-cream-200/15 px-2.5 py-1 text-xs font-bold text-cream-100 transition hover:bg-gold-400/20"
-                  >
-                    {copied ? '✓' : t('copyPhone')}
-                  </button>
-                </div>
+              <div className="my-2.5 h-1 w-full rounded-full bg-gold-400/60" aria-hidden="true" />
+              <div className="flex items-center gap-3">
+                <a
+                  href={`tel:${PHONE_DISPLAY}`}
+                  dir="ltr"
+                  className="font-display text-lg font-bold tracking-wider text-cream-100 transition hover:text-gold-400 sm:text-2xl"
+                >
+                  {PHONE_DISPLAY}
+                </a>
+                <button
+                  type="button"
+                  onClick={copyPhone}
+                  className="rounded-lg bg-cream-200/15 px-2.5 py-1 text-xs font-bold text-cream-100 transition hover:bg-gold-400/20"
+                >
+                  {copied ? '✓' : t('copyPhone')}
+                </button>
               </div>
             </div>
 
