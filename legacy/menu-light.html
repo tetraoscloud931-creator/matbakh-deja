@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مطبخ ديجا | Matbakh Deja — أكل زمان بطعم زمان</title>
+  <meta name="description" content="مطبخ ديجا (Matbakh Deja) — مطبخ منزلي في القاهرة. أكل زمان بطعم زمان من اللحوم البلدي والدجاج الفريش: مشويات، طواجن، مجمدات متبلة، تسويات، وحلويات منزلية." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cairo & Tajawal for Arabic + Playfair Display, Cormorant Garamond & Plus Jakarta Sans for English -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind Palette & Font Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: '#FAF5EE',
+            cream: '#F3E9DC',
+            sand: '#E6D6C3',
+            espresso: '#4A2511',
+            cocoa: '#321709',
+            terracotta: '#B85D3B',
+            clay: '#9E4728',
+            honey: '#C89B5B',
+            olive: '#5E6F4E',
+          },
+          fontFamily: {
+            arabic: ['"Cairo"', '"Tajawal"', 'sans-serif'],
+            serif: ['"Playfair Display"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '"Cairo"', 'sans-serif'],
+          },
+          boxShadow: {
+            'warm': '0 14px 35px -10px rgba(74, 37, 17, 0.12)',
+            'warm-lg': '0 24px 50px -12px rgba(74, 37, 17, 0.18)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF5EE;
+      color: #4A2511;
+      background-image: radial-gradient(rgba(74, 37, 17, 0.04) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    html[dir="rtl"] body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+    }
+
+    html[dir="ltr"] body {
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+    }
+
+    @keyframes floatSteam {
+      0%, 100% {
+        transform: translateY(0px) scaleY(1);
+        opacity: 0.85;
+      }
+      50% {
+        transform: translateY(-3px) scaleY(1.06);
+        opacity: 1;
+      }
+    }
+
+    .steam-wave {
+      animation: floatSteam 3.2s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+
+    .steam-wave-delay {
+      animation: floatSteam 3.2s ease-in-out 1.1s infinite;
+      transform-origin: bottom center;
+    }
+
+    .deja-badge-border {
+      border: 1.5px solid #4A2511;
+      box-shadow: inset 0 0 0 3px #FAF5EE, inset 0 0 0 4.5px rgba(74, 37, 17, 0.35);
+    }
+
+    /* Hide horizontal scrollbar on category pills */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F3E9DC;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #B85D3B;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-terracotta selection:text-parchment overflow-x-hidden">
+
+  <!-- Toast Notification Container (never uses alert()) -->
+  <div id="toast-container" class="fixed bottom-24 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col items-center gap-2 w-11/12 max-w-md"></div>
+
+  <!-- ========================================================= -->
+  <!-- TOP POLICY & QUALITY RIBBON                               -->
+  <!-- ========================================================= -->
+  <div class="bg-espresso text-parchment text-xs sm:text-sm py-2 px-4 border-b border-honey/25">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-center sm:justify-between gap-2 text-center">
+      <div class="flex items-center gap-2 font-medium">
+        <span class="w-2 h-2 rounded-full bg-honey animate-pulse"></span>
+        <span data-i18n="top_quality">جميع منتجاتنا من اللحوم البلدي والدجاج الفريش 100%</span>
+      </div>
+      <div class="flex items-center gap-2 text-honey font-semibold">
+        <span data-i18n="top_booking">الحجز المسبق للطلبات والتسويات قبل الموعد بـ 48 ساعة على الأقل</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- STICKY NAVIGATION BAR                                     -->
+  <!-- ========================================================= -->
+  <header class="sticky top-0 z-40 bg-parchment/95 backdrop-blur-md border-b border-sand/80 transition-all">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-2">
+        
+        <!-- Brand Logo (Custom SVG Steaming Bowl + Bilingual Title) -->
+        <a href="#" class="flex items-center gap-3 group focus:outline-none shrink-0">
+          <div class="w-12 h-12 rounded-2xl bg-cream border border-sand flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+            <svg viewBox="0 0 64 64" class="w-9 h-9 text-espresso" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path class="steam-wave" d="M26 24C24 19 29 15 26 9" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+              <path class="steam-wave-delay" d="M35 23C33 18 38 14 35 8" stroke="#B85D3B" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M12 31C12 41.5 21 48 32 48C43 48 52 41.5 52 31H12Z" fill="currentColor"/>
+              <path d="M16 28.5C23 30.8 41 30.8 48 28.5" stroke="#B85D3B" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M23 51H41" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="block text-base sm:text-lg font-extrabold text-espresso" data-i18n="brand_ar">مطبخ ديجا</span>
+            <span class="block font-serif text-[11px] sm:text-xs font-bold tracking-[0.18em] uppercase text-terracotta">MATBAKH DEJA</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-bold text-espresso/85">
+          <a href="#menu" class="hover:text-terracotta transition-colors" data-i18n="nav_menu">قائمة الأسعار والمنيو</a>
+          <a href="#policies" class="hover:text-terracotta transition-colors" data-i18n="nav_policies">شروط الحجز والتسويات</a>
+          <a href="#story" class="hover:text-terracotta transition-colors" data-i18n="nav_story">حكاية مطبخ ديجا</a>
+          <a href="#socials" class="hover:text-terracotta transition-colors" data-i18n="nav_socials">تيك توك وإنستجرام</a>
+        </nav>
+
+        <!-- Actions: Language Switcher, Order Box & WhatsApp CTA -->
+        <div class="flex items-center gap-2 sm:gap-2.5">
+          <!-- Language Toggle (عربي / EN) -->
+          <button
+            id="lang-toggle-btn"
+            onclick="toggleLanguage()"
+            class="px-3 py-2 rounded-full bg-parchment hover:bg-cream text-espresso border border-espresso/25 text-xs font-extrabold tracking-wide transition-all"
+            aria-label="Switch Language"
+          >
+            EN
+          </button>
+
+          <!-- Order Box Trigger -->
+          <button
+            onclick="toggleOrderDrawer(true)"
+            class="relative inline-flex items-center gap-2 px-3 sm:px-4 py-2.5 rounded-full bg-cream hover:bg-sand/70 text-espresso border border-sand text-xs sm:text-sm font-bold transition-all"
+            aria-label="Open Order Box"
+          >
+            <svg class="w-4 h-4 text-terracotta shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span class="hidden sm:inline" data-i18n="nav_cart">سلة الطلبات</span>
+            <span id="nav-cart-count" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-extrabold rounded-full bg-espresso text-parchment">0</span>
+          </button>
+
+          <!-- Direct WhatsApp CTA -->
+          <a
+            href="https://wa.me/201038856644?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%85%D8%B7%D8%A8%D8%AE%20%D8%AF%D9%8A%D8%AC%D8%A7%D8%8C%20%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%A3%D9%88%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%A3%D9%88%D8%B1%D8%AF%D8%B1."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-2.5 rounded-full bg-espresso hover:bg-cocoa text-parchment text-xs sm:text-sm font-bold shadow-warm transition-all hover:-translate-y-0.5"
+          >
+            <svg class="w-4 h-4 fill-current text-[#25D366] shrink-0" viewBox="0 0 24 24">
+              <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.473 1.332 4.986L2 22l5.188-1.361a9.927 9.927 0 004.843 1.26h.004c5.515 0 9.969-4.454 9.969-9.969A9.93 9.93 0 0019.08 4.91 9.914 9.914 0 0012.031 2zm5.816 14.274c-.246.693-1.432 1.326-1.984 1.408-.508.076-1.15.108-1.855-.116-.428-.136-.977-.318-1.68-.622-2.955-1.276-4.885-4.252-5.033-4.449-.148-.197-1.201-1.598-1.201-3.049 0-1.451.76-2.164 1.03-2.46.27-.295.59-.369.787-.369.197 0 .394.002.566.01.181.009.424-.069.664.506.246.591.836 2.041.91 2.189.074.148.123.32.025.517-.098.197-.148.32-.295.492-.148.172-.311.385-.443.517-.148.148-.302.308-.13.603.172.295.765 1.262 1.643 2.044 1.129 1.007 2.081 1.319 2.376 1.467.295.148.468.123.64-.074.172-.197.738-.861.935-1.156.197-.295.394-.246.664-.148.271.098 1.722.812 2.017.96.295.148.492.222.566.345.074.123.074.713-.172 1.406z"/>
+            </svg>
+            <span data-i18n="nav_order_now">اطلب الآن</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Quick Navigation Strip -->
+    <div class="lg:hidden border-t border-sand/60 bg-cream/70 px-3 py-2 flex items-center justify-around text-xs font-bold text-espresso/85">
+      <a href="#menu" class="py-1 hover:text-terracotta" data-i18n="nav_menu_short">المنيو والأسعار</a>
+      <a href="#policies" class="py-1 hover:text-terracotta" data-i18n="nav_policies_short">شروط الحجز</a>
+      <a href="#story" class="py-1 hover:text-terracotta" data-i18n="nav_story_short">قصتنا</a>
+      <a href="#socials" class="py-1 hover:text-terracotta" data-i18n="nav_socials_short">السوشيال</a>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- HERO SECTION                                              -->
+  <!-- ========================================================= -->
+  <section class="relative pt-10 pb-16 sm:pt-14 sm:pb-20 overflow-hidden">
+    <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-terracotta/10 blur-3xl pointer-events-none"></div>
+    <div class="absolute top-40 -left-24 w-72 h-72 rounded-full bg-olive/10 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- Primary Content Column -->
+        <div class="lg:col-span-7 text-center lg:text-start">
+          <!-- Cairo Homemade Badge -->
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cream border border-sand text-xs sm:text-sm font-bold text-espresso mb-5 shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-olive"></span>
+            <span data-i18n="hero_pill">مطبخ منزلي في القاهرة • لحوم بلدي 100% ودجاج فريش</span>
+          </div>
+
+          <!-- Arabic Hero Headline -->
+          <h1 class="text-3xl sm:text-5xl lg:text-[52px] font-extrabold text-espresso leading-[1.2] tracking-tight mb-3" data-i18n="hero_title">
+            مطبخ ديجا — <span class="text-terracotta">أكل زمان بطعم زمان</span>
+          </h1>
+
+          <!-- Iconic English Signature Emblem ("Made by Mariam. Named for Deja.") -->
+          <div dir="ltr" class="my-4 inline-block lg:block">
+            <p class="font-serif text-xl sm:text-2xl font-bold text-espresso/90">
+              Made by Mariam. <span class="text-terracotta italic">Named for Deja.</span>
+            </p>
+            <div class="flex items-center justify-center lg:justify-start gap-3 mt-1">
+              <span class="h-[1px] w-10 bg-espresso/30"></span>
+              <span class="font-display italic text-base sm:text-lg text-espresso/75">A kitchen with a story.</span>
+              <span class="h-[1px] w-10 bg-espresso/30"></span>
+            </div>
+          </div>
+
+          <p class="text-base sm:text-lg text-espresso/85 max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-7" data-i18n="hero_desc">
+            نُحضّر لكم أشهى الوجبات البيتية والمشويات على الفحم، الطواجن والصواني، المجمدات المتبلة الجاهزة على التسوية، بالإضافة إلى خدمة تسوية البط والرومي والضاني والمحاشي، وأشهى الحلويات المنزلية.
+          </p>
+
+          <!-- Primary & Secondary CTAs -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 mb-8">
+            <a
+              href="#menu"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-espresso hover:bg-cocoa text-parchment font-bold text-base shadow-warm-lg transition-all hover:-translate-y-0.5"
+            >
+              <span data-i18n="hero_cta_menu">تصفح المنيو الكامل والأسعار</span>
+            </a>
+
+            <a
+              href="https://wa.me/201038856644?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%85%D8%B7%D8%A8%D8%AE%20%D8%AF%D9%8A%D8%AC%D8%A7%D8%8C%20%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%A3%D9%88%D8%B1%D8%AF%D8%B1%20%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D9%86%D9%8A%D9%88."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-full bg-cream hover:bg-sand/70 text-espresso border border-espresso/20 font-bold text-base transition-all"
+            >
+              <svg class="w-5 h-5 fill-current text-olive" viewBox="0 0 24 24">
+                <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.473 1.332 4.986L2 22l5.188-1.361a9.927 9.927 0 004.843 1.26h.004c5.515 0 9.969-4.454 9.969-9.969A9.93 9.93 0 0019.08 4.91 9.914 9.914 0 0012.031 2zm5.816 14.274c-.246.693-1.432 1.326-1.984 1.408-.508.076-1.15.108-1.855-.116-.428-.136-.977-.318-1.68-.622-2.955-1.276-4.885-4.252-5.033-4.449-.148-.197-1.201-1.598-1.201-3.049 0-1.451.76-2.164 1.03-2.46.27-.295.59-.369.787-.369.197 0 .394.002.566.01.181.009.424-.069.664.506.246.591.836 2.041.91 2.189.074.148.123.32.025.517-.098.197-.148.32-.295.492-.148.172-.311.385-.443.517-.148.148-.302.308-.13.603.172.295.765 1.262 1.643 2.044 1.129 1.007 2.081 1.319 2.376 1.467.295.148.468.123.64-.074.172-.197.738-.861.935-1.156.197-.295.394-.246.664-.148.271.098 1.722.812 2.017.96.295.148.492.222.566.345.074.123.074.713-.172 1.406z"/>
+              </svg>
+              <span>01038856644</span>
+            </a>
+          </div>
+
+          <!-- Signature Poster Phone Badge + Social Quick Links -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4">
+            <div class="relative pt-3">
+              <span class="absolute top-0 left-1/2 -translate-x-1/2 px-3.5 py-0.5 rounded-full bg-espresso text-parchment font-serif italic text-xs tracking-wide shadow-sm">
+                Order Now
+              </span>
+              <div class="deja-badge-border rounded-2xl bg-parchment px-5 py-2 flex items-center gap-3">
+                <a href="tel:01038856644" dir="ltr" class="font-serif text-xl font-bold tracking-wider text-espresso hover:text-terracotta transition-colors">
+                  01038856644
+                </a>
+                <button
+                  onclick="copyPhoneNumber()"
+                  class="text-xs font-bold px-2.5 py-1 rounded-lg bg-cream hover:bg-sand text-espresso transition-colors"
+                  data-i18n="copy_btn"
+                >
+                  نسخ الرقم
+                </button>
+              </div>
+            </div>
+
+            <!-- Social Pill Links -->
+            <div class="flex items-center gap-2 pt-2">
+              <a
+                href="https://www.instagram.com/matbkhdeja_2000?bqrl=MXhnYWlldXllZDRsbA=="
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-cream hover:bg-sand/80 border border-sand text-xs font-bold text-espresso transition-colors"
+              >
+                <span class="w-2.5 h-2.5 rounded-full bg-terracotta"></span>
+                <span dir="ltr">@matbkhdeja_2000</span>
+              </a>
+              <a
+                href="https://www.tiktok.com/@mariamelsayed5099"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-cream hover:bg-sand/80 border border-sand text-xs font-bold text-espresso transition-colors"
+              >
+                <span class="w-2.5 h-2.5 rounded-full bg-espresso"></span>
+                <span dir="ltr">@mariamelsayed5099</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Secondary Column: Visual Showcase Collage -->
+        <div class="lg:col-span-5">
+          <div class="relative max-w-md mx-auto">
+            <div class="rounded-3xl bg-cream border border-sand p-4 sm:p-5 shadow-warm-lg">
+              <!-- Main Featured Savory & Grill Banner -->
+              <div class="relative rounded-2xl overflow-hidden aspect-[4/3] bg-espresso">
+                <img
+                  src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80"
+                  alt="مشويات وطواجن مطبخ ديجا"
+                  onerror="this.onerror=null;this.src='https://placehold.co/800x600/4A2511/FAF5EE?text=Matbkh+Deja+Home+Kitchen';"
+                  class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-cocoa/90 via-cocoa/25 to-transparent"></div>
+                <div class="absolute top-3 right-3 px-3 py-1 rounded-full bg-parchment/95 text-espresso text-xs font-extrabold shadow-sm" data-i18n="card_badge_baladi">
+                  لحوم بلدي ودجاج فريش
+                </div>
+                <div class="absolute bottom-4 inset-x-4 text-parchment">
+                  <p class="text-xs sm:text-sm text-honey font-bold" data-i18n="card_sub_1">مشويات على الفحم • طواجن • مجمدات متبلة</p>
+                  <h2 class="text-xl sm:text-2xl font-extrabold" data-i18n="card_title_1">أكل بيتي أصيل يشرّف سفرتك</h2>
+                </div>
+              </div>
+
+              <!-- Dual Mini Highlights -->
+              <div class="grid grid-cols-2 gap-3.5 mt-3.5">
+                <div class="rounded-2xl bg-parchment border border-sand/80 p-3 flex flex-col justify-between">
+                  <div class="rounded-xl overflow-hidden aspect-[16/10] mb-2 bg-sand">
+                    <img
+                      src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=80"
+                      alt="Dark Chocolate Brownies & Tiramisu"
+                      onerror="this.onerror=null;this.src='https://placehold.co/600x400/B85D3B/FAF5EE?text=Brownies+%26+Tiramisu';"
+                      class="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div>
+                    <span class="text-[11px] font-bold text-terracotta block" data-i18n="mini_1_tag">حلويات مطبخ ديجا</span>
+                    <h3 class="text-sm font-extrabold text-espresso" data-i18n="mini_1_title">براونيز وتيراميسو</h3>
+                  </div>
+                </div>
+
+                <div class="rounded-2xl bg-espresso text-parchment p-3.5 flex flex-col justify-between">
+                  <span class="inline-block self-start px-2.5 py-0.5 rounded-full bg-terracotta/40 border border-honey/40 text-[11px] font-bold text-honey" data-i18n="mini_2_tag">
+                    خدمة التسويات
+                  </span>
+                  <p class="text-xs sm:text-sm font-bold leading-snug my-1.5" data-i18n="mini_2_title">
+                    تسوية بط، رومي، ضاني، محاشي ومقليات بحجز مسبق 48 ساعة.
+                  </p>
+                  <a href="#policies" class="text-xs font-bold text-honey hover:underline" data-i18n="mini_2_link">
+                    تفاصيل الحجز &larr;
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- ORDERING POLICIES & GUARANTEES BANNER                     -->
+  <!-- ========================================================= -->
+  <section id="policies" class="py-10 bg-cream/85 border-y border-sand">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        
+        <div class="rounded-2xl bg-parchment border border-sand p-4 flex items-start gap-3.5 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-terracotta/15 text-terracotta flex items-center justify-center font-extrabold shrink-0">
+            48h
+          </div>
+          <div>
+            <h3 class="text-sm font-extrabold text-espresso" data-i18n="pol_1_title">الحجز المسبق 48 ساعة</h3>
+            <p class="text-xs text-espresso/80 mt-1 leading-relaxed" data-i18n="pol_1_desc">
+              الطلبات والتسويات بالحجز المسبق على الأقل 48 ساعة لضمان التحضير الطازج.
+            </p>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-parchment border border-sand p-4 flex items-start gap-3.5 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-olive/15 text-olive flex items-center justify-center font-extrabold shrink-0">
+            100%
+          </div>
+          <div>
+            <h3 class="text-sm font-extrabold text-espresso" data-i18n="pol_2_title">لحوم بلدي ودجاج فريش</h3>
+            <p class="text-xs text-espresso/80 mt-1 leading-relaxed" data-i18n="pol_2_desc">
+              جميع منتجاتنا والمجمدات المتبلة من اللحوم البلدي والدجاج الفريش عالي الجودة.
+            </p>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-parchment border border-sand p-4 flex items-start gap-3.5 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-honey/25 text-espresso flex items-center justify-center font-extrabold shrink-0">
+            +
+          </div>
+          <div>
+            <h3 class="text-sm font-extrabold text-espresso" data-i18n="pol_3_title">إضافات الأرز البسمتي</h3>
+            <p class="text-xs text-espresso/80 mt-1 leading-relaxed" data-i18n="pol_3_desc">
+              إمكانية إضافة زبيب ومكسرات على الأرز البسمتي حسب الطلب.
+            </p>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-parchment border border-sand p-4 flex items-start gap-3.5 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-espresso text-parchment flex items-center justify-center font-extrabold shrink-0">
+            ★
+          </div>
+          <div>
+            <h3 class="text-sm font-extrabold text-espresso" data-i18n="pol_4_title">طلبات خاصة وعزومات</h3>
+            <p class="text-xs text-espresso/80 mt-1 leading-relaxed" data-i18n="pol_4_desc">
+              المنيو الأساسي شغال طبيعي، ويمكن الاتفاق على أي طلبات خاصة حتى لو خارج المنيو.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- COMPLETE INTERACTIVE MENU & PRICE LIST                    -->
+  <!-- ========================================================= -->
+  <section id="menu" class="py-14 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-8">
+        <span class="inline-block text-xs font-extrabold tracking-widest uppercase text-terracotta mb-2" data-i18n="menu_eyebrow">
+          قائمة أسعار مطبخ ديجا
+        </span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-espresso" data-i18n="menu_title">
+          المنيو الكامل والأسعار
+        </h2>
+        <p class="text-espresso/80 mt-3 text-sm sm:text-base" data-i18n="menu_subtitle">
+          ابحث بالاسم أو اختر القسم المناسب، أضف أصنافك إلى سلة الطلبات، وأرسل طلبك مباشرة إلى واتساب (01038856644).
+        </p>
+      </div>
+
+      <!-- Search Bar & Quick Stats -->
+      <div class="max-w-2xl mx-auto mb-6">
+        <div class="relative">
+          <input
+            type="text"
+            id="menu-search-input"
+            oninput="handleSearch(this.value)"
+            placeholder="ابحث عن صنف... (مثال: مندي، كفتة، بشاميل، حمام، ورق عنب، براونيز)"
+            class="w-full py-3.5 px-5 pe-12 rounded-2xl bg-parchment border-2 border-sand focus:border-terracotta text-sm sm:text-base text-espresso placeholder:text-espresso/45 shadow-sm focus:outline-none transition-colors"
+          />
+          <button
+            id="clear-search-btn"
+            onclick="clearSearch()"
+            class="hidden absolute top-1/2 -translate-y-1/2 end-3 px-2.5 py-1 rounded-lg bg-cream text-xs font-bold text-espresso hover:bg-sand"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="flex items-center justify-start md:justify-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-8" role="tablist">
+        <button onclick="setCategory('all')" data-cat="all" class="cat-tab active shrink-0 px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-extrabold bg-espresso text-parchment shadow-sm transition-all">
+          <span data-i18n="cat_all">الكل</span> (<span id="count-all">0</span>)
+        </button>
+        <button onclick="setCategory('grills')" data-cat="grills" class="cat-tab shrink-0 px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-cream text-espresso border border-sand hover:bg-sand/70 transition-all">
+          <span data-i18n="cat_grills">الوجبات والمشويات</span> (<span id="count-grills">0</span>)
+        </button>
+        <button onclick="setCategory('casseroles')" data-cat="casseroles" class="cat-tab shrink-0 px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-cream text-espresso border border-sand hover:bg-sand/70 transition-all">
+          <span data-i18n="cat_casseroles">الطواجن والأطباق الرئيسية</span> (<span id="count-casseroles">0</span>)
+        </button>
+        <button onclick="setCategory('frozen')" data-cat="frozen" class="cat-tab shrink-0 px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-cream text-espresso border border-sand hover:bg-sand/70 transition-all">
+          <span data-i18n="cat_frozen">المجمدات والتتبيلات</span> (<span id="count-frozen">0</span>)
+        </button>
+        <button onclick="setCategory('cooking')" data-cat="cooking" class="cat-tab shrink-0 px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-cream text-espresso border border-sand hover:bg-sand/70 transition-all">
+          <span data-i18n="cat_cooking">خدمات التسوية</span> (<span id="count-cooking">0</span>)
+        </button>
+        <button onclick="setCategory('desserts')" data-cat="desserts" class="cat-tab shrink-0 px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-cream text-espresso border border-sand hover:bg-sand/70 transition-all">
+          <span data-i18n="cat_desserts">الحلويات</span> (<span id="count-desserts">0</span>)
+        </button>
+      </div>
+
+      <!-- Dynamic Menu Sections Container -->
+      <div id="menu-sections-container" class="space-y-12">
+        <!-- Rendered by JavaScript -->
+      </div>
+
+      <!-- Custom Special Orders Callout Banner -->
+      <div class="mt-14 rounded-3xl bg-espresso text-parchment p-6 sm:p-8 shadow-warm-lg flex flex-col lg:flex-row items-center justify-between gap-6">
+        <div class="text-center lg:text-start">
+          <span class="inline-block px-3 py-1 rounded-full bg-terracotta/40 text-honey text-xs font-extrabold mb-2" data-i18n="custom_badge">
+            طلبات خاصة خارج المنيو
+          </span>
+          <h3 class="text-2xl sm:text-3xl font-extrabold" data-i18n="custom_title">
+            عندك عزومة أو حابب صنف مخصوص مش موجود في القائمة؟
+          </h3>
+          <p class="text-parchment/85 text-sm sm:text-base mt-2 max-w-2xl" data-i18n="custom_desc">
+            المنيو الأساسي شغال معانا طبيعي، وكمان لو في أي طلبات خاصة أو أصناف عزومات يتم الاتفاق عليها وتنفيذها بكل حب في مطبخ ديجا (بحجز مسبق 48 ساعة).
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row items-center gap-3 w-full lg:w-auto shrink-0">
+          <button
+            onclick="toggleOrderDrawer(true)"
+            class="w-full sm:w-auto px-6 py-3.5 rounded-full bg-honey hover:bg-honey/90 text-cocoa font-extrabold text-sm transition-all shadow-md"
+          >
+            <span data-i18n="review_box_btn">مراجعة سلة الطلبات</span> (<span id="banner-cart-count">0</span>)
+          </button>
+          <a
+            href="https://wa.me/201038856644?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%85%D8%B7%D8%A8%D8%AE%20%D8%AF%D9%8A%D8%AC%D8%A7%D8%8C%20%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%AA%D9%81%D9%82%20%D8%B9%D9%84%D9%89%20%D8%B7%D9%84%D8%A8%20%D8%AE%D8%A7%D8%B5%20%2F%20%D8%B9%D8%B2%D9%88%D9%85%D8%A9."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto text-center px-6 py-3.5 rounded-full bg-parchment/10 hover:bg-parchment/20 border border-parchment/25 text-parchment font-bold text-sm transition-all"
+            data-i18n="custom_wa_btn"
+          >
+            تواصل لطلب خاص على واتساب
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- KITCHEN STORY SECTION                                     -->
+  <!-- ========================================================= -->
+  <section id="story" class="py-16 sm:py-20 bg-cream/75 border-y border-sand/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        
+        <div class="lg:col-span-5">
+          <div class="rounded-3xl overflow-hidden border border-sand shadow-warm bg-parchment p-3">
+            <div class="rounded-2xl overflow-hidden aspect-[4/3]">
+              <img
+                src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=900&q=80"
+                alt="مطبخ ديجا - أكل زمان بطعم زمان"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x600/E6D6C3/4A2511?text=Made+by+Mariam.+Named+for+Deja.';"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div dir="ltr" class="mt-3 rounded-2xl bg-parchment border border-sand p-4 text-center">
+              <p class="font-serif text-xl text-espresso font-bold">
+                "Made by Mariam. Named for Deja."
+              </p>
+              <p class="text-xs text-espresso/75 mt-1">A kitchen with a story • Cairo, Egypt</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <span class="inline-block text-xs font-extrabold tracking-widest uppercase text-terracotta mb-2" data-i18n="story_eyebrow">
+            حكاية مطبخ ديجا
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-espresso leading-tight mb-5" data-i18n="story_title">
+            أكل زمان بطعم زمان.. من قلب بيتنا في القاهرة إلى سفرتك
+          </h2>
+          <div class="space-y-4 text-espresso/85 text-base leading-relaxed">
+            <p data-i18n="story_p1">
+              بدأ <strong>مطبخ ديجا (Matbkh Deja)</strong> بشغف مريم بتقديم الأكل البيتي الأصيل الذي يجمع العائلة على نفس الطعم الدافئ والمضمون.
+            </p>
+            <p data-i18n="story_p2">
+              نلتزم باستخدام اللحوم البلدي 100% والدجاج الفريش يومياً، سواء في الوجبات الجاهزة والمشويات على الفحم، أو الطواجن والصواني، أو المجمدات المتبلة الجاهزة على التسوية، وحتى حلوياتنا المنزلية مثل البراونيز والتيراميسو.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SOCIAL MEDIA SHOWCASE (INSTAGRAM & TIKTOK)                -->
+  <!-- ========================================================= -->
+  <section id="socials" class="py-16 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="inline-block text-xs font-extrabold tracking-widest uppercase text-terracotta mb-2" data-i18n="social_eyebrow">
+          تابعوا كواليس المطبخ
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-espresso" data-i18n="social_title">
+          مطبخ ديجا على إنستجرام وتيك توك
+        </h2>
+        <p class="text-sm sm:text-base text-espresso/80 mt-2" data-i18n="social_sub">
+          شاهدوا تجهيزات العزومات، تتبيلات اللحوم البلدي، ووصفات الحلويات خطوة بخطوة.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Instagram Card -->
+        <a
+          href="https://www.instagram.com/matbkhdeja_2000?bqrl=MXhnYWlldXllZDRsbA=="
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group rounded-3xl bg-cream border border-sand p-6 sm:p-8 shadow-warm hover:-translate-y-1 transition-all flex flex-col justify-between"
+        >
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3.5 py-1 rounded-full bg-terracotta text-parchment text-xs font-extrabold">Instagram</span>
+              <span dir="ltr" class="text-sm font-bold text-espresso/75">@matbkhdeja_2000</span>
+            </div>
+            <h3 class="text-2xl font-extrabold text-espresso mb-2 group-hover:text-terracotta transition-colors" data-i18n="ig_title">
+              صفحة مطبخ ديجا على إنستجرام
+            </h3>
+            <p class="text-sm text-espresso/80 leading-relaxed" data-i18n="ig_desc">
+              تابعوا أحدث صور الصواني، عزومات المشويات، عروض المجمدات المتبلة، وآراء عملائنا في القاهرة.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-sand flex items-center justify-between text-sm font-extrabold text-terracotta">
+            <span data-i18n="ig_cta">زيارة حساب إنستجرام</span>
+            <span>&nearr;</span>
+          </div>
+        </a>
+
+        <!-- TikTok Card -->
+        <a
+          href="https://www.tiktok.com/@mariamelsayed5099"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group rounded-3xl bg-espresso text-parchment border border-espresso p-6 sm:p-8 shadow-warm hover:-translate-y-1 transition-all flex flex-col justify-between"
+        >
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3.5 py-1 rounded-full bg-honey text-cocoa text-xs font-extrabold">TikTok</span>
+              <span dir="ltr" class="text-sm font-bold text-parchment/80">@mariamelsayed5099</span>
+            </div>
+            <h3 class="text-2xl font-extrabold text-parchment mb-2 group-hover:text-honey transition-colors" data-i18n="tt_title">
+              فيديوهات المطبخ والوصفات على تيك توك
+            </h3>
+            <p class="text-sm text-parchment/80 leading-relaxed" data-i18n="tt_desc">
+              فيديوهات تحضير البراونيز بالشوكلاتة الداكنة، طبقات التيراميسو، وتجهيز الطواجن والمحاشي في مطبخ مريم.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-parchment/15 flex items-center justify-between text-sm font-extrabold text-honey">
+            <span data-i18n="tt_cta">متابعة @mariamelsayed5099</span>
+            <span>&nearr;</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- FOOTER                                                    -->
+  <!-- ========================================================= -->
+  <footer class="bg-cocoa text-parchment pt-12 pb-24 sm:pb-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-parchment/15">
+        <div class="md:col-span-5">
+          <h3 class="text-2xl font-extrabold text-parchment">مطبخ ديجا • Matbkh Deja</h3>
+          <p class="text-honey font-bold text-sm mt-1" data-i18n="footer_tagline">أكل زمان بطعم زمان — لحوم بلدي ودجاج فريش</p>
+          <p dir="ltr" class="font-serif italic text-parchment/80 text-base mt-2">Made by Mariam. Named for Deja.</p>
+        </div>
+
+        <div class="md:col-span-4 space-y-2 text-sm text-parchment/85">
+          <p class="font-bold text-parchment" data-i18n="footer_notes_title">ملاحظات الحجز:</p>
+          <p data-i18n="footer_note_1">• الحجز المسبق قبل الموعد بـ 48 ساعة على الأقل.</p>
+          <p data-i18n="footer_note_2">• التوصيل متاح لمناطق القاهرة الكبرى.</p>
+        </div>
+
+        <div class="md:col-span-3 space-y-2.5 text-sm">
+          <a
+            href="https://wa.me/201038856644"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="block p-3 rounded-2xl bg-parchment/10 hover:bg-parchment/15 border border-parchment/15 font-bold text-center"
+          >
+            WhatsApp: <span dir="ltr">01038856644</span>
+          </a>
+          <div class="flex items-center justify-center gap-4 text-xs text-honey font-bold pt-1">
+            <a href="https://www.instagram.com/matbkhdeja_2000?bqrl=MXhnYWlldXllZDRsbA==" target="_blank" rel="noopener noreferrer" class="hover:underline">Instagram</a>
+            <span>&bull;</span>
+            <a href="https://www.tiktok.com/@mariamelsayed5099" target="_blank" rel="noopener noreferrer" class="hover:underline">TikTok</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 text-center text-xs text-parchment/60">
+        &copy; 2026 مطبخ ديجا (Matbkh Deja) — القاهرة، مصر.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- FLOATING MOBILE ORDER BAR                                 -->
+  <!-- ========================================================= -->
+  <div class="fixed bottom-4 inset-x-4 z-30 sm:hidden">
+    <button
+      onclick="toggleOrderDrawer(true)"
+      class="w-full py-3.5 px-5 rounded-full bg-espresso text-parchment shadow-warm-lg border border-honey/40 flex items-center justify-between font-bold text-sm"
+    >
+      <span class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#25D366]"></span>
+        <span data-i18n="mobile_bar_label">سلة طلبات مطبخ ديجا</span>
+      </span>
+      <span class="px-3 py-1 rounded-full bg-honey text-cocoa text-xs font-extrabold">
+        <span id="mobile-cart-count">0</span> &bull; <span id="mobile-cart-total">0 EGP</span>
+      </span>
+    </button>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- INTERACTIVE WHATSAPP ORDER DRAWER                         -->
+  <!-- ========================================================= -->
+  <div id="order-drawer-backdrop" onclick="toggleOrderDrawer(false)" class="fixed inset-0 bg-cocoa/60 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity duration-300"></div>
+
+  <aside
+    id="order-drawer"
+    class="fixed top-0 bottom-0 end-0 w-full max-w-md bg-parchment border-s border-sand shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col"
+    aria-label="Order Drawer"
+  >
+    <!-- Drawer Header -->
+    <div class="p-5 bg-cream border-b border-sand flex items-center justify-between">
+      <div>
+        <span class="text-xs font-extrabold text-terracotta block" data-i18n="drawer_brand">مطبخ ديجا • Matbkh Deja</span>
+        <h3 class="text-xl font-extrabold text-espresso" data-i18n="drawer_title">سلة الطلبات والحجز</h3>
+      </div>
+      <button
+        onclick="toggleOrderDrawer(false)"
+        class="w-10 h-10 rounded-full bg-parchment hover:bg-sand text-espresso flex items-center justify-center font-bold transition-colors"
+        aria-label="Close"
+      >
+        ✕
+      </button>
+    </div>
+
+    <!-- Drawer Scrollable Body -->
+    <div class="flex-1 overflow-y-auto p-5 space-y-5">
+      
+      <!-- 48-Hour Notice Pill inside Drawer -->
+      <div class="rounded-2xl bg-terracotta/10 border border-terracotta/25 p-3 text-xs font-bold text-espresso leading-relaxed" data-i18n="drawer_notice">
+        تنويه: الطلبات والتسويات بالحجز المسبق على الأقل 48 ساعة. جميع منتجاتنا من اللحوم البلدي والدجاج الفريش.
+      </div>
+
+      <!-- Selected Items List -->
+      <div>
+        <div class="flex items-center justify-between mb-3">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-espresso/75" data-i18n="drawer_items_label">الأصناف المختارة</h4>
+          <button onclick="clearCart()" id="clear-cart-btn" class="text-xs font-bold text-terracotta hover:underline hidden" data-i18n="drawer_clear">
+            مسح الكل
+          </button>
+        </div>
+
+        <div id="cart-items-container" class="space-y-2.5">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- Customer & Delivery Details -->
+      <div class="rounded-2xl bg-cream/85 border border-sand p-4 space-y-3">
+        <h4 class="text-base font-extrabold text-espresso" data-i18n="drawer_details_title">بيانات الحجز والتوصيل (القاهرة)</h4>
+
+        <div>
+          <label for="customer-name" class="block text-xs font-bold text-espresso/80 mb-1" data-i18n="field_name">الاسم</label>
+          <input
+            type="text"
+            id="customer-name"
+            placeholder="مثال: أ. محمد / أ. سارة"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-parchment border border-sand text-sm text-espresso focus:outline-none focus:border-terracotta"
+          />
+        </div>
+
+        <div>
+          <label for="cairo-area" class="block text-xs font-bold text-espresso/80 mb-1" data-i18n="field_area">المنطقة في القاهرة</label>
+          <select
+            id="cairo-area"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-parchment border border-sand text-sm text-espresso focus:outline-none focus:border-terracotta"
+          >
+            <option value="مدينة نصر (Nasr City)">مدينة نصر (Nasr City)</option>
+            <option value="مصر الجديدة (Heliopolis)">مصر الجديدة (Heliopolis)</option>
+            <option value="التجمع / القاهرة الجديدة (New Cairo)">التجمع / القاهرة الجديدة (New Cairo)</option>
+            <option value="المعادي (Maadi)">المعادي (Maadi)</option>
+            <option value="الزمالك / الدقي / المهندسين">الزمالك / الدقي / المهندسين</option>
+            <option value="الشيخ زايد / 6 أكتوبر">الشيخ زايد / 6 أكتوبر</option>
+            <option value="منطقة أخرى بالقاهرة">منطقة أخرى بالقاهرة (تُكتب في الملاحظات)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="delivery-date" class="block text-xs font-bold text-espresso/80 mb-1" data-i18n="field_date">موعد الاستلام المطلوب (قبل 48 ساعة على الأقل)</label>
+          <input
+            type="text"
+            id="delivery-date"
+            placeholder="مثال: يوم الجمعة الساعة 3 عصراً"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-parchment border border-sand text-sm text-espresso focus:outline-none focus:border-terracotta"
+          />
+        </div>
+
+        <div>
+          <label for="order-notes" class="block text-xs font-bold text-espresso/80 mb-1" data-i18n="field_notes">ملاحظات أو طلبات خاصة خارج المنيو</label>
+          <textarea
+            id="order-notes"
+            rows="2"
+            placeholder="مثال: إضافة زبيب ومكسرات للأرز البسمتي، أو طلب خاص..."
+            class="w-full px-3.5 py-2 rounded-xl bg-parchment border border-sand text-sm text-espresso focus:outline-none focus:border-terracotta"
+          ></textarea>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Drawer Footer -->
+    <div class="p-5 bg-cream border-t border-sand space-y-3">
+      <div class="flex items-center justify-between">
+        <span class="text-sm font-bold text-espresso/80" data-i18n="drawer_subtotal">إجمالي الأصناف المبدئي</span>
+        <span id="cart-subtotal" class="text-2xl font-extrabold text-espresso">0 جنيه</span>
+      </div>
+      <p id="quote-note" class="text-[11px] text-espresso/70 hidden" data-i18n="drawer_quote_note">
+        *توجد أصناف (حسب الطلب) سيتم تأكيد سعرها معك عبر واتساب.
+      </p>
+
+      <button
+        onclick="sendWhatsAppOrder()"
+        class="w-full py-4 px-6 rounded-full bg-espresso hover:bg-cocoa text-parchment font-extrabold text-sm sm:text-base shadow-warm-lg flex items-center justify-center gap-2.5 transition-all"
+      >
+        <svg class="w-5 h-5 fill-current text-[#25D366]" viewBox="0 0 24 24">
+          <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.473 1.332 4.986L2 22l5.188-1.361a9.927 9.927 0 004.843 1.26h.004c5.515 0 9.969-4.454 9.969-9.969A9.93 9.93 0 0019.08 4.91 9.914 9.914 0 0012.031 2zm5.816 14.274c-.246.693-1.432 1.326-1.984 1.408-.508.076-1.15.108-1.855-.116-.428-.136-.977-.318-1.68-.622-2.955-1.276-4.885-4.252-5.033-4.449-.148-.197-1.201-1.598-1.201-3.049 0-1.451.76-2.164 1.03-2.46.27-.295.59-.369.787-.369.197 0 .394.002.566.01.181.009.424-.069.664.506.246.591.836 2.041.91 2.189.074.148.123.32.025.517-.098.197-.148.32-.295.492-.148.172-.311.385-.443.517-.148.148-.302.308-.13.603.172.295.765 1.262 1.643 2.044 1.129 1.007 2.081 1.319 2.376 1.467.295.148.468.123.64-.074.172-.197.738-.861.935-1.156.197-.295.394-.246.664-.148.271.098 1.722.812 2.017.96.295.148.492.222.566.345.074.123.074.713-.172 1.406z"/>
+        </svg>
+        <span data-i18n="drawer_send_btn">إرسال الطلب عبر واتساب (01038856644)</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT DATA & INTERACTIVE LOGIC                       -->
+  <!-- ========================================================= -->
+  <script>
+    // Complete Menu Data (All 53 Authentic Items & Exact EGP Prices)
+    const CATEGORIES = [
+      {
+        id: 'grills',
+        arTitle: 'الوجبات الجاهزة والمشويات',
+        enTitle: 'Ready Meals & Charcoal Grills',
+        arDesc: 'وجبات مشبعة ومشويات متبلة على أصولها — جاهزة للتقديم الساخن.',
+        enDesc: 'Hearty individual meals, charcoal grills, and family platters.'
+      },
+      {
+        id: 'casseroles',
+        arTitle: 'الطواجن والصواني والأطباق الرئيسية',
+        enTitle: 'Casseroles, Baked Trays & Main Dishes',
+        arDesc: 'طواجن وصواني بيتي وأطباق رئيسية مطهوة بالكامل من اللحوم البلدي والدجاج الفريش.',
+        enDesc: 'Fully cooked homemade casseroles, stuffed pastries, and main dishes.'
+      },
+      {
+        id: 'frozen',
+        arTitle: 'المجمدات والتتبيلات الجاهزة',
+        enTitle: 'Frozen & Marinated Ready-to-Cook',
+        arDesc: 'جميع منتجاتنا من اللحوم البلدي والدجاج الفريش متبلة ومجهزة على التسوية مباشرة.',
+        enDesc: '100% local Baladi meats and fresh chicken, pre-marinated and ready to cook.'
+      },
+      {
+        id: 'cooking',
+        arTitle: 'خدمات التسوية (تسويات)',
+        enTitle: 'Professional Home Cooking Services',
+        arDesc: 'نستلم منك ونقوم بالتسوية الاحترافية بحجز مسبق 48 ساعة على الأقل.',
+        enDesc: 'Expert roasting & cooking services with at least 48 hours advance booking.'
+      },
+      {
+        id: 'desserts',
+        arTitle: 'الحلويات المنزلية',
+        enTitle: 'Signature Homemade Desserts',
+        arDesc: 'حلويات مطبخ ديجا الشهيرة على تيك توك — تُحضّر طازجة بالطلب.',
+        enDesc: 'Matbkh Deja’s signature TikTok desserts baked fresh to order.'
+      }
+    ];
+
+    const MENU_ITEMS = [
+      // Category 1: الوجبات الجاهزة والمشويات (11 items)
+      { id: 'g1', cat: 'grills', ar: 'وجبة أرز بسمتي + ربع فرخة', en: 'Basmati Rice Meal + Quarter Chicken', price: 110, unitAr: 'وجبة فردية', unitEn: 'Single Meal' },
+      { id: 'g2', cat: 'grills', ar: 'أرز بسمتي + كفتة', en: 'Basmati Rice + Kofta Meal', price: 150, unitAr: 'وجبة فردية', unitEn: 'Single Meal' },
+      { id: 'g3', cat: 'grills', ar: 'نص فرخة مندي + أرز بسمتي', en: 'Half Mandi Chicken + Basmati Rice', price: 270, unitAr: 'وجبة', unitEn: 'Platter' },
+      { id: 'g4', cat: 'grills', ar: 'نص فرخة تكا على الفحم + أرز بسمتي', en: 'Half Charcoal Tikka Chicken + Basmati Rice', price: 270, unitAr: 'وجبة', unitEn: 'Platter' },
+      { id: 'g5', cat: 'grills', ar: 'فرخة مشوية مندي + أرز بسمتي (تكفي 4 أفراد)', en: 'Whole Roasted Mandi Chicken + Basmati Rice (Serves 4)', price: 550, unitAr: 'تكفي 4 أفراد', unitEn: 'Serves 4' },
+      { id: 'g6', cat: 'grills', ar: 'فرخة تكا على الفحم', en: 'Whole Charcoal Tikka Chicken', price: 400, unitAr: 'فرخة كاملة', unitEn: 'Whole Chicken' },
+      { id: 'g7', cat: 'grills', ar: 'كيلو كفتة حاتي مشوية بالفرن', en: '1 Kg Oven-Roasted Hati Kofta', price: 520, unitAr: 'كيلو', unitEn: '1 Kg' },
+      { id: 'g8', cat: 'grills', ar: 'كيلو كفتة حاتي على الفحم', en: '1 Kg Charcoal-Grilled Hati Kofta', price: 640, unitAr: 'كيلو', unitEn: '1 Kg' },
+      { id: 'g9', cat: 'grills', ar: 'رغيف حواوشي + طحينة', en: 'Hawawshi Loaf + Tahini', price: 110, unitAr: 'رغيف', unitEn: '1 Loaf' },
+      { id: 'g10', cat: 'grills', ar: 'كيلو حواوشي مستوي (6 أرغفة)', en: '1 Kg Cooked Hawawshi (6 Loaves)', price: 600, unitAr: '6 أرغفة', unitEn: '6 Loaves' },
+      { id: 'g11', cat: 'grills', ar: 'أرز بسمتي (كيلو)', en: 'Basmati Rice (1 Kg)', price: 220, unitAr: 'كيلو', unitEn: '1 Kg', hasNutsOption: true, noteAr: 'ممكن إضافة زبيب ومكسرات حسب الطلب', noteEn: 'Optional raisins & nuts upon request' },
+
+      // Category 2: الطواجن والصواني والأطباق الرئيسية (13 items)
+      { id: 'c1', cat: 'casseroles', ar: 'طاجن مكرونة بشاميل (فرد واحد)', en: 'Macarona Béchamel Casserole (Single)', price: 120, unitAr: 'فرد واحد', unitEn: '1 Person' },
+      { id: 'c2', cat: 'casseroles', ar: 'طاجن مكرونة بشاميل (يكفي 5 أفراد)', en: 'Macarona Béchamel Casserole (Serves 5)', price: 500, unitAr: 'يكفي 5 أفراد', unitEn: 'Serves 5' },
+      { id: 'c3', cat: 'casseroles', ar: 'صينية رقاق باللحمة (5–6 أفراد)', en: 'Meat Roqaq Baked Tray (5–6 Persons)', price: 450, unitAr: '5–6 أفراد', unitEn: '5–6 Persons' },
+      { id: 'c4', cat: 'casseroles', ar: 'صينية جلاش باللحمة (5–6 أفراد)', en: 'Meat Goulash Baked Tray (5–6 Persons)', price: 500, unitAr: '5–6 أفراد', unitEn: '5–6 Persons' },
+      { id: 'c5', cat: 'casseroles', ar: 'كيلو كبدة إسكندراني بالخلطة', en: '1 Kg Spiced Alexandrian Liver', price: 650, unitAr: 'كيلو', unitEn: '1 Kg' },
+      { id: 'c6', cat: 'casseroles', ar: 'كيلو سجق بالخلطة', en: '1 Kg Spiced Baladi Sausage', price: 620, unitAr: 'كيلو', unitEn: '1 Kg' },
+      { id: 'c7', cat: 'casseroles', ar: 'كيلو شيش طاووق مستوي', en: '1 Kg Cooked Shish Tawook', price: 550, unitAr: 'كيلو', unitEn: '1 Kg' },
+      { id: 'c8', cat: 'casseroles', ar: 'كيلو شاورما فراخ مستوي', en: '1 Kg Cooked Chicken Shawarma', price: 550, unitAr: 'كيلو', unitEn: '1 Kg' },
+      { id: 'c9', cat: 'casseroles', ar: 'كيلو شاورما لحم مستوي', en: '1 Kg Cooked Beef Shawarma', price: 650, unitAr: 'كيلو', unitEn: '1 Kg' },
+      { id: 'c10', cat: 'casseroles', ar: 'كيلو بيكاتا فراخ بالمشروم (يكفي 5 أفراد)', en: '1 Kg Chicken Mushroom Piccata (Serves 5)', price: 550, unitAr: 'يكفي 5 أفراد', unitEn: 'Serves 5' },
+      { id: 'c11', cat: 'casseroles', ar: 'كيلو دجاج سويت أند ساور', en: '1 Kg Sweet & Sour Chicken', price: 550, unitAr: 'كيلو', unitEn: '1 Kg' },
+      { id: 'c12', cat: 'casseroles', ar: 'كيلو كباب حلة لحمة', en: '1 Kg Beef Kebab Halla', price: 650, unitAr: 'كيلو', unitEn: '1 Kg' },
+      { id: 'c13', cat: 'casseroles', ar: 'كيلو داوود باشا مستوي', en: '1 Kg Cooked Dawood Basha Meatballs', price: 670, unitAr: 'كيلو', unitEn: '1 Kg' },
+
+      // Category 3: المجمدات والتتبيلات الجاهزة (26 items)
+      { id: 'f1', cat: 'frozen', ar: 'فرخة متبلة بلدي للسلق', en: 'Marinated Baladi Chicken for Boiling', price: 380, unitAr: 'فرخة بلدي', unitEn: 'Whole Baladi' },
+      { id: 'f2', cat: 'frozen', ar: 'فرخة متبلة للشوي مندي', en: 'Marinated Chicken for Mandi Roasting', price: 300, unitAr: 'فرخة', unitEn: 'Whole Chicken' },
+      { id: 'f3', cat: 'frozen', ar: 'بانيه متبل للشوي', en: 'Marinated Chicken Pane for Grilling', price: 360, unitAr: 'كيلو', unitEn: '1 Kg' },
+      { id: 'f4', cat: 'frozen', ar: 'بانيه متبل للقلي', en: 'Seasoned Chicken Pane for Frying', price: 380, unitAr: 'كيلو', unitEn: '1 Kg' },
+      { id: 'f5', cat: 'frozen', ar: 'وراك متبلة للشوي', en: 'Marinated Chicken Thighs for Grilling', price: 180, unitAr: 'كيلو', unitEn: '1 Kg' },
+      { id: 'f6', cat: 'frozen', ar: 'دبابيس متبلة شوي', en: 'Marinated Chicken Drumsticks for Grilling', price: 200, unitAr: 'كيلو', unitEn: '1 Kg' },
+      { id: 'f7', cat: 'frozen', ar: 'شاورما دجاج متبلة', en: 'Marinated Raw Chicken Shawarma', price: 400, unitAr: 'كيلو', unitEn: '1 Kg' },
+      { id: 'f8', cat: 'frozen', ar: 'شاورما لحم متبلة', en: 'Marinated Raw Beef Shawarma', price: 580, unitAr: 'كيلو', unitEn: '1 Kg' },
+      { id: 'f9', cat: 'frozen', ar: 'شيش طاووق وراك متبل', en: 'Marinated Thighs Shish Tawook', price: 380, unitAr: 'كيلو', unitEn: '1 Kg' },
+      { id: 'f10', cat: 'frozen', ar: '2 حمام محشي جامبو', en: '2 Jumbo Stuffed Pigeons', price: 450, unitAr: 'جوز حمام جامبو', unitEn: '2 Jumbo Pigeons' },
+      { id: 'f11', cat: 'frozen', ar: 'برجر لحمة بلدي', en: 'Baladi Beef Burgers', price: 460, unitAr: 'كيلو', unitEn: '1 Kg' },
+      { id: 'f12', cat: 'frozen', ar: 'برجر دجاج', en: 'Fresh Chicken Burgers', price: 400, unitAr: 'كيلو', unitEn: '1 Kg' },
+      { id: 'f13', cat: 'frozen', ar: 'كفتة حاتي بلدي', en: 'Baladi Hati Kofta (Ready to Grill)', price: 460, unitAr: 'كيلو', unitEn: '1 Kg' },
+      { id: 'f14', cat: 'frozen', ar: 'كفتة دجاج', en: 'Chicken Kofta (Ready to Grill)', price: 400, unitAr: 'كيلو', unitEn: '1 Kg' },
+      { id: 'f15', cat: 'frozen', ar: 'كفتة داوود باشا', en: 'Dawood Basha Meatballs (Ready to Cook)', price: 500, unitAr: 'كيلو', unitEn: '1 Kg' },
+      { id: 'f16', cat: 'frozen', ar: 'سجق بقري بلدي', en: 'Baladi Beef Sausage', price: 460, unitAr: 'كيلو', unitEn: '1 Kg' },
+      { id: 'f17', cat: 'frozen', ar: 'حواوشي بلدي', en: 'Baladi Hawawshi (Ready to Bake)', price: 420, unitAr: 'كيلو', unitEn: '1 Kg' },
+      { id: 'f18', cat: 'frozen', ar: 'ممبار', en: 'Stuffed Mombar', price: 330, unitAr: 'كيلو', unitEn: '1 Kg' },
+      { id: 'f19', cat: 'frozen', ar: 'كفتة أرز', en: 'Egyptian Rice Kofta', price: 420, unitAr: 'كيلو', unitEn: '1 Kg' },
+      { id: 'f20', cat: 'frozen', ar: 'بفتيك جاهز للقلي', en: 'Breaded Beef Escalope (Ready to Fry)', price: 570, unitAr: 'كيلو', unitEn: '1 Kg' },
+      { id: 'f21', cat: 'frozen', ar: 'سامبوسك جبنة', en: 'Cheese Sambousek', price: 340, unitAr: 'كيلو', unitEn: '1 Kg' },
+      { id: 'f22', cat: 'frozen', ar: 'سامبوسك لحمة', en: 'Minced Beef Sambousek', price: 420, unitAr: 'كيلو', unitEn: '1 Kg' },
+      { id: 'f23', cat: 'frozen', ar: 'كبيبة شامي نصف مقلية', en: 'Half-Fried Syrian Kobeba', price: 440, unitAr: 'كيلو', unitEn: '1 Kg' },
+      { id: 'f24', cat: 'frozen', ar: 'محشي مشكل', en: 'Mixed Stuffed Vegetables (Mahshi)', price: 220, unitAr: 'كيلو', unitEn: '1 Kg' },
+      { id: 'f25', cat: 'frozen', ar: 'محشي كرنب', en: 'Stuffed Cabbage Rolls (Mahshi Kronb)', price: 210, unitAr: 'كيلو', unitEn: '1 Kg' },
+      { id: 'f26', cat: 'frozen', ar: 'محشي ورق عنب', en: 'Stuffed Vine Leaves (Warak Enab)', price: 240, unitAr: 'كيلو', unitEn: '1 Kg' },
+
+      // Category 4: خدمات التسوية (3 items)
+      { id: 's1', cat: 'cooking', ar: 'تسوية بط / رومي / ضاني (بالكيلو)', en: 'Roasting Service: Duck / Turkey / Lamb (Per Kg)', price: 100, unitAr: 'بالكيلو', unitEn: 'Per Kg' },
+      { id: 's2', cat: 'cooking', ar: 'تسوية كيلو محشي', en: 'Cooking Service: 1 Kg Mahshi', price: 50, unitAr: 'كيلو', unitEn: '1 Kg' },
+      { id: 's3', cat: 'cooking', ar: 'تسوية كيلو مقليات', en: 'Frying Service: 1 Kg Fried Items', price: 60, unitAr: 'كيلو', unitEn: '1 Kg' },
+
+      // Category 5: الحلويات (2 items)
+      { id: 'd1', cat: 'desserts', ar: 'براونيز الشوكولاتة الداكنة (Dark Chocolate Brownies)', en: 'Dark Chocolate Brownies', price: null, priceLabelAr: 'حسب الطلب / واتساب', priceLabelEn: 'Upon Request / WhatsApp', unitAr: 'بوكس طازج', unitEn: 'Fresh Box' },
+      { id: 'd2', cat: 'desserts', ar: 'تيراميسو كلاسيك (Classic Tiramisu)', en: 'Classic Espresso Tiramisu', price: null, priceLabelAr: 'حسب الطلب / واتساب', priceLabelEn: 'Upon Request / WhatsApp', unitAr: 'طاجن / قوالب', unitEn: 'Tray / Cups' }
+    ];
+
+    // Translations Dictionary
+    const I18N = {
+      ar: {
+        top_quality: 'جميع منتجاتنا من اللحوم البلدي والدجاج الفريش 100%',
+        top_booking: 'الحجز المسبق للطلبات والتسويات قبل الموعد بـ 48 ساعة على الأقل',
+        brand_ar: 'مطبخ ديجا',
+        nav_menu: 'قائمة الأسعار والمنيو',
+        nav_policies: 'شروط الحجز والتسويات',
+        nav_story: 'حكاية مطبخ ديجا',
+        nav_socials: 'تيك توك وإنستجرام',
+        nav_cart: 'سلة الطلبات',
+        nav_order_now: 'اطلب الآن',
+        nav_menu_short: 'المنيو',
+        nav_policies_short: 'شروط الحجز',
+        nav_story_short: 'قصتنا',
+        nav_socials_short: 'السوشيال',
+        hero_pill: 'مطبخ منزلي في القاهرة • لحوم بلدي 100% ودجاج فريش',
+        hero_title: 'مطبخ ديجا — <span class="text-terracotta">أكل زمان بطعم زمان</span>',
+        hero_desc: 'نُحضّر لكم أشهى الوجبات البيتية والمشويات على الفحم، الطواجن والصواني، المجمدات المتبلة الجاهزة على التسوية، بالإضافة إلى خدمة تسوية البط والرومي والضاني والمحاشي، وأشهى الحلويات المنزلية.',
+        hero_cta_menu: 'تصفح المنيو الكامل والأسعار',
+        copy_btn: 'نسخ الرقم',
+        card_badge_baladi: 'لحوم بلدي ودجاج فريش',
+        card_sub_1: 'مشويات على الفحم • طواجن • مجمدات متبلة',
+        card_title_1: 'أكل بيتي أصيل يشرّف سفرتك',
+        mini_1_tag: 'حلويات مطبخ ديجا',
+        mini_1_title: 'براونيز وتيراميسو',
+        mini_2_tag: 'خدمة التسويات',
+        mini_2_title: 'تسوية بط، رومي، ضاني، محاشي ومقليات بحجز مسبق 48 ساعة.',
+        mini_2_link: 'تفاصيل الحجز ←',
+        pol_1_title: 'الحجز المسبق 48 ساعة',
+        pol_1_desc: 'الطلبات والتسويات بالحجز المسبق على الأقل 48 ساعة لضمان التحضير الطازج.',
+        pol_2_title: 'لحوم بلدي ودجاج فريش',
+        pol_2_desc: 'جميع منتجاتنا والمجمدات المتبلة من اللحوم البلدي والدجاج الفريش عالي الجودة.',
+        pol_3_title: 'إضافات الأرز البسمتي',
+        pol_3_desc: 'إمكانية إضافة زبيب ومكسرات على الأرز البسمتي حسب الطلب.',
+        pol_4_title: 'طلبات خاصة وعزومات',
+        pol_4_desc: 'المنيو الأساسي شغال طبيعي، ويمكن الاتفاق على أي طلبات خاصة حتى لو خارج المنيو.',
+        menu_eyebrow: 'قائمة أسعار مطبخ ديجا',
+        menu_title: 'المنيو الكامل والأسعار',
+        menu_subtitle: 'ابحث بالاسم أو اختر القسم المناسب، أضف أصنافك إلى سلة الطلبات، وأرسل طلبك مباشرة إلى واتساب (01038856644).',
+        search_placeholder: 'ابحث عن صنف... (مثال: مندي، كفتة، بشاميل، حمام، ورق عنب، براونيز)',
+        cat_all: 'الكل',
+        cat_grills: 'الوجبات والمشويات',
+        cat_casseroles: 'الطواجن والأطباق الرئيسية',
+        cat_frozen: 'المجمدات والتتبيلات',
+        cat_cooking: 'خدمات التسوية',
+        cat_desserts: 'الحلويات',
+        add_btn: '+ أضف للطلب',
+        nuts_opt_label: 'إضافة زبيب ومكسرات',
+        currency: 'جنيه',
+        custom_badge: 'طلبات خاصة خارج المنيو',
+        custom_title: 'عندك عزومة أو حابب صنف مخصوص مش موجود في القائمة؟',
+        custom_desc: 'المنيو الأساسي شغال معانا طبيعي، وكمان لو في أي طلبات خاصة أو أصناف عزومات يتم الاتفاق عليها وتنفيذها بكل حب في مطبخ ديجا (بحجز مسبق 48 ساعة).',
+        review_box_btn: 'مراجعة سلة الطلبات',
+        custom_wa_btn: 'تواصل لطلب خاص على واتساب',
+        story_eyebrow: 'حكاية مطبخ ديجا',
+        story_title: 'أكل زمان بطعم زمان.. من قلب بيتنا في القاهرة إلى سفرتك',
+        story_p1: 'بدأ <strong>مطبخ ديجا (Matbkh Deja)</strong> بشغف مريم بتقديم الأكل البيتي الأصيل الذي يجمع العائلة على نفس الطعم الدافئ والمضمون.',
+        story_p2: 'نلتزم باستخدام اللحوم البلدي 100% والدجاج الفريش يومياً، سواء في الوجبات الجاهزة والمشويات على الفحم، أو الطواجن والصواني، أو المجمدات المتبلة الجاهزة على التسوية، وحتى حلوياتنا المنزلية مثل البراونيز والتيراميسو.',
+        social_eyebrow: 'تابعوا كواليس المطبخ',
+        social_title: 'مطبخ ديجا على إنستجرام وتيك توك',
+        social_sub: 'شاهدوا تجهيزات العزومات، تتبيلات اللحوم البلدي، ووصفات الحلويات خطوة بخطوة.',
+        ig_title: 'صفحة مطبخ ديجا على إنستجرام',
+        ig_desc: 'تابعوا أحدث صور الصواني، عزومات المشويات، عروض المجمدات المتبلة، وآراء عملائنا في القاهرة.',
+        ig_cta: 'زيارة حساب إنستجرام',
+        tt_title: 'فيديوهات المطبخ والوصفات على تيك توك',
+        tt_desc: 'فيديوهات تحضير البراونيز بالشوكلاتة الداكنة، طبقات التيراميسو، وتجهيز الطواجن والمحاشي في مطبخ مريم.',
+        tt_cta: 'متابعة @mariamelsayed5099',
+        footer_tagline: 'أكل زمان بطعم زمان — لحوم بلدي ودجاج فريش',
+        footer_notes_title: 'ملاحظات الحجز:',
+        footer_note_1: '• الحجز المسبق قبل الموعد بـ 48 ساعة على الأقل.',
+        footer_note_2: '• التوصيل متاح لمناطق القاهرة الكبرى.',
+        mobile_bar_label: 'سلة طلبات مطبخ ديجا',
+        drawer_brand: 'مطبخ ديجا • Matbkh Deja',
+        drawer_title: 'سلة الطلبات والحجز',
+        drawer_notice: 'تنويه: الطلبات والتسويات بالحجز المسبق على الأقل 48 ساعة. جميع منتجاتنا من اللحوم البلدي والدجاج الفريش.',
+        drawer_items_label: 'الأصناف المختارة',
+        drawer_clear: 'مسح الكل',
+        drawer_details_title: 'بيانات الحجز والتوصيل (القاهرة)',
+        field_name: 'الاسم',
+        field_area: 'المنطقة في القاهرة',
+        field_date: 'موعد الاستلام المطلوب (قبل 48 ساعة على الأقل)',
+        field_notes: 'ملاحظات أو طلبات خاصة خارج المنيو',
+        drawer_subtotal: 'إجمالي الأصناف المبدئي',
+        drawer_quote_note: '*توجد أصناف (حسب الطلب) سيتم تأكيد سعرها معك عبر واتساب.',
+        drawer_send_btn: 'إرسال الطلب عبر واتساب (01038856644)',
+        empty_cart_title: 'سلة الطلبات فارغة حالياً',
+        empty_cart_sub: 'أضف الوجبات، الطواجن، المجمدات، أو الحلويات من القائمة لبدء الحجز.',
+        empty_cart_btn: 'تصفح المنيو',
+        no_results: 'لا توجد أصناف مطابقة لبحثك. جرب كلمة أخرى أو تواصل معنا لطلب خاص!'
+      },
+      en: {
+        top_quality: '100% Local Baladi Meats & Fresh Chicken in Every Dish',
+        top_booking: 'Advance booking required at least 48 hours in advance',
+        brand_ar: 'Matbkh Deja',
+        nav_menu: 'Menu & Prices',
+        nav_policies: 'Booking & Cooking Info',
+        nav_story: 'Our Story',
+        nav_socials: 'TikTok & Instagram',
+        nav_cart: 'Order Box',
+        nav_order_now: 'Order Now',
+        nav_menu_short: 'Menu',
+        nav_policies_short: 'Booking Info',
+        nav_story_short: 'Our Story',
+        nav_socials_short: 'Socials',
+        hero_pill: 'Cairo Home Kitchen • 100% Baladi Meats & Fresh Chicken',
+        hero_title: 'Matbkh Deja — <span class="text-terracotta">Authentic Homemade Taste</span>',
+        hero_desc: 'From charcoal-grilled meals, Mandi chicken, and traditional Egyptian casseroles to pre-marinated Baladi meats ready to cook, professional roasting services, and homemade desserts.',
+        hero_cta_menu: 'Explore Full Menu & Prices',
+        copy_btn: 'Copy',
+        card_badge_baladi: 'Baladi Meat & Fresh Chicken',
+        card_sub_1: 'Charcoal Grills • Casseroles • Ready-to-Cook',
+        card_title_1: 'Traditional Egyptian Home Cooking',
+        mini_1_tag: 'Matbkh Deja Sweets',
+        mini_1_title: 'Brownies & Tiramisu',
+        mini_2_tag: 'Cooking Services',
+        mini_2_title: 'Roasting duck, turkey, lamb & mahshi with 48h advance notice.',
+        mini_2_link: 'Booking Details →',
+        pol_1_title: '48-Hour Advance Booking',
+        pol_1_desc: 'All orders and cooking services require at least 48 hours advance booking for fresh preparation.',
+        pol_2_title: 'Baladi Meat & Fresh Chicken',
+        pol_2_desc: 'All dishes and marinated frozen packs use 100% local Baladi meats and fresh chicken.',
+        pol_3_title: 'Basmati Rice Add-Ons',
+        pol_3_desc: 'Raisins and roasted nuts can be added to Basmati rice upon request.',
+        pol_4_title: 'Custom & Gathering Orders',
+        pol_4_desc: 'Our main menu runs daily, and custom dishes outside the menu can be arranged.',
+        menu_eyebrow: 'Matbkh Deja Price List',
+        menu_title: 'Complete Menu & Prices',
+        menu_subtitle: 'Search or filter by category, add items to your order box, and send your order directly to WhatsApp (01038856644).',
+        search_placeholder: 'Search dishes... (e.g., Mandi, Kofta, Béchamel, Pigeon, Mahshi, Brownies)',
+        cat_all: 'All Items',
+        cat_grills: 'Meals & Grills',
+        cat_casseroles: 'Casseroles & Mains',
+        cat_frozen: 'Frozen & Marinated',
+        cat_cooking: 'Cooking Services',
+        cat_desserts: 'Desserts',
+        add_btn: '+ Add to Order',
+        nuts_opt_label: 'Add Raisins & Nuts',
+        currency: 'EGP',
+        custom_badge: 'Custom Orders Outside Menu',
+        custom_title: 'Hosting a family gathering or craving a custom dish?',
+        custom_desc: 'Our main menu is always available, and we gladly prepare custom dishes and banquet trays upon agreement (48-hour advance booking).',
+        review_box_btn: 'Review Order Box',
+        custom_wa_btn: 'Request Custom Order on WhatsApp',
+        story_eyebrow: 'Our Kitchen Story',
+        story_title: 'Authentic Egyptian Comfort Food From Our Cairo Home to Yours',
+        story_p1: '<strong>Matbkh Deja (مطبخ ديجا)</strong> began with Mariam’s passion for sharing warm, trustworthy home cooking that brings families together.',
+        story_p2: 'We use 100% local Baladi meats and fresh daily chicken across our charcoal grills, baked trays, ready-to-cook marinated packs, and homemade desserts like Dark Chocolate Brownies and Tiramisu.',
+        social_eyebrow: 'Behind The Kitchen',
+        social_title: 'Follow Matbkh Deja on Instagram & TikTok',
+        social_sub: 'Watch prep clips, Baladi meat marinades, and dessert recipes straight from Mariam’s kitchen.',
+        ig_title: 'Matbkh Deja on Instagram',
+        ig_desc: 'Explore photos of family banquet trays, grills, marinated packs, and customer reviews in Cairo.',
+        ig_cta: 'Visit Instagram Profile',
+        tt_title: 'Kitchen Videos & Recipes on TikTok',
+        tt_desc: 'Watch dark chocolate brownies, tiramisu layering, and homemade casserole prep.',
+        tt_cta: 'Follow @mariamelsayed5099',
+        footer_tagline: 'Authentic Homemade Taste — Baladi Meats & Fresh Chicken',
+        footer_notes_title: 'Booking Notes:',
+        footer_note_1: '• At least 48 hours advance booking required.',
+        footer_note_2: '• Delivery available across Greater Cairo.',
+        mobile_bar_label: 'Matbkh Deja Order Box',
+        drawer_brand: 'Matbkh Deja • مطبخ ديجا',
+        drawer_title: 'Your Order & Booking Box',
+        drawer_notice: 'Note: Orders and cooking services require at least 48 hours advance booking. 100% Baladi meats & fresh chicken.',
+        drawer_items_label: 'Selected Items',
+        drawer_clear: 'Clear All',
+        drawer_details_title: 'Cairo Delivery & Booking Details',
+        field_name: 'Your Name',
+        field_area: 'Cairo District / Area',
+        field_date: 'Preferred Date & Time (At least 48h ahead)',
+        field_notes: 'Notes or Custom Requests Outside Menu',
+        drawer_subtotal: 'Estimated Items Subtotal',
+        drawer_quote_note: '*Items priced "Upon Request" will be confirmed with you on WhatsApp.',
+        drawer_send_btn: 'Send Order via WhatsApp (01038856644)',
+        empty_cart_title: 'Your order box is empty',
+        empty_cart_sub: 'Add meals, casseroles, marinated packs, or desserts from the menu to start.',
+        empty_cart_btn: 'Browse Menu',
+        no_results: 'No dishes matched your search. Try another keyword or message us for custom orders!'
+      }
+    };
+
+    // Application State
+    let currentLang = 'ar';
+    let currentCategory = 'all';
+    let searchQuery = '';
+    // cart: { [itemId]: { qty: number, nuts: boolean } }
+    let cart = {};
+
+    // Toast notification helper (no alert())
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'px-5 py-3 rounded-full bg-espresso text-parchment text-xs sm:text-sm font-bold shadow-warm-lg border border-honey/40 flex items-center gap-2 transition-all duration-300 opacity-0 translate-y-2';
+      el.innerHTML = `<span class="w-2 h-2 rounded-full bg-honey shrink-0"></span><span>${msg}</span>`;
+      container.appendChild(el);
+      requestAnimationFrame(() => el.classList.remove('opacity-0', 'translate-y-2'));
+      setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => el.remove(), 300);
+      }, 2400);
+    }
+
+    // Copy phone number cleanly
+    function copyPhoneNumber() {
+      const temp = document.createElement('input');
+      temp.value = '01038856644';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast(currentLang === 'ar' ? 'تم نسخ رقم واتساب: 01038856644' : 'Copied WhatsApp: 01038856644');
+      } catch (e) {
+        showToast('01038856644');
+      }
+      document.body.removeChild(temp);
+    }
+
+    // Toggle Arabic (RTL) & English (LTR)
+    function toggleLanguage() {
+      currentLang = currentLang === 'ar' ? 'en' : 'ar';
+      const html = document.documentElement;
+      html.setAttribute('lang', currentLang);
+      html.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
+
+      document.getElementById('lang-toggle-btn').textContent = currentLang === 'ar' ? 'EN' : 'عربي';
+
+      // Update search input placeholder
+      const searchInput = document.getElementById('menu-search-input');
+      searchInput.placeholder = I18N[currentLang].search_placeholder;
+
+      // Update all data-i18n elements
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[currentLang][key]) {
+          el.innerHTML = I18N[currentLang][key];
+        }
+      });
+
+      // Adjust drawer slide direction for RTL vs LTR
+      const drawer = document.getElementById('order-drawer');
+      if (drawer.classList.contains('hidden-drawer')) {
+        drawer.style.transform = currentLang === 'ar' ? 'translateX(-100%)' : 'translateX(100%)';
+      }
+
+      renderMenu();
+      updateCartUI();
+    }
+
+    // Category Counts Initialization
+    function updateCategoryCounts() {
+      document.getElementById('count-all').textContent = MENU_ITEMS.length;
+      CATEGORIES.forEach(c => {
+        const count = MENU_ITEMS.filter(i => i.cat === c.id).length;
+        const el = document.getElementById(`count-${c.id}`);
+        if (el) el.textContent = count;
+      });
+    }
+
+    // Category Filter Handler
+    function setCategory(catId) {
+      currentCategory = catId;
+      document.querySelectorAll('.cat-tab').forEach(btn => {
+        const active = btn.getAttribute('data-cat') === catId;
+        btn.className = active
+          ? 'cat-tab active shrink-0 px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-extrabold bg-espresso text-parchment shadow-sm transition-all'
+          : 'cat-tab shrink-0 px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-cream text-espresso border border-sand hover:bg-sand/70 transition-all';
+      });
+      renderMenu();
+    }
+
+    // Search Handler
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      const clearBtn = document.getElementById('clear-search-btn');
+      if (searchQuery.length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      renderMenu();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('menu-search-input');
+      input.value = '';
+      handleSearch('');
+    }
+
+    // Render Menu Items Grouped by Category
+    function renderMenu() {
+      const container = document.getElementById('menu-sections-container');
+      const visibleCategories = currentCategory === 'all'
+        ? CATEGORIES
+        : CATEGORIES.filter(c => c.id === currentCategory);
+
+      let totalRendered = 0;
+
+      const htmlParts = visibleCategories.map(cat => {
+        const items = MENU_ITEMS.filter(item => {
+          if (item.cat !== cat.id) return false;
+          if (!searchQuery) return true;
+          return item.ar.toLowerCase().includes(searchQuery) || item.en.toLowerCase().includes(searchQuery);
+        });
+
+        if (items.length === 0) return '';
+        totalRendered += items.length;
+
+        const catTitle = currentLang === 'ar' ? cat.arTitle : cat.enTitle;
+        const catSubTitle = currentLang === 'ar' ? cat.enTitle : cat.arTitle;
+        const catDesc = currentLang === 'ar' ? cat.arDesc : cat.enDesc;
+
+        const cardsHtml = items.map(item => {
+          const entry = cart[item.id];
+          const qty = entry ? entry.qty : 0;
+          const nutsChecked = entry ? entry.nuts : false;
+
+          const primaryName = currentLang === 'ar' ? item.ar : item.en;
+          const secondaryName = currentLang === 'ar' ? item.en : item.ar;
+          const unitText = currentLang === 'ar' ? item.unitAr : item.unitEn;
+          const priceDisplay = item.price !== null
+            ? `${item.price} <span class="text-xs font-bold">${I18N[currentLang].currency}</span>`
+            : `<span class="text-xs sm:text-sm font-extrabold">${currentLang === 'ar' ? item.priceLabelAr : item.priceLabelEn}</span>`;
+
+          return `
+            <div class="rounded-2xl bg-cream/75 hover:bg-cream border border-sand p-4 sm:p-5 shadow-sm flex flex-col justify-between transition-all">
+              <div>
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-parchment border border-sand text-[11px] font-bold text-espresso/75 mb-1.5">
+                      ${unitText}
+                    </span>
+                    <h4 class="text-base sm:text-lg font-extrabold text-espresso leading-snug">
+                      ${primaryName}
+                    </h4>
+                    <p class="text-xs text-espresso/65 font-medium mt-0.5">
+                      ${secondaryName}
+                    </p>
+                  </div>
+
+                  <div class="shrink-0 px-3 py-1.5 rounded-xl bg-espresso text-honey font-extrabold text-base sm:text-lg text-center">
+                    ${priceDisplay}
+                  </div>
+                </div>
+
+                ${item.hasNutsOption ? `
+                  <div class="mt-3 pt-2.5 border-t border-sand/70">
+                    <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-bold text-terracotta select-none">
+                      <input
+                        type="checkbox"
+                        ${nutsChecked ? 'checked' : ''}
+                        onchange="toggleNutsOption('${item.id}', this.checked)"
+                        class="w-4 h-4 rounded accent-terracotta"
+                      />
+                      <span>${I18N[currentLang].nuts_opt_label}</span>
+                    </label>
+                  </div>
+                ` : ''}
+              </div>
+
+              <!-- Add / Quantity Controls -->
+              <div class="mt-4 pt-3 border-t border-sand/60">
+                ${qty === 0 ? `
+                  <button
+                    onclick="addToCart('${item.id}')"
+                    class="w-full py-2.5 px-4 rounded-xl bg-parchment hover:bg-espresso text-espresso hover:text-parchment border border-espresso/20 font-extrabold text-xs sm:text-sm transition-colors"
+                  >
+                    ${I18N[currentLang].add_btn}
+                  </button>
+                ` : `
+                  <div class="flex items-center justify-between bg-parchment border border-espresso/25 rounded-xl p-1">
+                    <button
+                      onclick="updateQty('${item.id}', -1)"
+                      class="w-8 h-8 rounded-lg bg-cream hover:bg-sand text-espresso font-extrabold text-base flex items-center justify-center"
+                      aria-label="Decrease"
+                    >&minus;</button>
+                    <span class="text-xs sm:text-sm font-extrabold text-espresso">
+                      ${qty} ${currentLang === 'ar' ? 'في السلة' : 'in Box'}
+                    </span>
+                    <button
+                      onclick="updateQty('${item.id}', 1)"
+                      class="w-8 h-8 rounded-lg bg-espresso text-parchment font-extrabold text-base flex items-center justify-center"
+                      aria-label="Increase"
+                    >+</button>
+                  </div>
+                `}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div>
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-3 mb-5 border-b-2 border-sand">
+              <div>
+                <h3 class="text-2xl sm:text-3xl font-extrabold text-espresso">${catTitle}</h3>
+                <p class="text-xs font-bold text-terracotta mt-0.5">${catSubTitle}</p>
+              </div>
+              <p class="text-xs sm:text-sm text-espresso/75">${catDesc}</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+              ${cardsHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (totalRendered === 0) {
+        container.innerHTML = `
+          <div class="rounded-3xl bg-cream border border-sand p-10 text-center">
+            <p class="text-base sm:text-lg font-bold text-espresso mb-3">${I18N[currentLang].no_results}</p>
+            <button onclick="clearSearch()" class="px-5 py-2.5 rounded-full bg-espresso text-parchment text-xs font-extrabold">
+              ${currentLang === 'ar' ? 'عرض كل الأصناف' : 'Show All Items'}
+            </button>
+          </div>
+        `;
+      } else {
+        container.innerHTML = htmlParts;
+      }
+    }
+
+    // Cart Operations
+    function addToCart(itemId) {
+      if (!cart[itemId]) {
+        cart[itemId] = { qty: 1, nuts: false };
+      } else {
+        cart[itemId].qty += 1;
+      }
+      const item = MENU_ITEMS.find(i => i.id === itemId);
+      updateCartUI();
+      renderMenu();
+      if (item) {
+        const name = currentLang === 'ar' ? item.ar : item.en;
+        showToast(currentLang === 'ar' ? `تمت إضافة "${name}" إلى سلة الطلبات` : `Added "${name}" to order box`);
+      }
+    }
+
+    function updateQty(itemId, delta) {
+      if (!cart[itemId]) return;
+      cart[itemId].qty += delta;
+      if (cart[itemId].qty <= 0) {
+        delete cart[itemId];
+      }
+      updateCartUI();
+      renderMenu();
+    }
+
+    function toggleNutsOption(itemId, isChecked) {
+      if (!cart[itemId]) {
+        cart[itemId] = { qty: 1, nuts: isChecked };
+        showToast(currentLang === 'ar' ? 'تمت إضافة الأرز البسمتي بالزبيب والمكسرات' : 'Added Basmati Rice with raisins & nuts');
+      } else {
+        cart[itemId].nuts = isChecked;
+      }
+      updateCartUI();
+      renderMenu();
+    }
+
+    function clearCart() {
+      cart = {};
+      updateCartUI();
+      renderMenu();
+      showToast(currentLang === 'ar' ? 'تم تفريغ سلة الطلبات' : 'Order box cleared');
+    }
+
+    function updateCartUI() {
+      const entries = Object.entries(cart);
+      const totalCount = entries.reduce((sum, [, val]) => sum + val.qty, 0);
+      let subtotal = 0;
+      let hasQuoteItems = false;
+
+      document.getElementById('nav-cart-count').textContent = totalCount;
+      document.getElementById('banner-cart-count').textContent = totalCount;
+      document.getElementById('mobile-cart-count').textContent = totalCount;
+
+      const clearBtn = document.getElementById('clear-cart-btn');
+      const container = document.getElementById('cart-items-container');
+      const quoteNote = document.getElementById('quote-note');
+
+      if (entries.length === 0) {
+        clearBtn.classList.add('hidden');
+        quoteNote.classList.add('hidden');
+        container.innerHTML = `
+          <div class="rounded-2xl bg-cream/70 border border-dashed border-sand p-6 text-center">
+            <p class="text-base font-extrabold text-espresso mb-1">${I18N[currentLang].empty_cart_title}</p>
+            <p class="text-xs text-espresso/75 mb-4">${I18N[currentLang].empty_cart_sub}</p>
+            <button onclick="toggleOrderDrawer(false)" class="px-5 py-2 rounded-full bg-espresso text-parchment text-xs font-extrabold">
+              ${I18N[currentLang].empty_cart_btn}
+            </button>
+          </div>
+        `;
+        const zeroText = `0 ${I18N[currentLang].currency}`;
+        document.getElementById('cart-subtotal').textContent = zeroText;
+        document.getElementById('mobile-cart-total').textContent = zeroText;
+        return;
+      }
+
+      clearBtn.classList.remove('hidden');
+
+      container.innerHTML = entries.map(([id, val]) => {
+        const item = MENU_ITEMS.find(i => i.id === id);
+        if (!item) return '';
+        const name = currentLang === 'ar' ? item.ar : item.en;
+        let priceLine = '';
+
+        if (item.price !== null) {
+          const lineTotal = item.price * val.qty;
+          subtotal += lineTotal;
+          priceLine = `${item.price} × ${val.qty} = <strong class="text-terracotta">${lineTotal} ${I18N[currentLang].currency}</strong>`;
+        } else {
+          hasQuoteItems = true;
+          priceLine = `<strong class="text-terracotta">${currentLang === 'ar' ? item.priceLabelAr : item.priceLabelEn}</strong>`;
+        }
+
+        const nutsBadge = (item.hasNutsOption && val.nuts)
+          ? `<span class="inline-block mt-1 px-2 py-0.5 rounded bg-honey/25 text-[11px] font-bold text-espresso">+ ${currentLang === 'ar' ? 'زبيب ومكسرات' : 'Raisins & Nuts'}</span>`
+          : '';
+
+        return `
+          <div class="rounded-2xl bg-cream border border-sand p-3.5 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <h5 class="text-sm font-extrabold text-espresso leading-snug">${name}</h5>
+              ${nutsBadge}
+              <p class="text-xs text-espresso/75 mt-1">${priceLine}</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0 bg-parchment border border-sand rounded-xl p-1">
+              <button onclick="updateQty('${id}', -1)" class="w-7 h-7 rounded-lg hover:bg-sand text-espresso font-extrabold text-sm flex items-center justify-center">&minus;</button>
+              <span class="text-xs font-extrabold w-5 text-center">${val.qty}</span>
+              <button onclick="updateQty('${id}', 1)" class="w-7 h-7 rounded-lg bg-espresso text-parchment font-extrabold text-sm flex items-center justify-center">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (hasQuoteItems) {
+        quoteNote.classList.remove('hidden');
+      } else {
+        quoteNote.classList.add('hidden');
+      }
+
+      const subtotalText = `${subtotal} ${I18N[currentLang].currency}`;
+      document.getElementById('cart-subtotal').textContent = subtotalText;
+      document.getElementById('mobile-cart-total').textContent = subtotalText;
+    }
+
+    // Slide-Over Drawer Toggle (Supports RTL & LTR)
+    function toggleOrderDrawer(open) {
+      const backdrop = document.getElementById('order-drawer-backdrop');
+      const drawer = document.getElementById('order-drawer');
+
+      if (open) {
+        backdrop.classList.remove('hidden');
+        drawer.classList.remove('hidden-drawer');
+        requestAnimationFrame(() => {
+          backdrop.classList.remove('opacity-0');
+          drawer.style.transform = 'translateX(0)';
+        });
+      } else {
+        backdrop.classList.add('opacity-0');
+        drawer.classList.add('hidden-drawer');
+        drawer.style.transform = currentLang === 'ar' ? 'translateX(-100%)' : 'translateX(100%)';
+        setTimeout(() => backdrop.classList.add('hidden'), 300);
+      }
+    }
+
+    // Build WhatsApp Message & Open Chat with 01038856644
+    function sendWhatsAppOrder() {
+      const entries = Object.entries(cart);
+      if (entries.length === 0) {
+        showToast(currentLang === 'ar' ? 'من فضلك أضف صنفاً واحداً على الأقل للسلة أولاً' : 'Please add at least one item first');
+        return;
+      }
+
+      const name = document.getElementById('customer-name').value.trim();
+      const area = document.getElementById('cairo-area').value;
+      const datePref = document.getElementById('delivery-date').value.trim();
+      const notes = document.getElementById('order-notes').value.trim();
+
+      let subtotal = 0;
+      const lines = entries.map(([id, val]) => {
+        const item = MENU_ITEMS.find(i => i.id === id);
+        if (!item) return '';
+        const nutsText = (item.hasNutsOption && val.nuts) ? ' (+ زبيب ومكسرات)' : '';
+        if (item.price !== null) {
+          const lineTotal = item.price * val.qty;
+          subtotal += lineTotal;
+          return `• ${val.qty}× ${item.ar}${nutsText} — (${lineTotal} جنيه)`;
+        } else {
+          return `• ${val.qty}× ${item.ar}${nutsText} — (حسب الطلب)`;
+        }
+      }).join('\n');
+
+      let msg = `أهلاً مطبخ ديجا (Matbkh Deja) 🤎\nحابب أؤكد حجز الأوردر التالي:\n\n`;
+      msg += `*تفاصيل الطلب:*\n${lines}\n\n`;
+      msg += `*الإجمالي المبدئي:* ${subtotal} جنيه\n`;
+      if (name) msg += `*الاسم:* ${name}\n`;
+      msg += `*المنطقة (القاهرة):* ${area}\n`;
+      if (datePref) msg += `*موعد الاستلام المطلوب:* ${datePref}\n`;
+      if (notes) msg += `*ملاحظات / طلبات خاصة:* ${notes}\n`;
+      msg += `\n(حجز مسبق قبل الموعد بـ 48 ساعة)`;
+
+      const url = `https://wa.me/201038856644?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    // Initialize on Page Load
+    window.addEventListener('DOMContentLoaded', () => {
+      const drawer = document.getElementById('order-drawer');
+      drawer.classList.add('hidden-drawer');
+      drawer.style.transform = 'translateX(-100%)';
+
+      updateCategoryCounts();
+      renderMenu();
+      updateCartUI();
+    });
+  </script>
+</body>
+</html>
