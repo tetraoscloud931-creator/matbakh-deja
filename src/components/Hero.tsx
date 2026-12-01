@@ -3,7 +3,7 @@ import { INSTAGRAM_URL, PHONE_DISPLAY, TIKTOK_URL } from '../data/constants';
 import { translate } from '../data/i18n';
 import { copyText } from '../lib/clipboard';
 import { useApp } from '../state/useApp';
-import { ArrowIcon, WhatsAppIcon } from './Icons';
+import { ArrowIcon, InstagramIcon, TikTokIcon, WhatsAppIcon } from './Icons';
 
 const MAIN_IMAGE =
   'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80';
@@ -78,7 +78,7 @@ export default function Hero() {
 
           <div className="flex flex-wrap items-center justify-center gap-4 lg:justify-start">
             <div className="relative pt-3">
-              <span className="absolute -top-0.5 left-1/2 -translate-x-1/2 rounded-full bg-gold-400 px-3.5 py-0.5 font-display text-xs italic tracking-wide text-espresso-950 shadow-sm">
+              <span className="absolute -top-[5px] left-1/2 -translate-x-1/2 rounded-full bg-gold-400 px-3.5 py-0.5 font-display text-xs italic tracking-wide text-espresso-950 shadow-sm">
                 Order Now
               </span>
               <div className="rounded-2xl border border-cream-200/20 bg-cream-200/10 px-5 py-2 backdrop-blur">
@@ -103,22 +103,24 @@ export default function Hero() {
 
             <div className="flex items-center gap-2 pt-2">
               <a
-                href={INSTAGRAM_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-2xl border border-cream-200/20 bg-cream-200/10 px-4 py-2.5 text-xs font-bold text-cream-100 transition hover:border-gold-400/40"
-              >
-                <span className="h-2.5 w-2.5 rounded-full bg-gold-400" />
-                <span dir="ltr">@matbkhdeja_2000</span>
-              </a>
-              <a
                 href={TIKTOK_URL}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={lang === 'ar' ? 'تيك توك' : 'TikTok'}
                 className="inline-flex items-center gap-2 rounded-2xl border border-cream-200/20 bg-cream-200/10 px-4 py-2.5 text-xs font-bold text-cream-100 transition hover:border-gold-400/40"
               >
-                <span className="h-2.5 w-2.5 rounded-full bg-cream-300" />
+                <TikTokIcon className="h-4 w-4 text-gold-300" />
                 <span dir="ltr">@mariamelsayed5099</span>
+              </a>
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={lang === 'ar' ? 'انستجرام' : 'Instagram'}
+                className="inline-flex items-center gap-2 rounded-2xl border border-cream-200/20 bg-cream-200/10 px-4 py-2.5 text-xs font-bold text-cream-100 transition hover:border-gold-400/40"
+              >
+                <InstagramIcon className="h-4 w-4 text-gold-300" />
+                <span dir="ltr">@matbkhdeja_2000</span>
               </a>
             </div>
           </div>
