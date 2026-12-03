@@ -12,7 +12,6 @@ import Hero from './components/Hero';
 import MenuSection from './components/MenuSection';
 import OrderDrawer from './components/OrderDrawer';
 import PinModal from './components/PinModal';
-import SocialSection from './components/SocialSection';
 import StoryStrip from './components/StoryStrip';
 import Toasts from './components/Toasts';
 import Dashboard from './components/admin/Dashboard';
@@ -111,7 +110,6 @@ export default function App() {
               <BookingSection />
               <FeastsSection />
               <CalculatorSection />
-              <SocialSection />
               <CheckoutSection />
             </main>
             <Footer onSecretTap={openPin} />

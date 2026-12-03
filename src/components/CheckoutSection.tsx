@@ -83,7 +83,7 @@ export default function CheckoutSection() {
                 <span
                   className={`flex h-4 w-4 items-center justify-center rounded-full text-[9px] ${
                     state === 'done'
-                      ? 'bg-emerald-500 text-espresso-950'
+                      ? 'bg-emerald-500 text-cream-50'
                       : state === 'current'
                         ? 'bg-gold-400 text-espresso-950'
                         : 'bg-cream-200/15 text-cream-100'

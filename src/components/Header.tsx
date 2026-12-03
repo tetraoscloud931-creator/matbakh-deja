@@ -52,7 +52,6 @@ export default function Header({ onOpenFaq, onOpenHome, onToggleLang }: HeaderPr
     { href: '#menu', label: 'navMenu' },
     { href: '#feasts', label: 'navFeasts' },
     { href: '#story', label: 'navStory' },
-    { href: '#social', label: 'navSocials' },
   ];
 
   const cartLines = summary.lines.slice(0, 4);
@@ -166,7 +165,7 @@ export default function Header({ onOpenFaq, onOpenHome, onToggleLang }: HeaderPr
             >
               <CartIcon className="h-5 w-5" />
               {summary.count > 0 && (
-                <span className="absolute -top-1 -end-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-emerald-500 px-1 text-[10px] font-extrabold text-espresso-950">
+                <span className="absolute -top-1 -end-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-emerald-500 px-1 text-[10px] font-extrabold text-cream-50">
                   {summary.count}
                 </span>
               )}

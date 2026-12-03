@@ -123,7 +123,7 @@ export default function MenuItemCard({ item }: { item: MenuItem }) {
               <button
                 type="button"
                 onClick={() => setQty(item.id, inCart + 1)}
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-500 font-bold text-espresso-950"
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-500 font-bold text-cream-50"
                 aria-label={`${t('increaseQty')}: ${localized(lang, item.ar, item.en)}`}
               >
                 <PlusIcon className="h-3.5 w-3.5" />

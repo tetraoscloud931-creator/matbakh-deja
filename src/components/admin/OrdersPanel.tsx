@@ -297,7 +297,7 @@ export default function OrdersPanel() {
                       <button
                         type="button"
                         onClick={() => messageCustomer(order)}
-                        className="inline-flex items-center gap-1 rounded-full bg-emerald-500 px-3 py-1.5 text-[11px] font-extrabold text-espresso-950"
+                        className="inline-flex items-center gap-1 rounded-full bg-emerald-500 px-3 py-1.5 text-[11px] font-extrabold text-cream-50"
                       >
                         <WhatsAppIcon className="h-3.5 w-3.5" />
                         رسالة للعميل

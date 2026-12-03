@@ -54,7 +54,7 @@ export default function FloatingCartBar({ onOpenOrder }: FloatingCartBarProps) {
         <span className="flex min-w-0 items-center gap-1.5 text-xs font-extrabold text-cream-50 sm:gap-2 sm:text-sm">
           <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gold-400 text-espresso-950 sm:h-9 sm:w-9">
             <CartIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-            <span className="absolute -top-1 -end-1 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-emerald-500 px-1 text-[8px] font-extrabold text-espresso-950 sm:h-4 sm:min-w-4 sm:text-[9px]">
+            <span className="absolute -top-1 -end-1 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-emerald-500 px-1 text-[8px] font-extrabold text-cream-50 sm:h-4 sm:min-w-4 sm:text-[9px]">
               {summary.count}
             </span>
           </span>

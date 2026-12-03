@@ -121,7 +121,7 @@ export default function RecurringPanel() {
                 <button
                   type="button"
                   onClick={() => applyPreset(preset.id)}
-                  className="rounded-full bg-emerald-500 px-4 py-1.5 text-xs font-extrabold text-espresso-950"
+                  className="rounded-full bg-emerald-500 px-4 py-1.5 text-xs font-extrabold text-cream-50"
                 >
                   + إرسال للطلبات
                 </button>

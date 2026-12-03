@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import { INSTAGRAM_URL, PHONE_DISPLAY, TIKTOK_URL } from '../data/constants';
 import { translate } from '../data/i18n';
 import { useApp } from '../state/useApp';
-import { InstagramIcon, TikTokIcon } from './Icons';
+import { InstagramIcon, SparkIcon, TikTokIcon } from './Icons';
 
 interface FooterProps {
   onSecretTap: () => void;
@@ -23,67 +23,72 @@ export default function Footer({ onSecretTap }: FooterProps) {
   };
 
   return (
-    <footer className="border-t border-cream-200/10 bg-espresso-950 py-10">
-      <div className="shell grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-        <div>
+    <footer className="border-t border-cream-200/10 bg-espresso-950 py-6 sm:py-8">
+      <div className="shell">
+        <div className="flex flex-col items-center text-center">
           <button
             type="button"
             onClick={handleBrandTap}
-            className="group text-start"
+            className="group inline-flex items-center gap-2 rounded-xl px-2 py-1"
             aria-label="Matbkh Deja"
           >
-            <span className="font-ruqaa text-2xl text-cream-50 transition group-hover:text-gold-300">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full border border-gold-400/30 bg-gold-400/10 text-gold-300 transition group-hover:border-gold-400">
+              <SparkIcon className="h-4 w-4" />
+            </span>
+            <span className="font-ruqaa text-lg text-cream-50 transition group-hover:text-gold-300 sm:text-xl">
               {lang === 'ar' ? 'مطبخ ديجا' : 'Matbkh Deja'}
             </span>
-            <p className="mt-2 max-w-xs text-xs leading-6 text-cream-300/60">
-              {t('footerTagline')}
-            </p>
           </button>
+          <p className="mt-1 max-w-sm text-[10px] leading-5 text-cream-200/80 sm:text-[11px]">
+            {t('footerTagline')}
+          </p>
         </div>
 
-        <div>
-          <h3 className="mb-3 text-xs font-extrabold text-gold-300" dir="ltr">
-            WhatsApp
-          </h3>
-          <a
-            href={`tel:${PHONE_DISPLAY}`}
-            className="text-sm font-bold text-cream-100 hover:text-gold-300"
-            dir="ltr"
-          >
-            <bdi dir="ltr">{PHONE_DISPLAY}</bdi>
-          </a>
+        <div className="mt-3 grid grid-cols-2 gap-2 text-center sm:mt-4 sm:grid-cols-3 sm:gap-3">
+          <div className="rounded-2xl border border-cream-200/10 bg-espresso-900/55 px-3 py-2.5">
+            <p className="text-[10px] font-extrabold text-gold-300" dir="ltr">
+              WhatsApp
+            </p>
+            <a
+              href={`tel:${PHONE_DISPLAY}`}
+              className="mt-0.5 block text-xs font-bold text-cream-100 hover:text-gold-300"
+              dir="ltr"
+            >
+              <bdi dir="ltr">{PHONE_DISPLAY}</bdi>
+            </a>
+          </div>
+
+          <div className="rounded-2xl border border-cream-200/10 bg-espresso-900/55 px-3 py-2.5">
+            <p className="text-[10px] font-extrabold text-gold-300">{t('footerNotesTitle')}</p>
+            <p className="mt-0.5 text-[11px] leading-5 text-cream-200/80">{t('footerNote1')}</p>
+            <p className="text-[11px] leading-5 text-cream-200/80">{t('footerNote2')}</p>
+          </div>
+
+          <div className="col-span-2 flex items-center justify-center gap-2 rounded-2xl border border-cream-200/10 bg-espresso-900/55 px-3 py-2 sm:col-span-1 sm:py-2.5">
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-cream-200/15 text-cream-200 transition hover:border-gold-400 hover:text-gold-300"
+              aria-label="Instagram"
+            >
+              <InstagramIcon className="h-4 w-4" />
+            </a>
+            <a
+              href={TIKTOK_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-cream-200/15 text-cream-200 transition hover:border-gold-400 hover:text-gold-300"
+              aria-label="TikTok"
+            >
+              <TikTokIcon className="h-4 w-4" />
+            </a>
+          </div>
         </div>
 
-        <div>
-          <h3 className="mb-3 text-xs font-extrabold text-gold-300">{t('footerNotesTitle')}</h3>
-          <p className="text-xs leading-6 text-cream-300/60">{t('footerNote1')}</p>
-          <p className="text-xs leading-6 text-cream-300/60">{t('footerNote2')}</p>
+        <div className="mt-3 border-t border-cream-200/10 pt-2.5 text-center text-[10px] leading-5 text-cream-200/70">
+          © {new Date().getFullYear()} {t('rights')}
         </div>
-
-        <div className="flex items-start gap-3 sm:justify-end">
-          <a
-            href={INSTAGRAM_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-cream-200/15 text-cream-200 hover:border-gold-400 hover:text-gold-300"
-            aria-label="Instagram"
-          >
-            <InstagramIcon className="h-4 w-4" />
-          </a>
-          <a
-            href={TIKTOK_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-cream-200/15 text-cream-200 hover:border-gold-400 hover:text-gold-300"
-            aria-label="TikTok"
-          >
-            <TikTokIcon className="h-4 w-4" />
-          </a>
-        </div>
-      </div>
-
-      <div className="shell mt-8 border-t border-cream-200/10 pt-5 text-center text-[11px] text-cream-300/45">
-        © {new Date().getFullYear()} {t('rights')}
       </div>
     </footer>
   );

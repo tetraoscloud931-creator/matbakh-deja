@@ -51,7 +51,7 @@ export default function OrderPreview({ editable = false }: OrderPreviewProps) {
                 <button
                   type="button"
                   onClick={() => setQty(line.id, line.qty + 1)}
-                  className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-500 font-bold text-espresso-950"
+                  className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-500 font-bold text-cream-50"
                   aria-label={`+ ${line.name}`}
                 >
                   +
