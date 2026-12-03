@@ -28,9 +28,9 @@ export default function SettingsPanel() {
 
   const photoErrorMessage = (error: unknown) => {
     const code = error instanceof Error ? error.message : '';
-    if (code === 'TOO_LARGE') return 'الصورة كبيرة أوي — اختاري صورة أقل من 6 ميجا.';
+    if (code === 'TOO_LARGE') return 'الصورة كبيرة أوي — الحد الأقصى 6 ميجا.';
     if (code === 'UNSUPPORTED_TYPE') return 'الصيغة مش مدعومة — JPG أو PNG أو WebP بس.';
-    return 'مش قادرة أقرأ الصورة دي. جرّبي صورة تانية.';
+    return 'الصورة دي مش مقروءة — جرّب صورة تانية.';
   };
 
   const handlePhotoUpload = async (event: ChangeEvent<HTMLInputElement>) => {
@@ -255,7 +255,7 @@ export default function SettingsPanel() {
           <h3 className="font-ruqaa text-2xl text-cream-50">صورة واتساب</h3>
           <p className="mt-1 text-xs leading-6 text-cream-300/60">
             الصورة دي بتظهر جنب رقمك في خانة <bdi dir="ltr">Order Now</bdi> في أول الموقع، علشان
-            الناس تعرف مين اللي بترد عليها.
+            الناس تعرف مين المسؤول عن الرد.
           </p>
         </div>
 
@@ -296,7 +296,7 @@ export default function SettingsPanel() {
 
         <div className="flex flex-wrap items-center gap-2">
           <label className="ghost-btn cursor-pointer">
-            {uploadingPhoto ? 'بجهّز الصورة…' : 'ارفعي صورة من الجهاز'}
+            {uploadingPhoto ? 'بنجهّز الصورة…' : 'رفع صورة من الجهاز'}
             <input
               ref={photoInput}
               type="file"
@@ -336,7 +336,7 @@ export default function SettingsPanel() {
             />
           </label>
           <button type="submit" className="ghost-btn shrink-0">
-            استخدمي الرابط
+            استخدام الرابط
           </button>
         </form>
 

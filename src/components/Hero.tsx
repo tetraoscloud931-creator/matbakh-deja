@@ -52,7 +52,7 @@ export default function Hero() {
             <a
               href={`https://wa.me/201038856644?text=${encodeURIComponent(
                 lang === 'ar'
-                  ? 'أهلاً مطبخ ديجا، حابّ أطلب من المنيو.'
+                  ? 'أهلاً مطبخ ديجا، أطلب من المنيو.'
                   : 'Hi Matbakh Deja, I would like to order from the menu.',
               )}`}
               target="_blank"

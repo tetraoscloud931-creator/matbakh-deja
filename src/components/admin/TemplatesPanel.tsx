@@ -26,7 +26,7 @@ export default function TemplatesPanel() {
       <div>
         <h3 className="font-ruqaa text-2xl text-cream-50">قالب رسالة واتساب</h3>
         <p className="mt-2 text-xs leading-6 text-cream-300/65">
-          اكتبي الصياغة المفضلة واستخدمي المتغيرات دي — هتُستبدل تلقائياً ببيانات العميل والطلب.
+          اكتب الصياغة المفضلة واستخدم المتغيرات دي — هتُستبدل تلقائياً ببيانات العميل والطلب.
         </p>
       </div>
 

@@ -57,7 +57,7 @@ describe('storefront', () => {
 
     renderApp();
 
-    const label = screen.getByText('بتكلّمي مع');
+    const label = screen.getByText('التواصل مع');
     expect(label.parentElement).toHaveTextContent('مريم');
   });
 });

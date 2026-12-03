@@ -52,9 +52,9 @@ export default function MenuEditorPanel() {
 
   const photoErrorMessage = (error: unknown) => {
     const code = error instanceof Error ? error.message : '';
-    if (code === 'TOO_LARGE') return 'الصورة كبيرة أوي — اختاري صورة أقل من 6 ميجا.';
+    if (code === 'TOO_LARGE') return 'الصورة كبيرة أوي — الحد الأقصى 6 ميجا.';
     if (code === 'UNSUPPORTED_TYPE') return 'الصيغة مش مدعومة — JPG أو PNG أو WebP بس.';
-    return 'مش قادرة أقرأ الصورة دي. جرّبي صورة تانية.';
+    return 'الصورة دي مش مقروءة — جرّب صورة تانية.';
   };
 
   const togglePhotoEditor = (itemId: string) => {
@@ -151,8 +151,8 @@ export default function MenuEditorPanel() {
     <div className="space-y-6">
       <section className="flex flex-col gap-4 rounded-2xl border border-cream-200/10 bg-espresso-850 p-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="max-w-xl text-xs leading-6 text-cream-200/75">
-          عدّلي أي سعر أو خلّي الصنف «خلصان»، واضغطي على صورة الصنف لإضافة صورة حقيقية، ثم دوسي «نشر
-          على الموقع». اتركي السعر فارغاً لو السعر على واتساب.
+          يمكن تعديل أي سعر أو تعيين الصنف «خلصان»، وإضافة صورة حقيقية بالضغط على صورة الصنف، ثم
+          النشر على الموقع. السعر الفارغ معناه أن السعر على واتساب.
         </p>
         <button type="button" onClick={publish} className="primary-btn shrink-0">
           ✓ نشر على الموقع
@@ -367,7 +367,7 @@ export default function MenuEditorPanel() {
                         <strong className="text-sm text-cream-50">{item.ar}</strong>
                         <p className="text-[11px] text-cream-300/50">{item.unitAr}</p>
                         <p className="mt-0.5 text-[10px] font-bold text-gold-300/70">
-                          {item.imageUrl ? 'صورة مخصصة للصنف' : 'صورة توضيحية — اضغطي لإضافة صورة'}
+                          {item.imageUrl ? 'صورة مخصصة للصنف' : 'صورة توضيحية — إضافة صورة'}
                         </p>
                       </div>
                       <div className="flex flex-wrap items-center gap-2">
@@ -424,10 +424,10 @@ export default function MenuEditorPanel() {
                               <div className="flex flex-wrap items-center gap-2">
                                 <label className="ghost-btn cursor-pointer">
                                   {photoBusyId === item.id
-                                    ? 'بجهّز الصورة…'
+                                    ? 'بنجهّز الصورة…'
                                     : item.imageUrl
-                                      ? 'استبدلي الصورة'
-                                      : 'ارفعي صورة من الجهاز'}
+                                      ? 'استبدال الصورة'
+                                      : 'رفع صورة من الجهاز'}
                                   <input
                                     type="file"
                                     accept="image/jpeg,image/png,image/webp"
@@ -465,7 +465,7 @@ export default function MenuEditorPanel() {
                                   />
                                 </label>
                                 <button type="submit" className="ghost-btn shrink-0">
-                                  استخدمي الرابط
+                                  استخدام الرابط
                                 </button>
                               </form>
 

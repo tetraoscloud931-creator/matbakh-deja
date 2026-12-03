@@ -28,7 +28,7 @@ export default function RecurringPanel() {
       <section className="panel p-5 sm:p-6">
         <h3 className="font-ruqaa text-2xl text-cream-50">+ حفظ طلب متكرر</h3>
         <p className="mt-1 text-xs text-cream-300/60">
-          احفظي طلبات العملاء الدائمين والتجهيزات الثابتة لإضافتها بنقرة واحدة.
+          احفظ طلبات العملاء الدائمين والتجهيزات الثابتة لإضافتها بنقرة واحدة.
         </p>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <input

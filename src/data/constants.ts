@@ -51,7 +51,7 @@ export const DEFAULT_WA_TEMPLATE = `أهلاً يا {name} 🌸
 سعر الأصناف: {total} جنيه
 ميعاد الاستلام: {date}
 
-مريم هتتواصل معاكي حالاً لتأكيد الطلب والتوصيل ❤️`;
+مريم هتتواصل معاك حالاً لتأكيد الطلب والتوصيل ❤️`;
 
 export const DEFAULT_BANNER = {
   enabled: false,

@@ -522,7 +522,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       const title = input.title.trim();
       const target = menu.find((item) => item.id === input.itemId);
       if (!title || !target) {
-        pushToast('اكتبي اسم الطلب المتكرر واختاري صنفاً', 'error');
+        pushToast('اكتب اسم الطلب المتكرر واختار صنفاً', 'error');
         return;
       }
       const qty = Math.max(1, Math.floor(input.qty) || 1);
@@ -592,7 +592,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const addMenuItem = useCallback(
     (input: NewMenuItemInput) => {
       if (!input.ar.trim()) {
-        pushToast('اكتبي اسم الصنف الأول', 'error');
+        pushToast('اكتب اسم الصنف الأول', 'error');
         return;
       }
       const item: MenuItem = {
@@ -653,7 +653,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       const valid = await verifyPin(pin.trim(), pinRecord);
       if (valid) {
         setView('dashboard');
-        pushToast('أهلاً بكِ يا مريم في لوحة التحكم');
+        pushToast('أهلاً يا مريم في لوحة التحكم');
       }
       return valid;
     },

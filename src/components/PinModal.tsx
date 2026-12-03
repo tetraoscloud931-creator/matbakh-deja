@@ -54,7 +54,7 @@ export default function PinModal({ open, onClose }: PinModalProps) {
       lang === 'ar'
         ? mode === 'unlock'
           ? 'الرقم السري غير صحيح.'
-          : 'المفتاح أو الرقم السري غير صالح. استخدمي مفتاح تفعيل صحيحاً ورقماً من 6 أحرف على الأقل.'
+          : 'المفتاح أو الرقم السري غير صالح. استخدم مفتاح تفعيل صحيحاً ورقماً من 6 أحرف على الأقل.'
         : mode === 'unlock'
           ? 'Incorrect PIN.'
           : 'Invalid setup key or PIN. Use a valid setup key and at least 6 characters.',
@@ -98,7 +98,7 @@ export default function PinModal({ open, onClose }: PinModalProps) {
         <p className="mt-2 text-xs leading-6 text-cream-300/65">
           {mode === 'unlock'
             ? 'هذه المساحة الخاصة بمريم فقط.'
-            : 'أدخلي مفتاح التفعيل ثم اختاري رقماً سرياً جديداً من 6 أحرف على الأقل.'}
+            : 'أدخل مفتاح التفعيل ثم اختر رقماً سرياً جديداً من 6 أحرف على الأقل.'}
         </p>
 
         {(mode === 'create' || mode === 'reset') && (
