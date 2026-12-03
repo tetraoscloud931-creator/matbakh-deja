@@ -11,6 +11,7 @@ import Hero from './components/Hero';
 import MenuSection from './components/MenuSection';
 import OrderDrawer from './components/OrderDrawer';
 import PinModal from './components/PinModal';
+import ReviewsSection from './components/ReviewsSection';
 import StoryStrip from './components/StoryStrip';
 import Toasts from './components/Toasts';
 import Dashboard from './components/admin/Dashboard';
@@ -18,7 +19,7 @@ import { useApp } from './state/useApp';
 
 export default function App() {
   const { lang, view, toggleLang } = useApp();
-  const [page, setPage] = useState<'home' | 'faq'>('home');
+  const [page, setPage] = useState<'home' | 'faq' | 'reviews'>('home');
   const [contentVisible, setContentVisible] = useState(true);
   const firstContentRender = useRef(true);
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -84,10 +85,26 @@ export default function App() {
             <Header
               onOpenFaq={() => setPage('faq')}
               onOpenHome={() => setPage('home')}
+              onOpenReviews={() => setPage('reviews')}
               onToggleLang={handleToggleLang}
             />
             <main>
               <FaqSection />
+            </main>
+            <Footer onSecretTap={openPin} />
+            {!drawerOpen && <FloatingCartBar onOpenOrder={openDrawer} />}
+            <OrderDrawer open={drawerOpen} onClose={closeDrawer} onGoHome={() => setPage('home')} />
+          </>
+        ) : page === 'reviews' ? (
+          <>
+            <Header
+              onOpenFaq={() => setPage('faq')}
+              onOpenHome={() => setPage('home')}
+              onOpenReviews={() => setPage('reviews')}
+              onToggleLang={handleToggleLang}
+            />
+            <main>
+              <ReviewsSection />
             </main>
             <Footer onSecretTap={openPin} />
             {!drawerOpen && <FloatingCartBar onOpenOrder={openDrawer} />}
@@ -98,6 +115,7 @@ export default function App() {
             <Header
               onOpenFaq={() => setPage('faq')}
               onOpenHome={() => setPage('home')}
+              onOpenReviews={() => setPage('reviews')}
               onToggleLang={handleToggleLang}
             />
             <main>

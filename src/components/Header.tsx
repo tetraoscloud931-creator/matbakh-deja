@@ -10,10 +10,16 @@ import TextSizeControls from './TextSizeControls';
 interface HeaderProps {
   onOpenFaq: () => void;
   onOpenHome?: () => void;
+  onOpenReviews?: () => void;
   onToggleLang?: () => void;
 }
 
-export default function Header({ onOpenFaq, onOpenHome, onToggleLang }: HeaderProps) {
+export default function Header({
+  onOpenFaq,
+  onOpenHome,
+  onOpenReviews,
+  onToggleLang,
+}: HeaderProps) {
   const { lang, toggleLang, summary, details, pushToast } = useApp();
   const t = (key: TranslationKey, vars?: Record<string, string | number>) =>
     translate(lang, key, vars);
@@ -131,6 +137,13 @@ export default function Header({ onOpenFaq, onOpenHome, onToggleLang }: HeaderPr
             className="rounded-full px-3.5 py-2 text-sm font-bold text-cream-200/80 transition hover:bg-cream-200/10 hover:text-gold-300"
           >
             {t('navFaq')}
+          </button>
+          <button
+            type="button"
+            onClick={onOpenReviews}
+            className="rounded-full px-3.5 py-2 text-sm font-bold text-cream-200/80 transition hover:bg-cream-200/10 hover:text-gold-300"
+          >
+            {t('navReviews')}
           </button>
         </nav>
 
@@ -292,6 +305,16 @@ export default function Header({ onOpenFaq, onOpenHome, onToggleLang }: HeaderPr
                   className="rounded-xl bg-cream-200/5 px-3 py-2.5 text-sm font-bold text-cream-200"
                 >
                   {t('navFaq')}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    onOpenReviews?.();
+                  }}
+                  className="rounded-xl bg-cream-200/5 px-3 py-2.5 text-sm font-bold text-cream-200"
+                >
+                  {t('navReviews')}
                 </button>
               </div>
             </div>

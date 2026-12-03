@@ -83,6 +83,21 @@ describe('storefront', () => {
     expect(localStorage.getItem('matbakh-deja:v1:textSize')).toBe('small');
   });
 
+  it('opens a separate reviews page without fake reviews', async () => {
+    const user = userEvent.setup();
+    renderApp();
+
+    await user.click(screen.getByRole('button', { name: 'التقييمات' }));
+
+    expect(screen.getByRole('heading', { name: /تقييمات مطبخ ديجا/ })).toBeInTheDocument();
+    expect(screen.getByText(/لا توجد تقييمات بعد/)).toBeInTheDocument();
+
+    await user.type(screen.getByLabelText('رأيك'), 'أكل لذيذ والخدمة ممتازة');
+    await user.click(screen.getByRole('button', { name: 'أرسل التقييم' }));
+
+    expect(screen.getByText('أكل لذيذ والخدمة ممتازة')).toBeInTheDocument();
+  });
+
   it('shows the saved WhatsApp contact name in the order card', () => {
     localStorage.setItem(
       'matbakh-deja:v1:contact',
