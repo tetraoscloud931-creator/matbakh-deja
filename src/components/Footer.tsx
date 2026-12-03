@@ -44,7 +44,7 @@ export default function Footer({ onSecretTap }: FooterProps) {
           </p>
         </div>
 
-        <div className="mt-3 grid grid-cols-2 gap-2 text-center sm:mt-4 sm:grid-cols-3 sm:gap-3">
+        <div className="mt-3 grid grid-cols-2 gap-2 text-center sm:mt-4 sm:grid-cols-2 sm:gap-3">
           <div className="rounded-2xl border border-cream-200/10 bg-espresso-900/55 px-3 py-2.5">
             <p className="text-[10px] font-extrabold text-gold-300" dir="ltr">
               WhatsApp
@@ -56,33 +56,32 @@ export default function Footer({ onSecretTap }: FooterProps) {
             >
               <bdi dir="ltr">{PHONE_DISPLAY}</bdi>
             </a>
+            <div className="mt-2 flex items-center justify-center gap-2">
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-cream-200/15 text-cream-200 transition hover:border-gold-400 hover:text-gold-300"
+                aria-label="Instagram"
+              >
+                <InstagramIcon className="h-4 w-4" />
+              </a>
+              <a
+                href={TIKTOK_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-cream-200/15 text-cream-200 transition hover:border-gold-400 hover:text-gold-300"
+                aria-label="TikTok"
+              >
+                <TikTokIcon className="h-4 w-4" />
+              </a>
+            </div>
           </div>
 
           <div className="rounded-2xl border border-cream-200/10 bg-espresso-900/55 px-3 py-2.5">
             <p className="text-[10px] font-extrabold text-gold-300">{t('footerNotesTitle')}</p>
             <p className="mt-0.5 text-[11px] leading-5 text-cream-200/80">{t('footerNote1')}</p>
             <p className="text-[11px] leading-5 text-cream-200/80">{t('footerNote2')}</p>
-          </div>
-
-          <div className="col-span-2 flex items-center justify-center gap-2 rounded-2xl border border-cream-200/10 bg-espresso-900/55 px-3 py-2 sm:col-span-1 sm:py-2.5">
-            <a
-              href={INSTAGRAM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-cream-200/15 text-cream-200 transition hover:border-gold-400 hover:text-gold-300"
-              aria-label="Instagram"
-            >
-              <InstagramIcon className="h-4 w-4" />
-            </a>
-            <a
-              href={TIKTOK_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-cream-200/15 text-cream-200 transition hover:border-gold-400 hover:text-gold-300"
-              aria-label="TikTok"
-            >
-              <TikTokIcon className="h-4 w-4" />
-            </a>
           </div>
         </div>
 
