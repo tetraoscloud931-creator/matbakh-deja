@@ -19,6 +19,8 @@ describe('storefront', () => {
     const user = userEvent.setup();
     renderApp();
 
+    expect(screen.getByRole('button', { name: /افتح واتساب بالطلب/ })).toBeDisabled();
+
     const addButtons = screen.getAllByRole('button', { name: /أضف للطلب/ });
     await user.click(addButtons[0]);
 
@@ -26,7 +28,7 @@ describe('storefront', () => {
     await user.click(floatingCart);
 
     expect(screen.getByRole('dialog', { name: 'طلبك' })).toBeInTheDocument();
-    expect(screen.getAllByText(/الإجمالي التقريبي/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/إجمالي الأصناف/).length).toBeGreaterThan(0);
   });
 
   it('shows a friendly empty state when search has no matches', async () => {

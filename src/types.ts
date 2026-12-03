@@ -3,6 +3,7 @@ export type Lang = 'ar' | 'en';
 export type CategoryId = 'grills' | 'casseroles' | 'frozen' | 'cooking' | 'desserts';
 
 export type ArtType = 'mandi' | 'bechamel' | 'roqaq';
+export type PrepStatus = 'ready' | 'frozen' | 'service';
 
 export interface Category {
   id: CategoryId;
@@ -23,7 +24,11 @@ export interface MenuItem {
   price: number | null;
   available: boolean;
   bestSeller: boolean;
-  artType: ArtType;
+  artType?: ArtType;
+  descAr?: string;
+  descEn?: string;
+  prep?: PrepStatus;
+  imageUrl?: string;
   hasNutsOption?: boolean;
   custom?: boolean;
 }

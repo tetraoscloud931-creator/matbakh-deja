@@ -11,7 +11,9 @@ export default function SocialSection() {
     <section id="social" className="scroll-mt-24 py-16">
       <div className="shell">
         <div className="mb-8 max-w-2xl">
-          <p className="text-xs font-extrabold tracking-widest text-gold-400">@matbkhdeja_2000</p>
+          <p className="text-xs font-extrabold tracking-widest text-gold-400">
+            <bdi dir="ltr">@matbkhdeja_2000</bdi>
+          </p>
           <h2 className="mt-2 font-ruqaa text-4xl text-cream-50 sm:text-5xl">{t('socialTitle')}</h2>
           <p className="mt-2 text-sm text-cream-300/65">{t('socialSub')}</p>
         </div>
@@ -28,8 +30,12 @@ export default function SocialSection() {
                 <TikTokIcon className="h-6 w-6" />
               </span>
               <span>
-                <strong className="block text-cream-50">TikTok</strong>
-                <span className="text-xs text-cream-300/60">@mariamelsayed5099</span>
+                <strong className="block text-cream-50" dir="ltr">
+                  TikTok
+                </strong>
+                <span className="text-xs text-cream-300/60">
+                  <bdi dir="ltr">@mariamelsayed5099</bdi>
+                </span>
               </span>
             </span>
             <ArrowIcon className="h-5 w-5 text-gold-300 transition group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
@@ -46,8 +52,12 @@ export default function SocialSection() {
                 <InstagramIcon className="h-6 w-6" />
               </span>
               <span>
-                <strong className="block text-cream-50">Instagram</strong>
-                <span className="text-xs text-cream-300/60">@matbkhdeja_2000</span>
+                <strong className="block text-cream-50" dir="ltr">
+                  Instagram
+                </strong>
+                <span className="text-xs text-cream-300/60">
+                  <bdi dir="ltr">@matbkhdeja_2000</bdi>
+                </span>
               </span>
             </span>
             <ArrowIcon className="h-5 w-5 text-gold-300 transition group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />

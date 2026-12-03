@@ -107,7 +107,7 @@ export default function SettingsPanel() {
       <section className="panel space-y-4 p-5 sm:p-6">
         <h3 className="font-ruqaa text-2xl text-cream-50">الرقم السري للوحة التحكم</h3>
         <p className="text-xs leading-6 text-cream-300/60">
-          الرقم السري مخزّن كمعرّف مشفّر (SHA-256) في المتصفح، وليس كنص صريح.
+          الرقم السري مخزّن كمعرّف مشفّر (<bdi dir="ltr">SHA-256</bdi>) في المتصفح، وليس كنص صريح.
         </p>
 
         <form onSubmit={changePin} className="space-y-3">
@@ -178,7 +178,8 @@ export default function SettingsPanel() {
             </form>
           ) : (
             <p className="text-xs text-red-300">
-              اضبطي VITE_DASHBOARD_SETUP_KEY في ملف .env.local لتفعيل إعادة التعيين.
+              اضبطي <bdi dir="ltr">VITE_DASHBOARD_SETUP_KEY</bdi> في ملف{' '}
+              <bdi dir="ltr">.env.local</bdi> لتفعيل إعادة التعيين.
             </p>
           )}
         </div>

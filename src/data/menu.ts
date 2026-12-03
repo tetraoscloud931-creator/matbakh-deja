@@ -1,4 +1,4 @@
-import type { Category, CategoryId, MenuItem } from '../types';
+import type { Category, CategoryId, MenuItem, PrepStatus } from '../types';
 
 export const CATEGORIES: Category[] = [
   {
@@ -40,6 +40,38 @@ export const CATEGORIES: Category[] = [
 
 export const CATEGORY_IDS: CategoryId[] = CATEGORIES.map((category) => category.id);
 
+const categoryCopy: Record<CategoryId, { descAr: string; descEn: string; prep: PrepStatus }> = {
+  grills: {
+    descAr: 'مشويات ووجبات مطهية جاهزة للتقديم الساخن',
+    descEn: 'Charcoal grills and cooked meals, ready to serve hot',
+    prep: 'ready',
+  },
+  casseroles: {
+    descAr: 'طواجن وصواني بيتي مطهية بالكامل',
+    descEn: 'Homemade casseroles and baked trays, fully cooked',
+    prep: 'ready',
+  },
+  frozen: {
+    descAr: 'متبل ومجهز للتسوية في البيت',
+    descEn: 'Marinated and portioned, ready to cook at home',
+    prep: 'frozen',
+  },
+  cooking: {
+    descAr: 'تسوية بطلبك بحجز مسبق 48 ساعة',
+    descEn: 'Cooked to order with 48h advance booking',
+    prep: 'service',
+  },
+  desserts: {
+    descAr: 'حلويات منزلية تُحضّر بالطلب',
+    descEn: 'Homemade desserts prepared to order',
+    prep: 'ready',
+  },
+};
+
+export function itemCopy(category: CategoryId) {
+  return categoryCopy[category];
+}
+
 function item(
   id: string,
   category: CategoryId,
@@ -50,6 +82,7 @@ function item(
   unitEn: string,
   extra: Partial<MenuItem> = {},
 ): MenuItem {
+  const copy = categoryCopy[category];
   return {
     id,
     category,
@@ -60,7 +93,9 @@ function item(
     unitEn,
     available: true,
     bestSeller: false,
-    artType: 'mandi',
+    descAr: copy.descAr,
+    descEn: copy.descEn,
+    prep: copy.prep,
     ...extra,
   };
 }
@@ -106,12 +141,12 @@ export const DEFAULT_MENU: MenuItem[] = [
   item(
     'g5',
     'grills',
-    'فرخة مشوية مندي + أرز بسمتي (تكفي 4 أفراد)',
-    'Whole Roasted Mandi Chicken + Basmati Rice (Serves 4)',
+    'فرخة مشوية مندي + أرز بسمتي',
+    'Whole Roasted Mandi Chicken + Basmati Rice',
     550,
     'تكفي 4 أفراد',
     'Serves 4',
-    { bestSeller: true, artType: 'mandi' },
+    { bestSeller: true },
   ),
   item(
     'g6',
@@ -141,15 +176,7 @@ export const DEFAULT_MENU: MenuItem[] = [
     '1 Kg',
   ),
   item('g9', 'grills', 'رغيف حواوشي + طحينة', 'Hawawshi Loaf + Tahini', 110, 'رغيف', '1 Loaf'),
-  item(
-    'g10',
-    'grills',
-    'كيلو حواوشي مستوي (6 أرغفة)',
-    '1 Kg Cooked Hawawshi (6 Loaves)',
-    600,
-    '6 أرغفة',
-    '6 Loaves',
-  ),
+  item('g10', 'grills', 'كيلو حواوشي مستوي', '1 Kg Cooked Hawawshi', 600, '6 أرغفة', '6 Loaves'),
   item('g11', 'grills', 'أرز بسمتي (كيلو)', 'Basmati Rice (1 Kg)', 220, 'كيلو', '1 Kg', {
     hasNutsOption: true,
   }),
@@ -157,21 +184,20 @@ export const DEFAULT_MENU: MenuItem[] = [
   item(
     'c1',
     'casseroles',
-    'طاجن مكرونة بشاميل (فرد واحد)',
-    'Macarona Béchamel Casserole (Single)',
+    'طاجن مكرونة بشاميل',
+    'Macarona Béchamel Casserole',
     120,
     'فرد واحد',
     '1 Person',
     {
       bestSeller: true,
-      artType: 'bechamel',
     },
   ),
   item(
     'c2',
     'casseroles',
-    'طاجن مكرونة بشاميل (يكفي 5 أفراد)',
-    'Macarona Béchamel Casserole (Serves 5)',
+    'طاجن مكرونة بشاميل',
+    'Macarona Béchamel Casserole',
     500,
     'يكفي 5 أفراد',
     'Serves 5',
@@ -179,21 +205,20 @@ export const DEFAULT_MENU: MenuItem[] = [
   item(
     'c3',
     'casseroles',
-    'صينية رقاق باللحمة (5–6 أفراد)',
-    'Meat Roqaq Baked Tray (5–6 Persons)',
+    'صينية رقاق باللحمة',
+    'Meat Roqaq Baked Tray',
     450,
     '5–6 أفراد',
     '5–6 Persons',
     {
       bestSeller: true,
-      artType: 'roqaq',
     },
   ),
   item(
     'c4',
     'casseroles',
-    'صينية جلاش باللحمة (5–6 أفراد)',
-    'Meat Goulash Baked Tray (5–6 Persons)',
+    'صينية جلاش باللحمة',
+    'Meat Goulash Baked Tray',
     500,
     '5–6 أفراد',
     '5–6 Persons',
@@ -230,8 +255,8 @@ export const DEFAULT_MENU: MenuItem[] = [
   item(
     'c10',
     'casseroles',
-    'كيلو بيكاتا فراخ بالمشروم (يكفي 5 أفراد)',
-    '1 Kg Chicken Mushroom Piccata (Serves 5)',
+    'كيلو بيكاتا فراخ بالمشروم',
+    '1 Kg Chicken Mushroom Piccata',
     550,
     'يكفي 5 أفراد',
     'Serves 5',
@@ -308,8 +333,8 @@ export const DEFAULT_MENU: MenuItem[] = [
   item(
     'f10',
     'frozen',
-    '2 حمام محشي جامبو',
-    '2 Jumbo Stuffed Pigeons',
+    'حمام محشي جامبو',
+    'Jumbo Stuffed Pigeons',
     450,
     'جوز حمام جامبو',
     '2 Jumbo Pigeons',

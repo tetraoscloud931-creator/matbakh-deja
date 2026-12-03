@@ -1,5 +1,6 @@
+import { useLayoutEffect, useRef } from 'react';
 import { translate } from '../data/i18n';
-import { formatMoney } from '../lib/format';
+import { formatSummaryTotal } from '../lib/format';
 import { useApp } from '../state/useApp';
 import { CartIcon } from './Icons';
 
@@ -10,11 +11,40 @@ interface FloatingCartBarProps {
 export default function FloatingCartBar({ onOpenOrder }: FloatingCartBarProps) {
   const { lang, summary } = useApp();
   const t = (key: Parameters<typeof translate>[1]) => translate(lang, key);
+  const barRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const element = barRef.current;
+    if (!element) {
+      document.documentElement.style.removeProperty('--bottom-bar-height');
+      return;
+    }
+
+    const updateBottomBarHeight = () => {
+      const obscuredHeight = Math.max(0, window.innerHeight - element.getBoundingClientRect().top);
+      document.documentElement.style.setProperty('--bottom-bar-height', `${obscuredHeight}px`);
+    };
+
+    updateBottomBarHeight();
+    const observer =
+      typeof ResizeObserver !== 'undefined' ? new ResizeObserver(updateBottomBarHeight) : null;
+    observer?.observe(element);
+    window.addEventListener('resize', updateBottomBarHeight);
+
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('resize', updateBottomBarHeight);
+      document.documentElement.style.removeProperty('--bottom-bar-height');
+    };
+  }, [summary.count]);
 
   if (summary.count === 0) return null;
 
   return (
-    <div className="cart-float fixed bottom-3 end-3 z-[60] w-[min(16rem,calc(100vw-1.5rem))] sm:w-[min(18rem,calc(100vw-1.5rem))]">
+    <div
+      ref={barRef}
+      className="cart-float fixed bottom-3 end-3 z-[60] w-[min(16rem,calc(100vw-1.5rem))] sm:w-[min(18rem,calc(100vw-1.5rem))]"
+    >
       <button
         type="button"
         onClick={onOpenOrder}
@@ -31,7 +61,7 @@ export default function FloatingCartBar({ onOpenOrder }: FloatingCartBarProps) {
           <span className="truncate">{t('viewOrder')}</span>
         </span>
         <span className="shrink-0 text-xs font-extrabold text-emerald-400 sm:text-sm">
-          {formatMoney(summary.total, lang)}
+          {formatSummaryTotal(summary.total, summary.lines, lang)}
         </span>
       </button>
     </div>

@@ -1,18 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
 import { translate, type TranslationKey } from '../data/i18n';
-import { formatMoney } from '../lib/format';
+import { formatMoney, formatSummaryTotal } from '../lib/format';
+import { focusOrderDetails } from '../lib/orderValidation';
 import { useApp } from '../state/useApp';
 import { CartIcon, CloseIcon, MoonIcon, SunIcon } from './Icons';
 
 interface HeaderProps {
-  onOpenOrder: () => void;
   onOpenFaq: () => void;
   onOpenHome?: () => void;
   onToggleLang?: () => void;
 }
 
-export default function Header({ onOpenOrder, onOpenFaq, onOpenHome, onToggleLang }: HeaderProps) {
-  const { lang, toggleLang, summary, cart, pushToast } = useApp();
+export default function Header({ onOpenFaq, onOpenHome, onToggleLang }: HeaderProps) {
+  const { lang, toggleLang, summary, details, pushToast } = useApp();
   const t = (key: TranslationKey, vars?: Record<string, string | number>) =>
     translate(lang, key, vars);
   const [popoverOpen, setPopoverOpen] = useState(false);
@@ -103,7 +103,7 @@ export default function Header({ onOpenOrder, onOpenFaq, onOpenHome, onToggleLan
               />
             </svg>
           </span>
-          <span className="hidden leading-tight text-start sm:block">
+          <span className="hidden leading-tight text-start sm:block" dir="ltr">
             <span className="block text-[9px] font-semibold uppercase tracking-[0.2em] text-cream-300/70">
               MATBAKH
             </span>
@@ -176,7 +176,7 @@ export default function Header({ onOpenOrder, onOpenFaq, onOpenHome, onToggleLan
               <div className="popover-panel fixed left-1/2 top-[3.3rem] z-[60] -translate-x-1/2 max-h-[calc(100vh-5rem)] w-[min(18rem,calc(100vw-1rem))] overflow-y-auto rounded-3xl border border-cream-200/15 bg-espresso-900 p-4 shadow-2xl">
                 {' '}
                 <div className="mb-3 flex items-center justify-between">
-                  <h2 className="font-ruqaa text-xl text-cream-100">{t('cartPopoverTitle')}</h2>
+                  <h2 className="font-ruqaa text-xl text-cream-100">{t('reviewCartTitle')}</h2>
                   <button
                     type="button"
                     onClick={() => setPopoverOpen(false)}
@@ -215,18 +215,21 @@ export default function Header({ onOpenOrder, onOpenFaq, onOpenHome, onToggleLan
                   </ul>
                 )}
                 <div className="mt-4 flex items-center justify-between text-sm font-extrabold">
-                  <span className="text-cream-300/70">{t('estimatedTotal')}</span>
-                  <span className="text-emerald-400">{formatMoney(summary.total, lang)}</span>
+                  <span className="text-cream-200/85">{t('itemsTotal')}</span>
+                  <span className="text-emerald-400">
+                    {formatSummaryTotal(summary.total, summary.lines, lang)}
+                  </span>
                 </div>
                 <button
                   type="button"
                   onClick={() => {
                     setPopoverOpen(false);
-                    if (summary.count === 0 && !Object.keys(cart).length) {
+                    if (summary.lines.length === 0 && !details.notes.trim()) {
                       pushToast(t('needItem'), 'error');
                       return;
                     }
-                    onOpenOrder();
+                    onOpenHome?.();
+                    focusOrderDetails(details, lang);
                   }}
                   className="primary-btn mt-4 w-full"
                 >

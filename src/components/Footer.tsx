@@ -42,13 +42,15 @@ export default function Footer({ onSecretTap }: FooterProps) {
         </div>
 
         <div>
-          <h3 className="mb-3 text-xs font-extrabold text-gold-300">WhatsApp</h3>
+          <h3 className="mb-3 text-xs font-extrabold text-gold-300" dir="ltr">
+            WhatsApp
+          </h3>
           <a
             href={`tel:${PHONE_DISPLAY}`}
             className="text-sm font-bold text-cream-100 hover:text-gold-300"
             dir="ltr"
           >
-            {PHONE_DISPLAY}
+            <bdi dir="ltr">{PHONE_DISPLAY}</bdi>
           </a>
         </div>
 

@@ -9,7 +9,6 @@ import FloatingCartBar from './components/FloatingCartBar';
 import Footer from './components/Footer';
 import Header from './components/Header';
 import Hero from './components/Hero';
-import WelcomeIntro from './components/WelcomeIntro';
 import MenuSection from './components/MenuSection';
 import OrderDrawer from './components/OrderDrawer';
 import PinModal from './components/PinModal';
@@ -24,13 +23,6 @@ export default function App() {
   const [page, setPage] = useState<'home' | 'faq'>('home');
   const [contentVisible, setContentVisible] = useState(true);
   const firstContentRender = useRef(true);
-  const [introDone, setIntroDone] = useState(() => {
-    try {
-      return sessionStorage.getItem('matbakh-intro') === '1';
-    } catch {
-      return false;
-    }
-  });
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [pinOpen, setPinOpen] = useState(false);
 
@@ -80,32 +72,6 @@ export default function App() {
     return () => window.clearTimeout(timer);
   }, [view, page]);
 
-  useEffect(() => {
-    if (view !== 'store') return;
-    const sections = Array.from(document.querySelectorAll<HTMLElement>('main > section'));
-    sections.forEach((section) => section.classList.add('reveal-section'));
-
-    if (!('IntersectionObserver' in window)) {
-      sections.forEach((section) => section.classList.add('is-visible'));
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        }
-      },
-      { threshold: 0.01, rootMargin: '0px 0px -24px 0px' },
-    );
-
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, [view]);
-
   return (
     <>
       <div
@@ -119,7 +85,6 @@ export default function App() {
           <>
             <AnnouncementBanner />
             <Header
-              onOpenOrder={openDrawer}
               onOpenFaq={() => setPage('faq')}
               onOpenHome={() => setPage('home')}
               onToggleLang={handleToggleLang}
@@ -129,13 +94,12 @@ export default function App() {
             </main>
             <Footer onSecretTap={openPin} />
             {!drawerOpen && <FloatingCartBar onOpenOrder={openDrawer} />}
-            <OrderDrawer open={drawerOpen} onClose={closeDrawer} />
+            <OrderDrawer open={drawerOpen} onClose={closeDrawer} onGoHome={() => setPage('home')} />
           </>
         ) : (
           <>
             <AnnouncementBanner />
             <Header
-              onOpenOrder={openDrawer}
               onOpenFaq={() => setPage('faq')}
               onOpenHome={() => setPage('home')}
               onToggleLang={handleToggleLang}
@@ -152,23 +116,11 @@ export default function App() {
             </main>
             <Footer onSecretTap={openPin} />
             {!drawerOpen && <FloatingCartBar onOpenOrder={openDrawer} />}
-            <OrderDrawer open={drawerOpen} onClose={closeDrawer} />
+            <OrderDrawer open={drawerOpen} onClose={closeDrawer} onGoHome={() => setPage('home')} />
           </>
         )}
       </div>
 
-      {!introDone && (
-        <WelcomeIntro
-          onDone={() => {
-            try {
-              sessionStorage.setItem('matbakh-intro', '1');
-            } catch {
-              // Ignore storage errors.
-            }
-            setIntroDone(true);
-          }}
-        />
-      )}
       <PinModal key={pinOpen ? 'pin-open' : 'pin-closed'} open={pinOpen} onClose={closePin} />
       <Toasts />
     </>

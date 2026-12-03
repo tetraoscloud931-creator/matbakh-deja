@@ -1,11 +1,36 @@
+import { useLayoutEffect, useRef } from 'react';
 import { useApp } from '../state/useApp';
 import { CheckIcon, CloseIcon } from './Icons';
 
 export default function Toasts() {
   const { toasts, dismissToast, lang } = useApp();
+  const toastsRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const element = toastsRef.current;
+    if (!element || toasts.length === 0) {
+      document.documentElement.style.setProperty('--toast-height', '0px');
+      return;
+    }
+
+    const updateToastHeight = () => {
+      document.documentElement.style.setProperty('--toast-height', `${element.offsetHeight}px`);
+    };
+
+    updateToastHeight();
+    const observer =
+      typeof ResizeObserver !== 'undefined' ? new ResizeObserver(updateToastHeight) : null;
+    observer?.observe(element);
+
+    return () => {
+      observer?.disconnect();
+      document.documentElement.style.setProperty('--toast-height', '0px');
+    };
+  }, [toasts]);
 
   return (
     <div
+      ref={toastsRef}
       className="pointer-events-none fixed top-20 z-[100] flex w-[min(22rem,calc(100%-2rem))] flex-col gap-2"
       style={{ [lang === 'ar' ? 'left' : 'right']: '1rem' }}
       role="status"

@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { translate } from '../data/i18n';
-import { getMinPickupIso, isPickupDateValid } from '../lib/booking';
-import { localized } from '../lib/format';
+import { getMinPickupIso, isPickupSlotValid } from '../lib/booking';
+import { formatPickupDate, localized } from '../lib/format';
+import { formatSlotLabel } from '../lib/orderValidation';
 import { useApp } from '../state/useApp';
 import { ArrowIcon, CalendarIcon, CheckIcon, ClockIcon } from './Icons';
-import TimeSlotPicker from './TimeSlotPicker';
 
 type Extras = 'none' | 'nuts' | 'custom';
 
@@ -14,7 +14,9 @@ export default function BookingSection() {
     translate(lang, key, vars);
   const minDate = getMinPickupIso();
   const [extras, setExtras] = useState<Extras>('none');
-  const dateValid = details.date ? isPickupDateValid(details.date) : false;
+  const slotValid = Boolean(
+    details.date && details.time && isPickupSlotValid(details.date, details.time),
+  );
 
   const changeExtras = (next: Extras) => {
     setExtras(next);
@@ -31,7 +33,7 @@ export default function BookingSection() {
 
   return (
     <section
-      id="booking"
+      id="policies"
       className="scroll-mt-24 border-y border-cream-200/10 bg-espresso-900/50 py-16"
     >
       <div className="shell grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
@@ -41,7 +43,7 @@ export default function BookingSection() {
             {t('bookBadge')}
           </span>
           <h2 className="mt-4 font-ruqaa text-3xl text-cream-50 sm:text-4xl">{t('bookTitle')}</h2>
-          <p className="mt-3 max-w-lg text-sm leading-8 text-cream-300/70">{t('bookDesc')}</p>
+          <p className="mt-3 max-w-lg text-sm leading-8 text-cream-200/90">{t('bookDesc')}</p>
 
           <div className="mt-6 flex flex-wrap items-center gap-3 rounded-2xl border border-cream-200/10 bg-espresso-850/70 px-4 py-3 text-xs">
             <span className="flex items-center gap-2 font-bold text-cream-200">
@@ -58,52 +60,55 @@ export default function BookingSection() {
             </span>
             <span className="text-gold-300">{readinessLabel}</span>
           </div>
-          <p className="mt-2 text-xs text-cream-300/55">
+          <p className="mt-2 text-xs text-cream-200/80">
             {localized(lang, readiness.msgAr, readiness.msgEn)}
           </p>
         </div>
 
         <div className="panel p-5 sm:p-7">
-          <div className="grid gap-5 sm:grid-cols-2">
-            <label className="block">
-              <span className="mb-2 flex items-center gap-2 text-xs font-extrabold text-cream-200">
-                <CalendarIcon className="h-4 w-4 text-gold-300" />
-                {t('bookDateLabel')}
-              </span>
-              <input
-                type="date"
-                min={minDate}
-                value={details.date}
-                onChange={(event) => setDetail('date', event.target.value)}
-                className="field"
-              />
-            </label>
+          <label className="block">
+            <span className="mb-2 block text-xs font-extrabold text-cream-200">
+              {t('bookExtrasLabel')}
+            </span>
+            <select
+              value={extras}
+              onChange={(event) => changeExtras(event.target.value as Extras)}
+              className="field"
+            >
+              <option value="none">{t('bookNone')}</option>
+              <option value="nuts">{t('bookNuts')}</option>
+              <option value="custom">{t('bookCustom')}</option>
+            </select>
+          </label>
 
-            <label className="block">
-              <span className="mb-2 block text-xs font-extrabold text-cream-200">
-                {t('bookExtrasLabel')}
-              </span>
-              <select
-                value={extras}
-                onChange={(event) => changeExtras(event.target.value as Extras)}
-                className="field"
-              >
-                <option value="none">{t('bookNone')}</option>
-                <option value="nuts">{t('bookNuts')}</option>
-                <option value="custom">{t('bookCustom')}</option>
-              </select>
-            </label>
+          <div className="mt-5 rounded-2xl border border-cream-200/12 bg-espresso-950/45 p-4">
+            <div className="flex items-start gap-3">
+              <CalendarIcon className="mt-0.5 h-4 w-4 shrink-0 text-gold-300" />
+              <div className="min-w-0">
+                <p className="text-[11px] font-extrabold text-cream-200/85">{t('dateLabel')}</p>
+                <p className="mt-0.5 text-sm font-extrabold text-cream-100">
+                  {details.date ? formatPickupDate(details.date, lang) : t('bookChooseDate')}
+                </p>
+              </div>
+            </div>
+            <div className="mt-3 flex items-start gap-3 border-t border-cream-200/10 pt-3">
+              <ClockIcon className="mt-0.5 h-4 w-4 shrink-0 text-gold-300" />
+              <div className="min-w-0">
+                <p className="text-[11px] font-extrabold text-cream-200/85">{t('timeLabel')}</p>
+                <p className="mt-0.5 text-sm font-extrabold text-cream-100">
+                  {details.time ? formatSlotLabel(details.time, lang) : t('bookChooseTime')}
+                </p>
+              </div>
+            </div>
           </div>
-
-          <TimeSlotPicker />
 
           <div
             className={`mt-5 flex items-start gap-2 rounded-2xl px-4 py-3 text-xs font-bold ${
-              dateValid ? 'bg-emerald-500/10 text-emerald-300' : 'bg-gold-400/10 text-gold-300'
+              slotValid ? 'bg-emerald-500/10 text-emerald-300' : 'bg-gold-400/10 text-gold-300'
             }`}
           >
             <CheckIcon className="mt-0.5 h-4 w-4 shrink-0" />
-            {dateValid ? t('bookOk') : t('bookWarn', { date: minDate })}
+            {slotValid ? t('bookOk') : t('bookWarn', { date: formatPickupDate(minDate, lang) })}
           </div>
 
           <a href="#order" className="primary-btn mt-6 w-full sm:w-auto">

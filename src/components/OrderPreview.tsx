@@ -1,5 +1,5 @@
 import { translate } from '../data/i18n';
-import { formatMoney } from '../lib/format';
+import { formatMoney, formatSummaryTotal } from '../lib/format';
 import { useApp } from '../state/useApp';
 import { TrashIcon } from './Icons';
 
@@ -85,11 +85,11 @@ export default function OrderPreview({ editable = false }: OrderPreviewProps) {
 
       <div className="flex items-center justify-between border-t border-cream-200/12 bg-espresso-900/70 px-4 py-3">
         <div>
-          <span className="block text-[10px] text-cream-300/55">{t('estimatedTotal')}</span>
-          <span className="block text-[10px] text-cream-300/40">{t('estimatedSub')}</span>
+          <span className="block text-[10px] text-cream-200/85">{t('itemsTotal')}</span>
+          <span className="block text-[10px] text-cream-200/75">{t('deliveryNote')}</span>
         </div>
         <span className="text-lg font-extrabold text-emerald-400">
-          {formatMoney(summary.total, lang)}
+          {formatSummaryTotal(summary.total, summary.lines, lang)}
         </span>
       </div>
     </div>

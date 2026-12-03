@@ -2,3 +2,7 @@ dist/
 node_modules/
 legacy/
 package-lock.json
+android-app/app/build/
+android-app/build/
+.playwright-mcp/
+storefront.png

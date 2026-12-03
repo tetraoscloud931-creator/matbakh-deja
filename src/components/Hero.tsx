@@ -34,25 +34,11 @@ export default function Hero() {
             {t('heroBadge')}
           </span>
 
-          <h1 className="text-2xl font-extrabold leading-[1.2] tracking-tight text-cream-100 sm:text-4xl lg:text-[52px]">
-            {lang === 'ar' ? 'مطبخ ديجا — ' : 'Matbakh Deja — '}
-            <span className="text-gold-400">{t('heroTitle2')}</span>
+          <h1 className="max-w-3xl text-2xl font-extrabold leading-[1.25] tracking-tight text-cream-100 sm:text-4xl lg:text-[46px]">
+            {t('heroHeadline')}
           </h1>
 
-          <div dir="ltr" className="my-4 inline-block lg:block">
-            <p className="font-display text-xl font-bold text-cream-100/90 sm:text-2xl">
-              Made by Mariam. <span className="italic text-gold-400">Named for Deja.</span>
-            </p>
-            <div className="mt-1 flex items-center justify-center gap-3 lg:justify-start">
-              <span className="h-px w-10 bg-cream-200/30" />
-              <span className="font-display text-base italic text-cream-200/75 sm:text-lg">
-                A kitchen with a story.
-              </span>
-              <span className="h-px w-10 bg-cream-200/30" />
-            </div>
-          </div>
-
-          <p className="mx-auto mb-5 max-w-2xl text-sm leading-relaxed text-cream-200/85 lg:mx-0 sm:mb-7 sm:text-base lg:text-lg">
+          <p className="mx-auto mb-5 mt-4 max-w-2xl text-sm leading-relaxed text-cream-200/90 lg:mx-0 sm:mb-7 sm:text-base lg:text-lg">
             {t('heroDesc')}
           </p>
 
@@ -78,7 +64,10 @@ export default function Hero() {
 
           <div className="flex flex-wrap items-center justify-center gap-4 lg:justify-start">
             <div className="rounded-2xl border border-cream-200/20 bg-cream-200/10 px-5 py-3 backdrop-blur">
-              <span className="inline-block rounded-full bg-gold-400 px-3.5 py-0.5 font-display text-xs italic tracking-wide text-espresso-950 shadow-sm">
+              <span
+                dir="ltr"
+                className="inline-block rounded-full bg-gold-400 px-3.5 py-0.5 font-display text-xs italic tracking-wide text-espresso-950 shadow-sm"
+              >
                 Order Now
               </span>
               <div className="my-2.5 h-1 w-full rounded-full bg-gold-400/60" aria-hidden="true" />
@@ -88,7 +77,7 @@ export default function Hero() {
                   dir="ltr"
                   className="font-display text-lg font-bold tracking-wider text-cream-100 transition hover:text-gold-400 sm:text-2xl"
                 >
-                  {PHONE_DISPLAY}
+                  <bdi dir="ltr">{PHONE_DISPLAY}</bdi>
                 </a>
                 <button
                   type="button"
@@ -109,7 +98,7 @@ export default function Hero() {
                 className="inline-flex items-center gap-2 rounded-2xl border border-cream-200/20 bg-cream-200/10 px-4 py-2.5 text-xs font-bold text-cream-100 transition hover:border-gold-400/40"
               >
                 <TikTokIcon className="h-4 w-4 text-gold-300" />
-                <span dir="ltr">@mariamelsayed5099</span>
+                <bdi dir="ltr">@mariamelsayed5099</bdi>
               </a>
               <a
                 href={INSTAGRAM_URL}
@@ -119,7 +108,7 @@ export default function Hero() {
                 className="inline-flex items-center gap-2 rounded-2xl border border-cream-200/20 bg-cream-200/10 px-4 py-2.5 text-xs font-bold text-cream-100 transition hover:border-gold-400/40"
               >
                 <InstagramIcon className="h-4 w-4 text-gold-300" />
-                <span dir="ltr">@matbkhdeja_2000</span>
+                <bdi dir="ltr">@matbkhdeja_2000</bdi>
               </a>
             </div>
           </div>

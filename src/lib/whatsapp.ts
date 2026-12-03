@@ -23,12 +23,15 @@ export function buildOrderMessage(
           .join('\n')
       : '• طلب خاص / استفسار من المنيو';
 
+  const quoteOnly = !lines.some((line) => !line.priceOnWa);
+  const totalValue = quoteOnly ? translate(lang, 'priceOnWhatsapp') : formatNumber(total);
+
   const message = template
     .replace(
       /\{name\}/g,
       details.name.trim() || (lang === 'ar' ? 'عميل مطبخ ديجا' : 'Matbkh Deja customer'),
     )
-    .replace(/\{total\}/g, formatNumber(total))
+    .replace(/\{total\}/g, totalValue)
     .replace(
       /\{date\}/g,
       details.date.trim() || (lang === 'ar' ? 'يُحدد على واتساب' : 'Confirmed on WhatsApp'),
@@ -49,7 +52,11 @@ export function buildOrderMessage(
   if (lang === 'ar') extras.push('(حجز مسبق قبل الموعد بـ 48 ساعة)');
   else extras.push('(48h advance booking)');
 
-  return `${message}\n\n${extras.join('\n')}`;
+  const body = `${message}\n\n${extras.join('\n')}`;
+  if (!quoteOnly) return body;
+
+  const quoteLabel = translate(lang, 'priceOnWhatsapp');
+  return body.split(`${quoteLabel} ${translate(lang, 'currency')}`).join(quoteLabel);
 }
 
 export function whatsappLink(message: string, phone = WHATSAPP_NUMBER): string {

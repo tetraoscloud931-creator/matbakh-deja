@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react';
 import { translate, type TranslationKey } from '../data/i18n';
-import { formatNumber, localized } from '../lib/format';
+import { formatMoney, formatSummaryTotal, localized } from '../lib/format';
 import { useApp } from '../state/useApp';
 import type { OrderLine } from '../types';
-import { PlusIcon, SparkIcon } from './Icons';
+import { PlusIcon, SparkIcon, TrashIcon } from './Icons';
 
 type Occasion = 'family' | 'friends' | 'prep';
 
@@ -13,19 +13,20 @@ export default function CalculatorSection() {
     translate(lang, key, vars);
   const [guests, setGuests] = useState(6);
   const [occasion, setOccasion] = useState<Occasion>('family');
+  const [quantityEdits, setQuantityEdits] = useState<Record<string, number>>({});
 
-  const suggestion = useMemo(() => {
+  const baseSuggestion = useMemo(() => {
     const map: Record<Occasion, { id: string; per: number }[]> = {
       family: [
         { id: 'g5', per: 4 },
         { id: 'c2', per: 5 },
-        { id: 'g11', per: 6 },
+        { id: 'c3', per: 6 },
       ],
       friends: [
         { id: 'g8', per: 7 },
         { id: 'c7', per: 8 },
-        { id: 'g11', per: 6 },
-        { id: 'g9', per: 4 },
+        { id: 'g10', per: 6 },
+        { id: 'c3', per: 6 },
       ],
       prep: [
         { id: 'f13', per: 8 },
@@ -34,22 +35,33 @@ export default function CalculatorSection() {
       ],
     };
 
-    const lines: OrderLine[] = [];
-    for (const entry of map[occasion]) {
+    return map[occasion].flatMap<OrderLine>((entry) => {
       const item = menu.find((candidate) => candidate.id === entry.id);
-      if (!item) continue;
-      lines.push({
-        id: item.id,
-        name: localized(lang, item.ar, item.en),
-        qty: Math.max(1, Math.ceil(guests / entry.per)),
-        unitPrice: item.price ?? 0,
-        lineTotal: (item.price ?? 0) * Math.max(1, Math.ceil(guests / entry.per)),
-        priceOnWa: item.price === null,
-        nuts: false,
-      });
-    }
-    return lines;
+      if (!item) return [];
+      const qty = Math.max(1, Math.ceil(guests / entry.per));
+      return [
+        {
+          id: item.id,
+          name: localized(lang, item.ar, item.en),
+          qty,
+          unitPrice: item.price ?? 0,
+          lineTotal: (item.price ?? 0) * qty,
+          priceOnWa: item.price === null,
+          nuts: false,
+        },
+      ];
+    });
   }, [guests, occasion, lang, menu]);
+
+  const suggestion = useMemo(
+    () =>
+      baseSuggestion.flatMap<OrderLine>((line) => {
+        const qty = quantityEdits[line.id] ?? line.qty;
+        if (qty <= 0) return [];
+        return [{ ...line, qty, lineTotal: line.unitPrice * qty }];
+      }),
+    [baseSuggestion, quantityEdits],
+  );
 
   const total = suggestion.reduce((sum, line) => sum + line.lineTotal, 0);
   const allAvailable = suggestion.every(
@@ -60,6 +72,20 @@ export default function CalculatorSection() {
     family: 'occFamily',
     friends: 'occFriends',
     prep: 'occPrep',
+  };
+
+  const changeGuests = (value: number) => {
+    setGuests(value);
+    setQuantityEdits({});
+  };
+
+  const changeOccasion = (value: Occasion) => {
+    setOccasion(value);
+    setQuantityEdits({});
+  };
+
+  const setLineQty = (id: string, qty: number) => {
+    setQuantityEdits((current) => ({ ...current, [id]: Math.max(0, Math.min(99, qty)) }));
   };
 
   return (
@@ -74,7 +100,7 @@ export default function CalculatorSection() {
             {t('calcBadge')}
           </span>
           <h2 className="mt-4 font-ruqaa text-3xl text-cream-50 sm:text-4xl">{t('calcTitle')}</h2>
-          <p className="mt-3 max-w-lg text-sm leading-8 text-cream-300/70">{t('calcSub')}</p>
+          <p className="mt-3 max-w-lg text-sm leading-8 text-cream-200/90">{t('calcSub')}</p>
           <p className="mt-4 text-xs font-extrabold text-emerald-300">{t('calc48Note')}</p>
         </div>
 
@@ -92,10 +118,10 @@ export default function CalculatorSection() {
                 min={2}
                 max={30}
                 value={guests}
-                onChange={(event) => setGuests(Number(event.target.value))}
+                onChange={(event) => changeGuests(Number(event.target.value))}
                 className="w-full accent-gold-400"
               />
-              <div className="mt-1 flex justify-between text-[10px] text-cream-300/45">
+              <div className="mt-1 flex justify-between text-[10px] text-cream-200/80">
                 <span>2</span>
                 <span>30</span>
               </div>
@@ -107,7 +133,7 @@ export default function CalculatorSection() {
               </span>
               <select
                 value={occasion}
-                onChange={(event) => setOccasion(event.target.value as Occasion)}
+                onChange={(event) => changeOccasion(event.target.value as Occasion)}
                 className="field"
               >
                 {(Object.keys(occasionLabels) as Occasion[]).map((key) => (
@@ -120,33 +146,82 @@ export default function CalculatorSection() {
           </div>
 
           <div className="mt-6 rounded-2xl border border-cream-200/10 bg-espresso-950/50 p-4">
-            <h3 className="mb-3 text-xs font-extrabold text-gold-300">{t('previewTitle')}</h3>
-            <ul className="space-y-2 text-xs text-cream-200/80">
-              {suggestion.map((line) => (
-                <li key={line.id} className="flex items-center justify-between gap-3">
-                  <span className="truncate">
-                    {line.qty}× {line.name}
-                  </span>
-                  <span className="shrink-0 font-bold text-cream-100">
-                    {line.priceOnWa
-                      ? t('priceOnWhatsapp')
-                      : `${formatNumber(line.lineTotal)} ${t('currency')}`}
-                  </span>
-                </li>
-              ))}
-            </ul>
+            <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <h3 className="text-xs font-extrabold text-gold-300">{t('calcPreviewTitle')}</h3>
+                <p className="mt-1 text-[11px] text-cream-200/85">{t('calcEditHint')}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setQuantityEdits({})}
+                className="text-[11px] font-bold text-cream-200 underline underline-offset-4 hover:text-gold-300"
+              >
+                {t('calcReset')}
+              </button>
+            </div>
+
+            {suggestion.length === 0 ? (
+              <p className="rounded-xl bg-espresso-900/70 p-4 text-xs leading-6 text-cream-200/85">
+                {t('calcEmpty')}
+              </p>
+            ) : (
+              <ul className="space-y-2 text-xs text-cream-200/85">
+                {suggestion.map((line) => (
+                  <li
+                    key={line.id}
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-espresso-900/55 px-3 py-2"
+                  >
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate font-bold text-cream-100">{line.name}</p>
+                      <p className="mt-0.5 text-[10px] text-cream-200/80">
+                        {line.priceOnWa ? t('priceOnWhatsapp') : formatMoney(line.lineTotal, lang)}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => setLineQty(line.id, line.qty - 1)}
+                        className="flex h-7 w-7 items-center justify-center rounded-full bg-espresso-800 font-bold text-cream-100"
+                        aria-label={`${t('decreaseQty')}: ${line.name}`}
+                      >
+                        −
+                      </button>
+                      <span className="w-5 text-center font-extrabold text-cream-50">
+                        {line.qty}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setLineQty(line.id, line.qty + 1)}
+                        className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-500 font-bold text-espresso-950"
+                        aria-label={`${t('increaseQty')}: ${line.name}`}
+                      >
+                        <PlusIcon className="h-3.5 w-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setLineQty(line.id, 0)}
+                        className="flex h-7 w-7 items-center justify-center rounded-full text-red-300"
+                        aria-label={`${t('removeItem')}: ${line.name}`}
+                      >
+                        <TrashIcon className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
 
           <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <span className="block text-[10px] text-cream-300/55">{t('calcEstimated')}</span>
+              <span className="block text-[10px] text-cream-200/85">{t('calcEstimated')}</span>
               <span className="text-2xl font-extrabold text-emerald-400">
-                {formatNumber(total)} {t('currency')}
+                {formatSummaryTotal(total, suggestion, lang)}
               </span>
             </div>
             <button
               type="button"
-              disabled={!allAvailable}
+              disabled={!allAvailable || suggestion.length === 0}
               onClick={() => addBundle(suggestion)}
               className="primary-btn disabled:cursor-not-allowed disabled:opacity-45"
             >
