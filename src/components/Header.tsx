@@ -3,7 +3,9 @@ import { translate, type TranslationKey } from '../data/i18n';
 import { formatMoney, formatSummaryTotal } from '../lib/format';
 import { focusOrderDetails } from '../lib/orderValidation';
 import { useApp } from '../state/useApp';
+import AnnouncementBanner from './AnnouncementBanner';
 import { CartIcon, CloseIcon, MoonIcon, SunIcon } from './Icons';
+import TextSizeToggle from './TextSizeToggle';
 
 interface HeaderProps {
   onOpenFaq: () => void;
@@ -58,6 +60,10 @@ export default function Header({ onOpenFaq, onOpenHome, onToggleLang }: HeaderPr
 
   return (
     <header className="sticky top-0 z-40 border-b border-cream-200/10 bg-espresso-950/90 backdrop-blur-xl">
+      <div className="announcement-dropbar">
+        <AnnouncementBanner />
+      </div>
+
       <div className="shell flex h-[4.5rem] items-center justify-between gap-3">
         <a
           href="#top"
@@ -133,6 +139,8 @@ export default function Header({ onOpenFaq, onOpenHome, onToggleLang }: HeaderPr
         </nav>
 
         <div className="flex items-center gap-2">
+          <TextSizeToggle />
+
           <button
             type="button"
             onClick={toggleTheme}
@@ -262,30 +270,35 @@ export default function Header({ onOpenFaq, onOpenHome, onToggleLang }: HeaderPr
             className="border-t border-cream-200/10 bg-espresso-900 px-4 py-3"
             aria-hidden={!mobileOpen}
           >
-            <div className="shell grid grid-cols-2 gap-2">
-              {links.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
+            <div className="shell space-y-3">
+              <div className="rounded-2xl border border-cream-200/10 bg-espresso-850 p-2">
+                <AnnouncementBanner />
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                {links.map((link) => (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => {
+                      setMobileOpen(false);
+                      onOpenHome?.();
+                    }}
+                    className="rounded-xl bg-cream-200/5 px-3 py-2.5 text-sm font-bold text-cream-200"
+                  >
+                    {t(link.label)}
+                  </a>
+                ))}
+                <button
+                  type="button"
                   onClick={() => {
                     setMobileOpen(false);
-                    onOpenHome?.();
+                    onOpenFaq();
                   }}
                   className="rounded-xl bg-cream-200/5 px-3 py-2.5 text-sm font-bold text-cream-200"
                 >
-                  {t(link.label)}
-                </a>
-              ))}
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileOpen(false);
-                  onOpenFaq();
-                }}
-                className="rounded-xl bg-cream-200/5 px-3 py-2.5 text-sm font-bold text-cream-200"
-              >
-                {t('navFaq')}
-              </button>
+                  {t('navFaq')}
+                </button>
+              </div>
             </div>
           </nav>
         </div>

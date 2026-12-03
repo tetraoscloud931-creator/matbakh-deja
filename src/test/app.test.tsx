@@ -47,12 +47,31 @@ describe('storefront', () => {
     const thumbnails = screen.getAllByRole('button', { name: /تكبير صورة/ });
 
     expect(thumbnails.length).toBeGreaterThanOrEqual(3);
-    expect(thumbnails[0]).toHaveClass('h-14', 'w-14');
+    expect(thumbnails[0]).toHaveClass('h-11', 'w-11');
 
     await user.click(thumbnails[0]);
 
     expect(screen.getByRole('dialog', { name: /صورة صنف/ })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'إغلاق الصورة' })).toBeInTheDocument();
+  });
+
+  it('changes text size from the navbar accessibility toggle', async () => {
+    const user = userEvent.setup();
+    renderApp();
+
+    const toggle = screen.getByRole('button', { name: /تغيير حجم الخط/ });
+
+    expect(document.documentElement).toHaveAttribute('data-text-size', 'normal');
+
+    await user.click(toggle);
+    expect(document.documentElement).toHaveAttribute('data-text-size', 'large');
+
+    await user.click(toggle);
+    expect(document.documentElement).toHaveAttribute('data-text-size', 'small');
+
+    await user.click(toggle);
+    expect(document.documentElement).toHaveAttribute('data-text-size', 'normal');
+    expect(localStorage.getItem('matbakh-deja:v1:textSize')).toBe('normal');
   });
 
   it('shows the saved WhatsApp contact name in the order card', () => {

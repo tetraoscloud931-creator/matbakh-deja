@@ -23,6 +23,14 @@
   --color-gold-500: #cf933d;
   --color-gold-600: #a66a24;
 
+  /* No red: warm, calm replacements keep messaging readable for every customer. */
+  --color-red-100: #fdf3e4;
+  --color-red-300: #f5d89a;
+  --color-red-400: #eabf6a;
+  --color-red-500: #cf933d;
+  --color-red-600: #a66a24;
+  --color-red-950: #120b07;
+
   /* Deep, restrained greens instead of the default bright emeralds. */
   --color-emerald-200: #3ba77d;
   --color-emerald-300: #2f9e73;
@@ -580,4 +588,109 @@ html[dir='rtl'] .drawer-panel {
   .lightbox-panel {
     animation: none;
   }
+}
+
+/* Text-size accessibility toggle. */
+html[data-text-size='small'] {
+  font-size: 87.5%;
+}
+
+html[data-text-size='large'] {
+  font-size: 115%;
+}
+
+html[data-text-size='small'] .text-size-toggle,
+html[data-text-size='large'] .text-size-toggle {
+  /* Keep the toggle itself stable while the rest of the UI scales. */
+  font-size: 1rem;
+}
+
+.text-size-toggle {
+  position: relative;
+  z-index: 45;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  border: 1px solid rgb(240 221 189 / 0.25);
+  background: rgb(28 17 10 / 0.88);
+  color: var(--color-cream-100);
+  box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.75);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease,
+    transform 120ms ease;
+  /* Keep it readable regardless of page scaling. */
+  font-size: 1rem;
+  transform-origin: center;
+}
+
+.text-size-toggle:hover {
+  background: var(--color-gold-400);
+  color: var(--color-espresso-950);
+  border-color: var(--color-gold-400);
+}
+
+.text-size-toggle:active {
+  transform: scale(0.94);
+}
+
+.text-size-toggle-glyph {
+  font-family: var(--font-cairo);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.text-size-toggle[data-text-size='small'] .text-size-toggle-glyph {
+  font-size: 0.78rem;
+}
+
+.text-size-toggle[data-text-size='normal'] .text-size-toggle-glyph {
+  font-size: 0.92rem;
+}
+
+.text-size-toggle[data-text-size='large'] .text-size-toggle-glyph {
+  font-size: 1.12rem;
+}
+
+.text-size-toggle-hint {
+  font-size: 0.62rem;
+  line-height: 1;
+  opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-size-toggle {
+    transition: none;
+  }
+  .text-size-toggle:active {
+    transform: none;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+.announcement-dropbar {
+  display: flex;
+  justify-content: center;
+}
+
+.announcement-dropbar > * {
+  width: 100%;
+}
+
+.announcement-dropbar :is(div) {
+  border-radius: 0;
 }

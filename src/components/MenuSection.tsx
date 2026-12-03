@@ -66,12 +66,12 @@ export default function MenuSection() {
     <section id="menu" className="scroll-mt-24 py-12 sm:py-16 lg:py-20">
       <div className="shell">
         {!searching && category === 'all' && bestSellers.length > 0 && (
-          <div className="mb-10 sm:mb-16">
+          <div className="mb-8 sm:mb-12">
             <p className="text-xs font-extrabold tracking-widest text-gold-400">{t('bestOver')}</p>
             <h2 className="mt-2 font-ruqaa text-2xl text-cream-50 sm:text-3xl lg:text-4xl">
               {t('bestTitle')}
             </h2>
-            <div className="mt-4 grid gap-3 sm:mt-7 sm:gap-4 md:grid-cols-3">
+            <div className="mt-3 grid gap-2 sm:mt-5 sm:gap-3 md:grid-cols-3">
               {bestSellers.map((item) => (
                 <MenuItemCard key={`best-${item.id}`} item={item} />
               ))}
@@ -140,7 +140,7 @@ export default function MenuSection() {
               <p className="mb-4 text-xs font-extrabold text-gold-300" aria-live="polite">
                 {t('searchResults', { count: filtered.length })}
               </p>
-              <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+              <div className="grid gap-2 sm:grid-cols-2 sm:gap-3 lg:grid-cols-3">
                 {filtered.map((item) => (
                   <MenuItemCard key={item.id} item={item} />
                 ))}
@@ -187,7 +187,7 @@ export default function MenuSection() {
                       }`}
                     >
                       <div className="overflow-hidden">
-                        <div className="grid gap-3 p-3 sm:gap-4 sm:p-5 sm:grid-cols-2 lg:grid-cols-3">
+                        <div className="grid gap-2 p-2 sm:gap-3 sm:p-4 sm:grid-cols-2 lg:grid-cols-3">
                           {group.items.map((item) => (
                             <MenuItemCard key={item.id} item={item} />
                           ))}

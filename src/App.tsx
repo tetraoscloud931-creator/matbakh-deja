@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import AnnouncementBanner from './components/AnnouncementBanner';
 import BookingSection from './components/BookingSection';
 import CalculatorSection from './components/CalculatorSection';
 import CheckoutSection from './components/CheckoutSection';
@@ -82,7 +81,6 @@ export default function App() {
           <Dashboard />
         ) : page === 'faq' ? (
           <>
-            <AnnouncementBanner />
             <Header
               onOpenFaq={() => setPage('faq')}
               onOpenHome={() => setPage('home')}
@@ -97,7 +95,6 @@ export default function App() {
           </>
         ) : (
           <>
-            <AnnouncementBanner />
             <Header
               onOpenFaq={() => setPage('faq')}
               onOpenHome={() => setPage('home')}

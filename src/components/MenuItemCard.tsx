@@ -45,13 +45,13 @@ export default function MenuItemCard({ item }: { item: MenuItem }) {
             : 'border-cream-200/8 bg-espresso-900/60 opacity-70'
         }`}
       >
-        <div className="flex flex-1 flex-col p-4 sm:p-5">
-          <div className="flex items-start gap-3">
+        <div className="flex flex-1 flex-col p-3 sm:p-4">
+          <div className="flex items-start gap-2.5">
             <button
               type="button"
               onClick={() => setPhotoOpen(true)}
               aria-label={t('viewPhoto', { name })}
-              className="group/photo relative flex h-14 w-14 shrink-0 cursor-zoom-in overflow-hidden rounded-xl border border-cream-200/15 bg-espresso-900 transition hover:border-gold-400/60 sm:h-16 sm:w-16"
+              className="group/photo relative flex h-11 w-11 shrink-0 cursor-zoom-in overflow-hidden rounded-lg border border-cream-200/15 bg-espresso-900 transition hover:border-gold-400/60 sm:h-12 sm:w-12"
             >
               <MenuItemPhoto
                 item={item}
@@ -65,12 +65,12 @@ export default function MenuItemCard({ item }: { item: MenuItem }) {
             </button>
 
             <div className="min-w-0 flex-1">
-              <h3 className="font-ruqaa text-lg leading-relaxed text-cream-50">{name}</h3>
+              <h3 className="font-ruqaa text-base leading-snug text-cream-50">{name}</h3>
 
-              <div className="mt-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+              <div className="mt-1 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
                 <span className="text-[10px] text-cream-200/85">{t('priceLabel')}</span>
                 <span
-                  className={`text-base font-extrabold ${
+                  className={`text-sm font-extrabold ${
                     item.price === null ? 'text-gold-300' : 'text-emerald-400'
                   }`}
                 >
@@ -109,12 +109,12 @@ export default function MenuItemCard({ item }: { item: MenuItem }) {
                 )}
               </div>
 
-              <p className="mt-2 text-xs leading-5 text-cream-200/85">{description}</p>
+              <p className="mt-1.5 text-xs leading-5 text-cream-200/85">{description}</p>
             </div>
           </div>
 
           {item.hasNutsOption && item.available && (
-            <label className="mt-3 flex cursor-pointer items-center gap-2 text-xs font-bold text-cream-100">
+            <label className="mt-2 flex cursor-pointer items-center gap-2 text-xs font-bold text-cream-100">
               <input
                 type="checkbox"
                 checked={nuts}
@@ -125,7 +125,7 @@ export default function MenuItemCard({ item }: { item: MenuItem }) {
             </label>
           )}
 
-          <div className="mt-auto flex items-center justify-end gap-3 pt-4">
+          <div className="mt-auto flex items-center justify-end gap-2 pt-3">
             {item.available ? (
               inCart === 0 ? (
                 <button
