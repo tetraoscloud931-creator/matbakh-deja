@@ -358,6 +358,7 @@ export default function MenuEditorPanel() {
                           item={item}
                           className="h-full w-full"
                           showPlaceholderLabel={false}
+                          decorative
                         />
                         <span className="absolute bottom-1 end-1 flex h-6 w-6 items-center justify-center rounded-full bg-espresso-950/80 text-cream-100 ring-1 ring-cream-200/20">
                           <PhotoIcon className="h-3.5 w-3.5" />

@@ -10,12 +10,14 @@ interface MenuItemPhotoProps {
   item: MenuItem;
   className?: string;
   showPlaceholderLabel?: boolean;
+  decorative?: boolean;
 }
 
 export default function MenuItemPhoto({
   item,
   className = '',
   showPlaceholderLabel = true,
+  decorative = false,
 }: MenuItemPhotoProps) {
   const { lang } = useApp();
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
@@ -26,13 +28,15 @@ export default function MenuItemPhoto({
   return (
     <div
       className={`relative isolate overflow-hidden bg-espresso-900 ${className}`}
-      role={showPhoto ? undefined : 'img'}
-      aria-label={showPhoto ? undefined : translate(lang, 'illustrativePhotoAlt', { name })}
+      role={showPhoto || decorative ? undefined : 'img'}
+      aria-label={
+        showPhoto || decorative ? undefined : translate(lang, 'illustrativePhotoAlt', { name })
+      }
     >
       {showPhoto ? (
         <img
           src={safeImageUrl ?? ''}
-          alt={translate(lang, 'menuPhotoAlt', { name })}
+          alt={decorative ? '' : translate(lang, 'menuPhotoAlt', { name })}
           className="h-full w-full object-cover"
           loading="lazy"
           decoding="async"

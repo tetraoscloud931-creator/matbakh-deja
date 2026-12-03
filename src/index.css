@@ -539,6 +539,34 @@ html[dir='rtl'] .drawer-panel {
   }
 }
 
+.lightbox-backdrop {
+  animation: lightbox-fade-in 180ms ease-out both;
+}
+
+.lightbox-panel {
+  animation: lightbox-pop-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes lightbox-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes lightbox-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cart-float,
   .drawer-panel {
@@ -546,6 +574,10 @@ html[dir='rtl'] .drawer-panel {
     transform: none;
   }
   .popover-panel {
+    animation: none;
+  }
+  .lightbox-backdrop,
+  .lightbox-panel {
     animation: none;
   }
 }

@@ -81,6 +81,12 @@ export const PhotoIcon = ({ className }: IconProps) => (
   </Icon>
 );
 
+export const ExpandIcon = ({ className }: IconProps) => (
+  <Icon className={className}>
+    <path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5" />
+  </Icon>
+);
+
 export const CalendarIcon = ({ className }: IconProps) => (
   <Icon className={className}>
     <rect x="3" y="5" width="18" height="16" rx="2" />

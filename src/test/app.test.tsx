@@ -40,13 +40,19 @@ describe('storefront', () => {
     expect(screen.getByText(/لا توجد أصناف مطابقة لبحثك/)).toBeInTheDocument();
   });
 
-  it('shows a clearly sized illustrative image on menu cards', () => {
+  it('shows a small product thumbnail and opens a larger preview', async () => {
+    const user = userEvent.setup();
     renderApp();
 
-    const menuImages = screen.getAllByRole('img', { name: /صورة توضيحية لصنف/ });
+    const thumbnails = screen.getAllByRole('button', { name: /تكبير صورة/ });
 
-    expect(menuImages.length).toBeGreaterThanOrEqual(3);
-    expect(menuImages[0]).toHaveClass('aspect-[16/10]');
+    expect(thumbnails.length).toBeGreaterThanOrEqual(3);
+    expect(thumbnails[0]).toHaveClass('h-14', 'w-14');
+
+    await user.click(thumbnails[0]);
+
+    expect(screen.getByRole('dialog', { name: /صورة صنف/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'إغلاق الصورة' })).toBeInTheDocument();
   });
 
   it('shows the saved WhatsApp contact name in the order card', () => {
