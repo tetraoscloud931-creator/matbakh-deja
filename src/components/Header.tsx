@@ -60,13 +60,6 @@ export default function Header({ onOpenFaq, onOpenHome, onToggleLang }: HeaderPr
 
   return (
     <header className="sticky top-0 z-40 border-b border-cream-200/10 bg-espresso-950/90 backdrop-blur-xl">
-      <div className="dropbar">
-        <div className="dropbar-inner shell">
-          <AnnouncementBanner />
-          <TextSizeControls />
-        </div>
-      </div>
-
       <div className="shell flex h-[4.5rem] items-center justify-between gap-3">
         <a
           href="#top"
@@ -268,13 +261,14 @@ export default function Header({ onOpenFaq, onOpenHome, onToggleLang }: HeaderPr
       >
         <div className="overflow-hidden">
           <nav
-            className="border-t border-cream-200/10 bg-espresso-900 px-4 py-3"
+            className="dropbar border-t border-cream-200/10 bg-espresso-900 px-4 py-3"
             aria-hidden={!mobileOpen}
           >
             <div className="shell space-y-3">
               <div className="rounded-2xl border border-cream-200/10 bg-espresso-850 p-2">
                 <AnnouncementBanner />
               </div>
+              <TextSizeControls />
               <div className="grid grid-cols-2 gap-2">
                 {links.map((link) => (
                   <a

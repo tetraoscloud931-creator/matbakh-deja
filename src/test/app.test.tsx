@@ -59,6 +59,8 @@ describe('storefront', () => {
     const user = userEvent.setup();
     renderApp();
 
+    await user.click(screen.getByRole('button', { name: 'القائمة' }));
+
     expect(screen.getByRole('group', { name: /تغيير حجم الخط/ })).toBeInTheDocument();
 
     const decrease = screen.getByRole('button', { name: 'تصغير الخط' });
