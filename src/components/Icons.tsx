@@ -73,6 +73,14 @@ export const CopyIcon = ({ className }: IconProps) => (
   </Icon>
 );
 
+export const PhotoIcon = ({ className }: IconProps) => (
+  <Icon className={className}>
+    <rect x="3" y="5" width="18" height="15" rx="2" />
+    <circle cx="8.5" cy="10" r="1.5" />
+    <path d="m4 17 4.5-4.5 3.5 3 3-2.5 5 4" />
+  </Icon>
+);
+
 export const CalendarIcon = ({ className }: IconProps) => (
   <Icon className={className}>
     <rect x="3" y="5" width="18" height="16" rx="2" />

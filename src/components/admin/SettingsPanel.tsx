@@ -1,5 +1,7 @@
-import { useState, type FormEvent } from 'react';
+import { useRef, useState, type ChangeEvent, type FormEvent } from 'react';
+import { fileToContactPhoto, normalizeContactPhotoUrl } from '../../lib/contactPhoto';
 import { useApp } from '../../state/useApp';
+import ContactAvatar from '../ContactAvatar';
 
 export default function SettingsPanel() {
   const {
@@ -7,13 +9,70 @@ export default function SettingsPanel() {
     setBanner,
     readiness,
     setReadiness,
+    contact,
+    setContact,
     setupKeyAvailable,
     changeDashboardPin,
     resetDashboardPin,
+    pushToast,
   } = useApp();
   const [pinForm, setPinForm] = useState({ current: '', next: '', confirm: '' });
   const [resetForm, setResetForm] = useState({ setupKey: '', next: '' });
   const [message, setMessage] = useState('');
+  const [photoUrl, setPhotoUrl] = useState(() =>
+    contact.photoUrl.startsWith('data:') ? '' : contact.photoUrl,
+  );
+  const [photoMessage, setPhotoMessage] = useState('');
+  const [uploadingPhoto, setUploadingPhoto] = useState(false);
+  const photoInput = useRef<HTMLInputElement>(null);
+
+  const photoErrorMessage = (error: unknown) => {
+    const code = error instanceof Error ? error.message : '';
+    if (code === 'TOO_LARGE') return 'الصورة كبيرة أوي — اختاري صورة أقل من 6 ميجا.';
+    if (code === 'UNSUPPORTED_TYPE') return 'الصيغة مش مدعومة — JPG أو PNG أو WebP بس.';
+    return 'مش قادرة أقرأ الصورة دي. جرّبي صورة تانية.';
+  };
+
+  const handlePhotoUpload = async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    setUploadingPhoto(true);
+    setPhotoMessage('');
+    try {
+      const dataUrl = await fileToContactPhoto(file);
+      setContact({ photoUrl: dataUrl });
+      setPhotoUrl('');
+      setPhotoMessage('تم حفظ الصورة ✓');
+      pushToast('تم تحديث صورة واتساب ✓');
+    } catch (error) {
+      setPhotoMessage(photoErrorMessage(error));
+      pushToast(photoErrorMessage(error), 'error');
+    } finally {
+      setUploadingPhoto(false);
+      event.target.value = '';
+    }
+  };
+
+  const applyPhotoUrl = () => {
+    const normalized = normalizeContactPhotoUrl(photoUrl);
+    if (normalized === null) {
+      setPhotoMessage('الرابط لازم يبدأ بـ https:// أو يكون مسار داخلي زي /photo.jpg.');
+      return;
+    }
+    setContact({ photoUrl: normalized });
+    setPhotoUrl(normalized.startsWith('data:') ? '' : normalized);
+    setPhotoMessage(normalized ? 'تم حفظ رابط الصورة ✓' : 'تم مسح الصورة.');
+    pushToast(normalized ? 'تم تحديث صورة واتساب ✓' : 'تم مسح صورة واتساب');
+  };
+
+  const clearPhoto = () => {
+    setContact({ photoUrl: '' });
+    setPhotoUrl('');
+    setPhotoMessage('تم مسح الصورة.');
+    if (photoInput.current) photoInput.current.value = '';
+    pushToast('تم مسح صورة واتساب');
+  };
 
   const changePin = async (event: FormEvent) => {
     event.preventDefault();
@@ -187,6 +246,103 @@ export default function SettingsPanel() {
         {message && (
           <p className="rounded-xl bg-espresso-800 px-3 py-2 text-xs font-bold text-gold-300">
             {message}
+          </p>
+        )}
+      </section>
+
+      <section className="panel space-y-4 p-5 sm:p-6 lg:col-span-2">
+        <div>
+          <h3 className="font-ruqaa text-2xl text-cream-50">صورة واتساب</h3>
+          <p className="mt-1 text-xs leading-6 text-cream-300/60">
+            الصورة دي بتظهر جنب رقمك في خانة <bdi dir="ltr">Order Now</bdi> في أول الموقع، علشان
+            الناس تعرف مين اللي بترد عليها.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-cream-200/10 bg-espresso-900/60 p-3">
+          <ContactAvatar photoUrl={contact.photoUrl} name={contact.nameAr} className="h-14 w-14" />
+          <div className="min-w-0">
+            <p className="text-[11px] font-bold text-cream-300/60">المعاينة</p>
+            <p className="truncate text-sm font-extrabold text-cream-50">
+              {contact.nameAr || 'مطبخ ديجا'}
+            </p>
+            <p className="mt-0.5 text-[11px] text-cream-300/60">
+              {contact.photoUrl ? 'الصورة ظاهرة في الخانة.' : 'مفيش صورة — بيظهر حرف الاسم.'}
+            </p>
+          </div>
+        </div>
+
+        <div className="grid gap-3 sm:grid-cols-2">
+          <label className="block">
+            <span className="mb-1 block text-xs font-bold text-cream-300/75">الاسم بالعربي</span>
+            <input
+              className="field"
+              value={contact.nameAr}
+              onChange={(event) => setContact({ nameAr: event.target.value })}
+              placeholder="مريم"
+            />
+          </label>
+          <label className="block">
+            <span className="mb-1 block text-xs font-bold text-cream-300/75">الاسم بالإنجليزي</span>
+            <input
+              className="field"
+              dir="ltr"
+              value={contact.nameEn}
+              onChange={(event) => setContact({ nameEn: event.target.value })}
+              placeholder="Mariam"
+            />
+          </label>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <label className="ghost-btn cursor-pointer">
+            {uploadingPhoto ? 'بجهّز الصورة…' : 'ارفعي صورة من الجهاز'}
+            <input
+              ref={photoInput}
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              className="sr-only"
+              onChange={handlePhotoUpload}
+              disabled={uploadingPhoto}
+            />
+          </label>
+          <button
+            type="button"
+            onClick={clearPhoto}
+            disabled={!contact.photoUrl}
+            className="ghost-btn disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            إزالة الصورة
+          </button>
+          <span className="text-[11px] text-cream-300/50">JPG / PNG / WebP — أقل من 6 ميجا</span>
+        </div>
+
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            applyPhotoUrl();
+          }}
+          className="flex flex-col gap-2 sm:flex-row"
+        >
+          <label className="min-w-0 flex-1">
+            <span className="sr-only">رابط صورة واتساب</span>
+            <input
+              className="field"
+              dir="ltr"
+              inputMode="url"
+              placeholder="https://example.com/mariam.jpg"
+              value={photoUrl}
+              onChange={(event) => setPhotoUrl(event.target.value)}
+            />
+          </label>
+          <button type="submit" className="ghost-btn shrink-0">
+            استخدمي الرابط
+          </button>
+        </form>
+
+        {photoMessage && (
+          <p role="status" className="text-xs font-bold text-gold-300">
+            {photoMessage}
           </p>
         )}
       </section>

@@ -1,9 +1,11 @@
-import { useState } from 'react';
+import { useState, type ChangeEvent } from 'react';
 import { CATEGORIES } from '../../data/menu';
 import { formatMoney } from '../../lib/format';
+import { fileToMenuPhoto, normalizeMenuPhotoUrl } from '../../lib/menuPhoto';
 import { useApp } from '../../state/useApp';
 import type { ArtType, CategoryId } from '../../types';
-import { PlusIcon, TrashIcon } from '../Icons';
+import { PhotoIcon, PlusIcon, TrashIcon } from '../Icons';
+import MenuItemPhoto from '../MenuItemPhoto';
 
 interface Draft {
   price: string;
@@ -20,6 +22,10 @@ export default function MenuEditorPanel() {
   const { menu, updateMenuItem, addMenuItem, deleteCustomItem, pushToast } = useApp();
   const [search, setSearch] = useState('');
   const [overrides, setOverrides] = useState<Record<string, Partial<Draft>>>({});
+  const [photoEditorId, setPhotoEditorId] = useState<string | null>(null);
+  const [photoUrl, setPhotoUrl] = useState('');
+  const [photoMessage, setPhotoMessage] = useState('');
+  const [photoBusyId, setPhotoBusyId] = useState<string | null>(null);
   const [form, setForm] = useState({
     ar: '',
     en: '',
@@ -42,6 +48,60 @@ export default function MenuEditorPanel() {
     if (!trimmed) return null;
     const value = Number(trimmed);
     return Number.isFinite(value) && value >= 0 ? Math.round(value) : null;
+  };
+
+  const photoErrorMessage = (error: unknown) => {
+    const code = error instanceof Error ? error.message : '';
+    if (code === 'TOO_LARGE') return 'الصورة كبيرة أوي — اختاري صورة أقل من 6 ميجا.';
+    if (code === 'UNSUPPORTED_TYPE') return 'الصيغة مش مدعومة — JPG أو PNG أو WebP بس.';
+    return 'مش قادرة أقرأ الصورة دي. جرّبي صورة تانية.';
+  };
+
+  const togglePhotoEditor = (itemId: string) => {
+    setPhotoEditorId((current) => (current === itemId ? null : itemId));
+    setPhotoUrl('');
+    setPhotoMessage('');
+  };
+
+  const handleItemPhotoUpload = async (itemId: string, event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    setPhotoBusyId(itemId);
+    setPhotoMessage('');
+    try {
+      const dataUrl = await fileToMenuPhoto(file);
+      updateMenuItem(itemId, { imageUrl: dataUrl });
+      setPhotoUrl('');
+      setPhotoMessage('تم حفظ صورة الصنف ✓');
+      pushToast('تم تحديث صورة الصنف ✓');
+    } catch (error) {
+      const message = photoErrorMessage(error);
+      setPhotoMessage(message);
+      pushToast(message, 'error');
+    } finally {
+      setPhotoBusyId(null);
+      event.target.value = '';
+    }
+  };
+
+  const applyItemPhotoUrl = (itemId: string) => {
+    const normalized = normalizeMenuPhotoUrl(photoUrl);
+    if (normalized === null) {
+      setPhotoMessage('الرابط لازم يبدأ بـ https:// أو يكون مسار داخلي زي /dishes/photo.jpg.');
+      return;
+    }
+    updateMenuItem(itemId, { imageUrl: normalized });
+    setPhotoUrl(normalized.startsWith('data:') ? '' : normalized);
+    setPhotoMessage(normalized ? 'تم حفظ رابط الصورة ✓' : 'تم مسح صورة الصنف.');
+    pushToast(normalized ? 'تم تحديث صورة الصنف ✓' : 'تم مسح صورة الصنف');
+  };
+
+  const clearItemPhoto = (itemId: string) => {
+    updateMenuItem(itemId, { imageUrl: '' });
+    setPhotoUrl('');
+    setPhotoMessage('تم مسح صورة الصنف.');
+    pushToast('تم مسح صورة الصنف');
   };
 
   const publish = () => {
@@ -91,8 +151,8 @@ export default function MenuEditorPanel() {
     <div className="space-y-6">
       <section className="flex flex-col gap-4 rounded-2xl border border-cream-200/10 bg-espresso-850 p-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="max-w-xl text-xs leading-6 text-cream-200/75">
-          عدّلي أي سعر أو خلّي الصنف «خلصان»، ثم دوسي «نشر على الموقع». اتركي السعر فارغاً لو السعر على
-          واتساب.
+          عدّلي أي سعر أو خلّي الصنف «خلصان»، واضغطي على صورة الصنف لإضافة صورة حقيقية، ثم دوسي «نشر
+          على الموقع». اتركي السعر فارغاً لو السعر على واتساب.
         </p>
         <button type="button" onClick={publish} className="primary-btn shrink-0">
           ✓ نشر على الموقع
@@ -287,9 +347,28 @@ export default function MenuEditorPanel() {
                       key={item.id}
                       className="flex flex-wrap items-center justify-between gap-3 py-3"
                     >
-                      <div className="min-w-0">
+                      <button
+                        type="button"
+                        onClick={() => togglePhotoEditor(item.id)}
+                        aria-expanded={photoEditorId === item.id}
+                        aria-label={`${item.imageUrl ? 'تغيير صورة' : 'إضافة صورة'} ${item.ar}`}
+                        className="relative h-16 w-24 shrink-0 overflow-hidden rounded-xl border border-cream-200/15 transition hover:border-gold-400/50"
+                      >
+                        <MenuItemPhoto
+                          item={item}
+                          className="h-full w-full"
+                          showPlaceholderLabel={false}
+                        />
+                        <span className="absolute bottom-1 end-1 flex h-6 w-6 items-center justify-center rounded-full bg-espresso-950/80 text-cream-100 ring-1 ring-cream-200/20">
+                          <PhotoIcon className="h-3.5 w-3.5" />
+                        </span>
+                      </button>
+                      <div className="min-w-0 flex-1">
                         <strong className="text-sm text-cream-50">{item.ar}</strong>
                         <p className="text-[11px] text-cream-300/50">{item.unitAr}</p>
+                        <p className="mt-0.5 text-[10px] font-bold text-gold-300/70">
+                          {item.imageUrl ? 'صورة مخصصة للصنف' : 'صورة توضيحية — اضغطي لإضافة صورة'}
+                        </p>
                       </div>
                       <div className="flex flex-wrap items-center gap-2">
                         <input
@@ -332,6 +411,77 @@ export default function MenuEditorPanel() {
                           </button>
                         )}
                       </div>
+
+                      {photoEditorId === item.id && (
+                        <div className="basis-full rounded-2xl border border-cream-200/10 bg-espresso-900/50 p-3">
+                          <div className="flex flex-col gap-3 sm:flex-row">
+                            <MenuItemPhoto
+                              item={item}
+                              className="aspect-[16/10] w-full rounded-xl border border-cream-200/10 sm:w-44"
+                              showPlaceholderLabel={false}
+                            />
+                            <div className="min-w-0 flex-1 space-y-2">
+                              <div className="flex flex-wrap items-center gap-2">
+                                <label className="ghost-btn cursor-pointer">
+                                  {photoBusyId === item.id
+                                    ? 'بجهّز الصورة…'
+                                    : item.imageUrl
+                                      ? 'استبدلي الصورة'
+                                      : 'ارفعي صورة من الجهاز'}
+                                  <input
+                                    type="file"
+                                    accept="image/jpeg,image/png,image/webp"
+                                    className="sr-only"
+                                    onChange={(event) => handleItemPhotoUpload(item.id, event)}
+                                    disabled={photoBusyId === item.id}
+                                  />
+                                </label>
+                                <button
+                                  type="button"
+                                  onClick={() => clearItemPhoto(item.id)}
+                                  disabled={!item.imageUrl}
+                                  className="ghost-btn disabled:cursor-not-allowed disabled:opacity-40"
+                                >
+                                  إزالة الصورة
+                                </button>
+                              </div>
+
+                              <form
+                                onSubmit={(event) => {
+                                  event.preventDefault();
+                                  applyItemPhotoUrl(item.id);
+                                }}
+                                className="flex flex-col gap-2 sm:flex-row"
+                              >
+                                <label className="min-w-0 flex-1">
+                                  <span className="sr-only">رابط صورة {item.ar}</span>
+                                  <input
+                                    className="field"
+                                    dir="ltr"
+                                    inputMode="url"
+                                    placeholder="https://example.com/dish.jpg"
+                                    value={photoUrl}
+                                    onChange={(event) => setPhotoUrl(event.target.value)}
+                                  />
+                                </label>
+                                <button type="submit" className="ghost-btn shrink-0">
+                                  استخدمي الرابط
+                                </button>
+                              </form>
+
+                              <p className="text-[11px] leading-5 text-cream-300/50">
+                                JPG / PNG / WebP — أقل من 6 ميجا. الصورة بتتقص 16:10 وتظهر واضحة في
+                                كارت الصنف.
+                              </p>
+                              {photoMessage && (
+                                <p role="status" className="text-xs font-bold text-gold-300">
+                                  {photoMessage}
+                                </p>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                      )}
                     </div>
                   );
                 })}

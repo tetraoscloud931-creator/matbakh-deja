@@ -39,4 +39,25 @@ describe('storefront', () => {
 
     expect(screen.getByText(/لا توجد أصناف مطابقة لبحثك/)).toBeInTheDocument();
   });
+
+  it('shows a clearly sized illustrative image on menu cards', () => {
+    renderApp();
+
+    const menuImages = screen.getAllByRole('img', { name: /صورة توضيحية لصنف/ });
+
+    expect(menuImages.length).toBeGreaterThanOrEqual(3);
+    expect(menuImages[0]).toHaveClass('aspect-[16/10]');
+  });
+
+  it('shows the saved WhatsApp contact name in the order card', () => {
+    localStorage.setItem(
+      'matbakh-deja:v1:contact',
+      JSON.stringify({ photoUrl: '', nameAr: 'مريم', nameEn: 'Mariam' }),
+    );
+
+    renderApp();
+
+    const label = screen.getByText('بتكلّمي مع');
+    expect(label.parentElement).toHaveTextContent('مريم');
+  });
 });

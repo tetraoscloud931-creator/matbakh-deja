@@ -91,6 +91,12 @@ export interface ReadinessSettings {
   msgEn: string;
 }
 
+export interface ContactIdentitySettings {
+  photoUrl: string;
+  nameAr: string;
+  nameEn: string;
+}
+
 export interface CustomerDetails {
   name: string;
   area: string;

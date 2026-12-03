@@ -1,8 +1,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { DEFAULT_BANNER, DEFAULT_READINESS, DEFAULT_WA_TEMPLATE } from '../data/constants';
+import {
+  DEFAULT_BANNER,
+  DEFAULT_CONTACT,
+  DEFAULT_READINESS,
+  DEFAULT_WA_TEMPLATE,
+} from '../data/constants';
 import { DEFAULT_MENU } from '../data/menu';
 import { localized } from '../lib/format';
 import { getMinPickupIso } from '../lib/booking';
+import { normalizeContactPhotoUrl } from '../lib/contactPhoto';
 import {
   getSetupKey,
   hashPin,
@@ -20,6 +26,7 @@ import type {
   BannerSettings,
   Cart,
   CategoryId,
+  ContactIdentitySettings,
   CustomerDetails,
   DashboardOrder,
   Feast,
@@ -79,6 +86,7 @@ export interface AppContextValue {
   setDetail: <K extends keyof CustomerDetails>(key: K, value: CustomerDetails[K]) => void;
   banner: BannerSettings;
   readiness: ReadinessSettings;
+  contact: ContactIdentitySettings;
   waTemplate: string;
   orders: DashboardOrder[];
   presets: RecurringPreset[];
@@ -104,6 +112,7 @@ export interface AppContextValue {
   saveWaTemplate: (template: string) => void;
   setBanner: (patch: Partial<BannerSettings>) => void;
   setReadiness: (patch: Partial<ReadinessSettings>) => void;
+  setContact: (patch: Partial<ContactIdentitySettings>) => void;
   unlockDashboard: (pin: string) => Promise<boolean>;
   setupDashboardPin: (setupKey: string, pin: string) => Promise<boolean>;
   resetDashboardPin: (setupKey: string, pin: string) => Promise<boolean>;
@@ -119,6 +128,7 @@ const KEYS = {
   cart: 'matbakh-deja:v1:cart',
   banner: 'matbakh-deja:v1:banner',
   readiness: 'matbakh-deja:v1:readiness',
+  contact: 'matbakh-deja:v1:contact',
   template: 'matbakh-deja:v1:wa-template',
   orders: 'matbakh-deja:v1:orders',
   presets: 'matbakh-deja:v1:presets',
@@ -171,6 +181,16 @@ function isReadiness(value: unknown): value is ReadinessSettings {
   return isRecord(value) && typeof value.mode === 'string' && typeof value.msgAr === 'string';
 }
 
+function isContact(value: unknown): value is ContactIdentitySettings {
+  return (
+    isRecord(value) &&
+    typeof value.photoUrl === 'string' &&
+    normalizeContactPhotoUrl(value.photoUrl) !== null &&
+    typeof value.nameAr === 'string' &&
+    typeof value.nameEn === 'string'
+  );
+}
+
 function isOrderLine(value: unknown): value is OrderLine {
   return (
     isRecord(value) &&
@@ -219,6 +239,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [readiness, setReadinessState] = useState<ReadinessSettings>(() =>
     readStorage<ReadinessSettings>(KEYS.readiness, DEFAULT_READINESS, isReadiness),
   );
+  const [contact, setContactState] = useState<ContactIdentitySettings>(() =>
+    readStorage<ContactIdentitySettings>(KEYS.contact, DEFAULT_CONTACT, isContact),
+  );
   const [waTemplate, setWaTemplateState] = useState<string>(() =>
     readStorage<string>(KEYS.template, DEFAULT_WA_TEMPLATE, (value) => typeof value === 'string'),
   );
@@ -247,6 +270,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   useEffect(() => writeStorage(KEYS.cart, cart), [cart]);
   useEffect(() => writeStorage(KEYS.banner, banner), [banner]);
   useEffect(() => writeStorage(KEYS.readiness, readiness), [readiness]);
+  useEffect(() => writeStorage(KEYS.contact, contact), [contact]);
   useEffect(() => writeStorage(KEYS.template, waTemplate), [waTemplate]);
   useEffect(() => writeStorage(KEYS.orders, orders), [orders]);
   useEffect(() => writeStorage(KEYS.presets, presets), [presets]);
@@ -620,6 +644,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setReadinessState((current) => ({ ...current, ...patch }));
   }, []);
 
+  const setContact = useCallback((patch: Partial<ContactIdentitySettings>) => {
+    setContactState((current) => ({ ...current, ...patch }));
+  }, []);
+
   const unlockDashboard = useCallback(
     async (pin: string) => {
       const valid = await verifyPin(pin.trim(), pinRecord);
@@ -682,6 +710,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setDetail,
       banner,
       readiness,
+      contact,
       waTemplate,
       orders,
       presets,
@@ -707,6 +736,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       saveWaTemplate,
       setBanner,
       setReadiness,
+      setContact,
       unlockDashboard,
       setupDashboardPin,
       resetDashboardPin,
@@ -727,6 +757,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setDetail,
       banner,
       readiness,
+      contact,
       waTemplate,
       orders,
       presets,
@@ -751,6 +782,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       saveWaTemplate,
       setBanner,
       setReadiness,
+      setContact,
       unlockDashboard,
       setupDashboardPin,
       resetDashboardPin,

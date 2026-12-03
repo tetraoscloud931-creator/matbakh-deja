@@ -3,6 +3,7 @@ import { INSTAGRAM_URL, PHONE_DISPLAY, TIKTOK_URL } from '../data/constants';
 import { translate } from '../data/i18n';
 import { copyText } from '../lib/clipboard';
 import { useApp } from '../state/useApp';
+import ContactAvatar from './ContactAvatar';
 import { ArrowIcon, InstagramIcon, TikTokIcon, WhatsAppIcon } from './Icons';
 
 const MAIN_IMAGE =
@@ -11,9 +12,10 @@ const SWEETS_IMAGE =
   'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=80';
 
 export default function Hero() {
-  const { lang, pushToast } = useApp();
+  const { lang, pushToast, contact } = useApp();
   const t = (key: Parameters<typeof translate>[1]) => translate(lang, key);
   const [copied, setCopied] = useState(false);
+  const contactName = lang === 'ar' ? contact.nameAr : contact.nameEn;
 
   const copyPhone = async () => {
     const ok = await copyText(PHONE_DISPLAY);
@@ -63,13 +65,28 @@ export default function Hero() {
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-4 lg:justify-start">
-            <div className="rounded-2xl border border-cream-200/20 bg-cream-200/10 px-5 py-3 backdrop-blur">
-              <span
-                dir="ltr"
-                className="inline-block rounded-full bg-gold-400 px-3.5 py-0.5 font-display text-xs italic tracking-wide text-espresso-950 shadow-sm"
-              >
-                Order Now
-              </span>
+            <div className="max-w-full rounded-2xl border border-cream-200/20 bg-cream-200/10 px-4 py-3 backdrop-blur sm:px-5">
+              <div className="flex items-center justify-between gap-3">
+                <span
+                  dir="ltr"
+                  className="inline-block shrink-0 rounded-full bg-gold-400 px-3.5 py-0.5 font-display text-xs italic tracking-wide text-espresso-950 shadow-sm"
+                >
+                  Order Now
+                </span>
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <div className="min-w-0 text-start">
+                    <p className="text-[10px] font-bold text-cream-200/70">{t('chatWith')}</p>
+                    <p className="max-w-[9.5rem] truncate text-xs font-extrabold text-cream-50 sm:max-w-[12rem] sm:text-sm">
+                      <bdi dir={lang === 'ar' ? 'rtl' : 'ltr'}>{contactName}</bdi>
+                    </p>
+                  </div>
+                  <ContactAvatar
+                    photoUrl={contact.photoUrl}
+                    name={contactName}
+                    className="h-9 w-9 sm:h-10 sm:w-10"
+                  />
+                </div>
+              </div>
               <div className="my-2.5 h-1 w-full rounded-full bg-gold-400/60" aria-hidden="true" />
               <div className="flex items-center gap-3">
                 <a

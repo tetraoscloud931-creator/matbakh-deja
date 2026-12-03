@@ -1,3 +1,5 @@
+import type { ContactIdentitySettings } from '../types';
+
 export const WHATSAPP_NUMBER = '201038856644';
 export const PHONE_DISPLAY = '01038856644';
 export const INSTAGRAM_URL = 'https://www.instagram.com/matbkhdeja_2000';
@@ -61,6 +63,12 @@ export const DEFAULT_READINESS = {
   mode: 'open48' as const,
   msgAr: 'التحضير طازة بلحوم بلدي ودجاج فريش — يُرجى الحجز قبل الميعاد بـ 48 ساعة على الأقل.',
   msgEn: 'Freshly prepared with baladi meat and fresh poultry — please book at least 48h ahead.',
+};
+
+export const DEFAULT_CONTACT: ContactIdentitySettings = {
+  photoUrl: '',
+  nameAr: 'مطبخ ديجا',
+  nameEn: 'Matbkh Deja',
 };
 
 export const CAIRO_AREAS = [
