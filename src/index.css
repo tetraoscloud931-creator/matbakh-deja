@@ -23,13 +23,13 @@
   --color-gold-500: #cf933d;
   --color-gold-600: #a66a24;
 
-  /* No red: warm, calm replacements keep messaging readable for every customer. */
-  --color-red-100: #fdf3e4;
-  --color-red-300: #f5d89a;
-  --color-red-400: #eabf6a;
-  --color-red-500: #cf933d;
-  --color-red-600: #a66a24;
-  --color-red-950: #120b07;
+  /* Pure red accents/errors (never yellowed down). */
+  --color-red-100: #ffe5e5;
+  --color-red-300: #ff0000;
+  --color-red-400: #ff0000;
+  --color-red-500: #ff0000;
+  --color-red-600: #e60000;
+  --color-red-950: #330000;
 
   /* Deep, restrained greens instead of the default bright emeralds. */
   --color-emerald-200: #3ba77d;
@@ -599,79 +599,88 @@ html[data-text-size='large'] {
   font-size: 115%;
 }
 
-html[data-text-size='small'] .text-size-toggle,
-html[data-text-size='large'] .text-size-toggle {
-  /* Keep the toggle itself stable while the rest of the UI scales. */
+html[data-text-size='small'] .text-size-control,
+html[data-text-size='large'] .text-size-control {
+  /* Keep the controls stable while the rest of the UI scales. */
   font-size: 1rem;
 }
 
-.text-size-toggle {
-  position: relative;
-  z-index: 45;
+.text-size-control {
   display: inline-flex;
-  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+  padding: 0.25rem;
+  border-radius: 9999px;
+  border: 1px solid rgb(240 221 189 / 0.25);
+  background: var(--color-espresso-950);
+  color: var(--color-cream-100);
+  box-shadow: 0 8px 24px -14px rgb(0 0 0 / 0.6);
+  /* Keep it readable regardless of page scaling. */
+  font-size: 1rem;
+}
+
+.text-size-status {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.1rem;
+  min-width: 2rem;
+  padding-inline: 0.4rem;
+  font-family: var(--font-cairo);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--color-cream-100);
+}
+
+.text-size-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 44px;
   height: 44px;
-  flex-shrink: 0;
   border-radius: 9999px;
   border: 1px solid rgb(240 221 189 / 0.25);
   background: rgb(28 17 10 / 0.88);
   color: var(--color-cream-100);
-  box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.75);
-  backdrop-filter: blur(8px);
   cursor: pointer;
   transition:
     background 180ms ease,
     color 180ms ease,
     border-color 180ms ease,
     transform 120ms ease;
-  /* Keep it readable regardless of page scaling. */
-  font-size: 1rem;
-  transform-origin: center;
-}
-
-.text-size-toggle:hover {
-  background: var(--color-gold-400);
-  color: var(--color-espresso-950);
-  border-color: var(--color-gold-400);
-}
-
-.text-size-toggle:active {
-  transform: scale(0.94);
-}
-
-.text-size-toggle-glyph {
   font-family: var(--font-cairo);
   font-weight: 800;
   line-height: 1;
 }
 
-.text-size-toggle[data-text-size='small'] .text-size-toggle-glyph {
+.text-size-button:hover:not(:disabled) {
+  background: var(--color-gold-400);
+  color: var(--color-espresso-950);
+  border-color: var(--color-gold-400);
+}
+
+.text-size-button:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.text-size-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.text-size-decrease-glyph {
   font-size: 0.78rem;
 }
 
-.text-size-toggle[data-text-size='normal'] .text-size-toggle-glyph {
-  font-size: 0.92rem;
-}
-
-.text-size-toggle[data-text-size='large'] .text-size-toggle-glyph {
-  font-size: 1.12rem;
-}
-
-.text-size-toggle-hint {
-  font-size: 0.62rem;
-  line-height: 1;
-  opacity: 0.7;
+.text-size-increase-glyph {
+  font-size: 1.05rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .text-size-toggle {
+  .text-size-button {
     transition: none;
   }
-  .text-size-toggle:active {
+  .text-size-button:active {
     transform: none;
   }
 }
@@ -682,15 +691,59 @@ html[data-text-size='large'] .text-size-toggle {
   }
 }
 
-.announcement-dropbar {
+/* Light theme */
+html[data-theme='light'] .text-size-control {
+  border-color: rgb(90 58 36 / 0.25);
+  background: var(--color-cream-50);
+  color: var(--color-espresso-800);
+}
+
+html[data-theme='light'] .text-size-status {
+  color: var(--color-espresso-800);
+}
+
+html[data-theme='light'] .text-size-button {
+  border-color: rgb(90 58 36 / 0.25);
+  background: var(--color-cream-100);
+  color: var(--color-espresso-800);
+}
+
+html[data-theme='light'] .text-size-button:hover:not(:disabled) {
+  background: var(--color-gold-400);
+  color: var(--color-espresso-950);
+  border-color: var(--color-gold-400);
+}
+
+/* Dropbar inside the navbar */
+.dropbar {
+  border-top: 1px solid rgb(240 221 189 / 0.12);
+  background: rgb(18 11 7 / 0.55);
+}
+
+html[data-theme='light'] .dropbar {
+  border-top-color: rgb(90 58 36 / 0.18);
+  background: rgb(246 239 226 / 0.7);
+}
+
+.dropbar-inner {
   display: flex;
-  justify-content: center;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
 }
 
-.announcement-dropbar > * {
-  width: 100%;
+.dropbar-inner > :first-child {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
-.announcement-dropbar :is(div) {
+.dropbar-inner > :first-child:not(:empty) {
   border-radius: 0;
+}
+
+.dropbar-inner :is(.text-size-control) {
+  margin-inline-start: auto;
 }

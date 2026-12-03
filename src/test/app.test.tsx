@@ -55,23 +55,30 @@ describe('storefront', () => {
     expect(screen.getByRole('button', { name: 'إغلاق الصورة' })).toBeInTheDocument();
   });
 
-  it('changes text size from the navbar accessibility toggle', async () => {
+  it('changes text size with dropbar increase/decrease buttons', async () => {
     const user = userEvent.setup();
     renderApp();
 
-    const toggle = screen.getByRole('button', { name: /تغيير حجم الخط/ });
+    expect(screen.getByRole('group', { name: /تغيير حجم الخط/ })).toBeInTheDocument();
+
+    const decrease = screen.getByRole('button', { name: 'تصغير الخط' });
+    const increase = screen.getByRole('button', { name: 'تكبير الخط' });
 
     expect(document.documentElement).toHaveAttribute('data-text-size', 'normal');
+    expect(decrease).toBeEnabled();
+    expect(increase).toBeEnabled();
 
-    await user.click(toggle);
+    await user.click(increase);
     expect(document.documentElement).toHaveAttribute('data-text-size', 'large');
+    expect(increase).toBeDisabled();
 
-    await user.click(toggle);
-    expect(document.documentElement).toHaveAttribute('data-text-size', 'small');
-
-    await user.click(toggle);
+    await user.click(decrease);
     expect(document.documentElement).toHaveAttribute('data-text-size', 'normal');
-    expect(localStorage.getItem('matbakh-deja:v1:textSize')).toBe('normal');
+
+    await user.click(decrease);
+    expect(document.documentElement).toHaveAttribute('data-text-size', 'small');
+    expect(decrease).toBeDisabled();
+    expect(localStorage.getItem('matbakh-deja:v1:textSize')).toBe('small');
   });
 
   it('shows the saved WhatsApp contact name in the order card', () => {

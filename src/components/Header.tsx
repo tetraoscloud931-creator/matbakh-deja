@@ -5,7 +5,7 @@ import { focusOrderDetails } from '../lib/orderValidation';
 import { useApp } from '../state/useApp';
 import AnnouncementBanner from './AnnouncementBanner';
 import { CartIcon, CloseIcon, MoonIcon, SunIcon } from './Icons';
-import TextSizeToggle from './TextSizeToggle';
+import TextSizeControls from './TextSizeControls';
 
 interface HeaderProps {
   onOpenFaq: () => void;
@@ -60,8 +60,11 @@ export default function Header({ onOpenFaq, onOpenHome, onToggleLang }: HeaderPr
 
   return (
     <header className="sticky top-0 z-40 border-b border-cream-200/10 bg-espresso-950/90 backdrop-blur-xl">
-      <div className="announcement-dropbar">
-        <AnnouncementBanner />
+      <div className="dropbar">
+        <div className="dropbar-inner shell">
+          <AnnouncementBanner />
+          <TextSizeControls />
+        </div>
       </div>
 
       <div className="shell flex h-[4.5rem] items-center justify-between gap-3">
@@ -139,8 +142,6 @@ export default function Header({ onOpenFaq, onOpenHome, onToggleLang }: HeaderPr
         </nav>
 
         <div className="flex items-center gap-2">
-          <TextSizeToggle />
-
           <button
             type="button"
             onClick={toggleTheme}
