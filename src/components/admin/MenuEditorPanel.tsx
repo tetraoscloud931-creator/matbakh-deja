@@ -1,16 +1,12 @@
-import { useState, type ChangeEvent } from 'react';
-import { CATEGORIES } from '../../data/menu';
+import { useMemo, useState, type ChangeEvent } from 'react';
+import { CATEGORIES, DEFAULT_MENU } from '../../data/menu';
 import { formatMoney } from '../../lib/format';
+import { collectMenuChanges } from '../../lib/menuChanges';
 import { fileToMenuPhoto, normalizeMenuPhotoUrl } from '../../lib/menuPhoto';
 import { useApp } from '../../state/useApp';
-import type { ArtType, CategoryId } from '../../types';
-import { PhotoIcon, PlusIcon, TrashIcon } from '../Icons';
+import type { ArtType, CategoryId, MenuItem } from '../../types';
+import { CopyIcon, PhotoIcon, PlusIcon, TrashIcon } from '../Icons';
 import MenuItemPhoto from '../MenuItemPhoto';
-
-interface Draft {
-  price: string;
-  available: boolean;
-}
 
 const artTypes: { value: ArtType; label: string }[] = [
   { value: 'mandi', label: 'مندي' },
@@ -18,44 +14,46 @@ const artTypes: { value: ArtType; label: string }[] = [
   { value: 'roqaq', label: 'رقاق' },
 ];
 
+function parsePrice(raw: string): number | null {
+  const trimmed = raw.trim();
+  if (!trimmed) return null;
+  const value = Number(trimmed);
+  return Number.isFinite(value) && value >= 0 ? Math.round(value) : null;
+}
+
+function photoErrorMessage(error: unknown) {
+  const code = error instanceof Error ? error.message : '';
+  if (code === 'TOO_LARGE') return 'الصورة كبيرة أوي — الحد الأقصى 6 ميجا.';
+  if (code === 'UNSUPPORTED_TYPE') return 'الصيغة مش مدعومة — JPG أو PNG أو WebP بس.';
+  return 'الصورة دي مش مقروءة — جرّب صورة تانية.';
+}
+
+const initialForm = {
+  ar: '',
+  en: '',
+  category: 'grills' as CategoryId,
+  price: '',
+  unitAr: '',
+  unitEn: '',
+  artType: 'mandi' as ArtType,
+  available: true,
+  bestSeller: false,
+};
+
 export default function MenuEditorPanel() {
-  const { menu, updateMenuItem, addMenuItem, deleteCustomItem, pushToast } = useApp();
+  const { menu, updateMenuItem, addMenuItem, deleteCustomItem, lockDashboard, pushToast } =
+    useApp();
   const [search, setSearch] = useState('');
-  const [overrides, setOverrides] = useState<Record<string, Partial<Draft>>>({});
+  const [form, setForm] = useState(initialForm);
   const [photoEditorId, setPhotoEditorId] = useState<string | null>(null);
   const [photoUrl, setPhotoUrl] = useState('');
   const [photoMessage, setPhotoMessage] = useState('');
   const [photoBusyId, setPhotoBusyId] = useState<string | null>(null);
-  const [form, setForm] = useState({
-    ar: '',
-    en: '',
-    category: 'grills' as CategoryId,
-    price: '',
-    unitAr: '',
-    unitEn: '',
-    artType: 'mandi' as ArtType,
-    available: true,
-    bestSeller: false,
-  });
+  const [savingToCode, setSavingToCode] = useState(false);
 
-  const draftFor = (item: (typeof menu)[number]): Draft => ({
-    price: overrides[item.id]?.price ?? (item.price === null ? '' : String(item.price)),
-    available: overrides[item.id]?.available ?? item.available,
-  });
-
-  const parsePrice = (raw: string): number | null => {
-    const trimmed = raw.trim();
-    if (!trimmed) return null;
-    const value = Number(trimmed);
-    return Number.isFinite(value) && value >= 0 ? Math.round(value) : null;
-  };
-
-  const photoErrorMessage = (error: unknown) => {
-    const code = error instanceof Error ? error.message : '';
-    if (code === 'TOO_LARGE') return 'الصورة كبيرة أوي — الحد الأقصى 6 ميجا.';
-    if (code === 'UNSUPPORTED_TYPE') return 'الصيغة مش مدعومة — JPG أو PNG أو WebP بس.';
-    return 'الصورة دي مش مقروءة — جرّب صورة تانية.';
-  };
+  const defaultsById = useMemo(() => new Map(DEFAULT_MENU.map((item) => [item.id, item])), []);
+  const changes = useMemo(() => collectMenuChanges(menu), [menu]);
+  const changedIds = useMemo(() => new Set(changes.map((change) => change.id)), [changes]);
 
   const togglePhotoEditor = (itemId: string) => {
     setPhotoEditorId((current) => (current === itemId ? null : itemId));
@@ -104,12 +102,18 @@ export default function MenuEditorPanel() {
     pushToast('تم مسح صورة الصنف');
   };
 
-  const publish = () => {
-    for (const item of menu) {
-      const draft = draftFor(item);
-      updateMenuItem(item.id, { price: parsePrice(draft.price), available: draft.available });
-    }
-    pushToast('تم نشر الأسعار وحالة الأصناف على الموقع ✓');
+  const revertItem = (item: MenuItem) => {
+    const original = defaultsById.get(item.id);
+    if (!original) return;
+    updateMenuItem(item.id, {
+      ar: original.ar,
+      en: original.en,
+      price: original.price,
+      unitAr: original.unitAr,
+      unitEn: original.unitEn,
+      available: original.available,
+    });
+    pushToast(`تم استرجاع «${original.ar}» زي ما كان`);
   };
 
   const addItem = () => {
@@ -135,6 +139,61 @@ export default function MenuEditorPanel() {
     }));
   };
 
+  const exportPayload = () =>
+    JSON.stringify({ exportedAt: new Date().toISOString(), changes }, null, 2);
+
+  const downloadChanges = () => {
+    if (changes.length === 0) {
+      pushToast('مفيش تعديلات جديدة تتنزّل', 'error');
+      return;
+    }
+    const blob = new Blob([exportPayload()], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = `matbakh-deja-menu-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    URL.revokeObjectURL(url);
+    pushToast('تم تنزيل ملف التعديلات ✓');
+  };
+
+  const copyChanges = async () => {
+    if (changes.length === 0) {
+      pushToast('مفيش تعديلات جديدة تتنقل', 'error');
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(exportPayload());
+      pushToast('تم نسخ التعديلات ✓');
+    } catch {
+      pushToast('النسخ مش متاح هنا — نزّلي الملف بدل منه', 'error');
+    }
+  };
+
+  const saveToCode = async () => {
+    if (changes.length === 0) {
+      pushToast('مفيش تعديلات جديدة تتحفظ', 'error');
+      return;
+    }
+    setSavingToCode(true);
+    try {
+      const response = await fetch('/__menu/save', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: exportPayload(),
+      });
+      const result = (await response.json()) as { ok?: boolean; error?: string };
+      if (!response.ok || !result.ok) throw new Error(result.error ?? 'save failed');
+      pushToast('تم حفظ التعديلات في كود الموقع ✓');
+    } catch {
+      pushToast('الحفظ المباشر شغال على النسخة المحلية بس — نزّلي الملف وابعتهولنا', 'error');
+    } finally {
+      setSavingToCode(false);
+    }
+  };
+
   const normalizedSearch = search.trim().toLowerCase();
   const filtered = menu.filter(
     (item) =>
@@ -149,14 +208,53 @@ export default function MenuEditorPanel() {
 
   return (
     <div className="space-y-6">
-      <section className="flex flex-col gap-4 rounded-2xl border border-cream-200/10 bg-espresso-850 p-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="max-w-xl text-xs leading-6 text-cream-200/75">
-          يمكن تعديل أي سعر أو تعيين الصنف «خلصان»، وإضافة صورة حقيقية بالضغط على صورة الصنف، ثم
-          النشر على الموقع. السعر الفارغ معناه أن السعر على واتساب.
-        </p>
-        <button type="button" onClick={publish} className="primary-btn shrink-0">
-          ✓ نشر على الموقع
-        </button>
+      <section className="rounded-2xl border border-gold-400/25 bg-gold-400/5 p-4 sm:p-5">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="max-w-2xl">
+            <h3 className="font-ruqaa text-2xl text-cream-50">تحكم المنيو — اسم وسعر</h3>
+            <p className="mt-2 text-xs leading-6 text-cream-200/80">
+              عدّلي اسم أي صنف أو سعره أو وصف الوحدة، والتعديل بيتحفظ على الجهاز ده وبيظهر فوراً في
+              المنيو عندك. على النسخة المحلية اضغطي «حفظ في الكود» والتعديل بيتكتب في ملف المصدر على
+              طول. على الموقع المنشور نزّلي ملف التعديلات وابعتهولنا عشان نرفعه.
+            </p>
+          </div>
+          <span className="rounded-full bg-espresso-950/60 px-3 py-1.5 text-[11px] font-extrabold text-gold-300">
+            {changes.length === 0 ? 'مفيش تعديلات' : `${changes.length} تعديل محفوظ محلياً`}
+          </span>
+        </div>
+
+        <div className="mt-4 flex flex-wrap gap-2">
+          {import.meta.env.DEV && (
+            <button
+              type="button"
+              onClick={saveToCode}
+              disabled={changes.length === 0 || savingToCode}
+              className="primary-btn disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              {savingToCode ? 'بنحفظ…' : 'حفظ في الكود'}
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={downloadChanges}
+            disabled={changes.length === 0}
+            className="ghost-btn disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            تنزيل التعديلات
+          </button>
+          <button
+            type="button"
+            onClick={copyChanges}
+            disabled={changes.length === 0}
+            className="ghost-btn disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <CopyIcon className="h-4 w-4" />
+            نسخ التعديلات
+          </button>
+          <button type="button" onClick={lockDashboard} className="ghost-btn">
+            شوف المنيو زي ما بقى
+          </button>
+        </div>
       </section>
 
       <section className="panel p-5 sm:p-6">
@@ -167,9 +265,6 @@ export default function MenuEditorPanel() {
               الصنف بيظهر فوراً في المنيو وقوائم الطلب.
             </p>
           </div>
-          <span className="rounded-full bg-cream-200/10 px-3 py-1 text-[10px] font-bold text-cream-200">
-            معاينة فورية
-          </span>
         </div>
 
         <div className="mt-4 grid gap-5 lg:grid-cols-[1.4fr_1fr]">
@@ -181,6 +276,7 @@ export default function MenuEditorPanel() {
                 </span>
                 <input
                   className="field"
+                  dir="rtl"
                   value={form.ar}
                   onChange={(e) => setForm({ ...form, ar: e.target.value })}
                   placeholder="مثال: طاجن عكاوي بالبصل"
@@ -192,6 +288,7 @@ export default function MenuEditorPanel() {
                 </span>
                 <input
                   className="field"
+                  dir="ltr"
                   value={form.en}
                   onChange={(e) => setForm({ ...form, en: e.target.value })}
                   placeholder="e.g. Akkawi Beef Tagine"
@@ -229,10 +326,11 @@ export default function MenuEditorPanel() {
               </label>
               <label>
                 <span className="mb-1 block text-[11px] font-bold text-cream-300/75">
-                  تفصيل إضافي (عربي)
+                  تفصيل الوحدة (عربي)
                 </span>
                 <input
                   className="field"
+                  dir="rtl"
                   value={form.unitAr}
                   onChange={(e) => setForm({ ...form, unitAr: e.target.value })}
                   placeholder="يكفي 4 أفراد"
@@ -244,6 +342,7 @@ export default function MenuEditorPanel() {
                 </span>
                 <input
                   className="field"
+                  dir="ltr"
                   value={form.unitEn}
                   onChange={(e) => setForm({ ...form, unitEn: e.target.value })}
                   placeholder="Serves 4"
@@ -335,86 +434,151 @@ export default function MenuEditorPanel() {
           const items = filtered.filter((item) => item.category === category.id);
           if (items.length === 0) return null;
           return (
-            <section key={category.id} className="panel p-5">
-              <h4 className="mb-3 border-b border-cream-200/10 pb-2 font-ruqaa text-2xl text-cream-50">
+            <section key={category.id} className="panel p-4 sm:p-5">
+              <h4 className="mb-1 border-b border-cream-200/10 pb-2 font-ruqaa text-2xl text-cream-50">
                 {category.ar}
               </h4>
               <div className="divide-y divide-cream-200/10">
                 {items.map((item) => {
-                  const draft = draftFor(item);
+                  const changed = changedIds.has(item.id);
+                  const original = defaultsById.get(item.id);
                   return (
-                    <div
-                      key={item.id}
-                      className="flex flex-wrap items-center justify-between gap-3 py-3"
-                    >
-                      <button
-                        type="button"
-                        onClick={() => togglePhotoEditor(item.id)}
-                        aria-expanded={photoEditorId === item.id}
-                        aria-label={`${item.imageUrl ? 'تغيير صورة' : 'إضافة صورة'} ${item.ar}`}
-                        className="relative h-16 w-24 shrink-0 overflow-hidden rounded-xl border border-cream-200/15 transition hover:border-gold-400/50"
-                      >
-                        <MenuItemPhoto
-                          item={item}
-                          className="h-full w-full"
-                          showPlaceholderLabel={false}
-                          decorative
-                        />
-                        <span className="absolute bottom-1 end-1 flex h-6 w-6 items-center justify-center rounded-full bg-espresso-950/80 text-cream-100 ring-1 ring-cream-200/20">
-                          <PhotoIcon className="h-3.5 w-3.5" />
-                        </span>
-                      </button>
-                      <div className="min-w-0 flex-1">
-                        <strong className="text-sm text-cream-50">{item.ar}</strong>
-                        <p className="text-[11px] text-cream-300/50">{item.unitAr}</p>
-                        <p className="mt-0.5 text-[10px] font-bold text-gold-300/70">
-                          {item.imageUrl ? 'صورة مخصصة للصنف' : 'صورة توضيحية — إضافة صورة'}
-                        </p>
-                      </div>
-                      <div className="flex flex-wrap items-center gap-2">
-                        <input
-                          className="field w-24 py-1.5 text-center"
-                          type="number"
-                          min="0"
-                          value={draft.price}
-                          onChange={(e) =>
-                            setOverrides((current) => ({
-                              ...current,
-                              [item.id]: { ...draft, price: e.target.value },
-                            }))
-                          }
-                          aria-label={`سعر ${item.ar}`}
-                        />
+                    <div key={item.id} className="py-4">
+                      <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
                         <button
                           type="button"
-                          onClick={() =>
-                            setOverrides((current) => ({
-                              ...current,
-                              [item.id]: { ...draft, available: !draft.available },
-                            }))
-                          }
-                          className={`rounded-full border px-3 py-1.5 text-[11px] font-extrabold ${
-                            draft.available
-                              ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
-                              : 'border-red-400/40 bg-red-500/10 text-red-300'
-                          }`}
+                          onClick={() => togglePhotoEditor(item.id)}
+                          aria-expanded={photoEditorId === item.id}
+                          aria-label={`${item.imageUrl ? 'تغيير صورة' : 'إضافة صورة'} ${item.ar}`}
+                          className="relative h-16 w-24 shrink-0 overflow-hidden rounded-xl border border-cream-200/15 transition hover:border-gold-400/50"
                         >
-                          {draft.available ? 'متاح' : 'خلصان'}
+                          <MenuItemPhoto
+                            item={item}
+                            className="h-full w-full"
+                            showPlaceholderLabel={false}
+                            decorative
+                          />
+                          <span className="absolute bottom-1 end-1 flex h-6 w-6 items-center justify-center rounded-full bg-espresso-950/80 text-cream-100 ring-1 ring-cream-200/20">
+                            <PhotoIcon className="h-3.5 w-3.5" />
+                          </span>
                         </button>
-                        {item.custom && (
-                          <button
-                            type="button"
-                            onClick={() => deleteCustomItem(item.id)}
-                            className="flex h-8 w-8 items-center justify-center rounded-full text-red-300 hover:bg-red-500/10"
-                            aria-label={`حذف ${item.ar}`}
-                          >
-                            <TrashIcon className="h-3.5 w-3.5" />
-                          </button>
-                        )}
+
+                        <div className="min-w-0 flex-1 space-y-2.5">
+                          <div className="grid gap-2 sm:grid-cols-2">
+                            <label className="block">
+                              <span className="mb-1 block text-[10px] font-bold text-cream-300/55">
+                                الاسم العربي
+                              </span>
+                              <input
+                                className="field"
+                                dir="rtl"
+                                value={item.ar}
+                                onChange={(e) => updateMenuItem(item.id, { ar: e.target.value })}
+                                aria-label={`اسم ${item.ar}`}
+                              />
+                            </label>
+                            <label className="block">
+                              <span className="mb-1 block text-[10px] font-bold text-cream-300/55">
+                                English name
+                              </span>
+                              <input
+                                className="field"
+                                dir="ltr"
+                                value={item.en}
+                                onChange={(e) => updateMenuItem(item.id, { en: e.target.value })}
+                                aria-label={`English name for ${item.ar}`}
+                              />
+                            </label>
+                          </div>
+
+                          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                            <label className="block">
+                              <span className="mb-1 block text-[10px] font-bold text-cream-300/55">
+                                السعر (فارغ = واتساب)
+                              </span>
+                              <input
+                                className="field"
+                                type="number"
+                                min="0"
+                                value={item.price === null ? '' : item.price}
+                                onChange={(e) =>
+                                  updateMenuItem(item.id, { price: parsePrice(e.target.value) })
+                                }
+                                aria-label={`سعر ${item.ar}`}
+                              />
+                            </label>
+                            <label className="block">
+                              <span className="mb-1 block text-[10px] font-bold text-cream-300/55">
+                                الوحدة بالعربي
+                              </span>
+                              <input
+                                className="field"
+                                dir="rtl"
+                                value={item.unitAr}
+                                onChange={(e) =>
+                                  updateMenuItem(item.id, { unitAr: e.target.value })
+                                }
+                                aria-label={`وحدة ${item.ar}`}
+                              />
+                            </label>
+                            <label className="block">
+                              <span className="mb-1 block text-[10px] font-bold text-cream-300/55">
+                                Unit (English)
+                              </span>
+                              <input
+                                className="field"
+                                dir="ltr"
+                                value={item.unitEn}
+                                onChange={(e) =>
+                                  updateMenuItem(item.id, { unitEn: e.target.value })
+                                }
+                                aria-label={`English unit for ${item.ar}`}
+                              />
+                            </label>
+                          </div>
+
+                          <div className="flex flex-wrap items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                updateMenuItem(item.id, { available: !item.available })
+                              }
+                              className={`rounded-full border px-3 py-1.5 text-[11px] font-extrabold ${
+                                item.available
+                                  ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
+                                  : 'border-red-400/40 bg-red-500/10 text-red-300'
+                              }`}
+                            >
+                              {item.available ? 'متاح' : 'خلصان'}
+                            </button>
+                            {changed && original && (
+                              <button
+                                type="button"
+                                onClick={() => revertItem(item)}
+                                className="rounded-full border border-cream-200/15 px-3 py-1.5 text-[11px] font-extrabold text-cream-300 hover:border-gold-400/40 hover:text-gold-300"
+                              >
+                                استرجاع الأصلي
+                              </button>
+                            )}
+                            {changed && (
+                              <span className="text-[10px] font-bold text-gold-300">معدّل</span>
+                            )}
+                            {item.custom && (
+                              <button
+                                type="button"
+                                onClick={() => deleteCustomItem(item.id)}
+                                className="flex h-8 w-8 items-center justify-center rounded-full text-red-300 hover:bg-red-500/10"
+                                aria-label={`حذف ${item.ar}`}
+                              >
+                                <TrashIcon className="h-3.5 w-3.5" />
+                              </button>
+                            )}
+                          </div>
+                        </div>
                       </div>
 
                       {photoEditorId === item.id && (
-                        <div className="basis-full rounded-2xl border border-cream-200/10 bg-espresso-900/50 p-3">
+                        <div className="mt-3 rounded-2xl border border-cream-200/10 bg-espresso-900/50 p-3">
                           <div className="flex flex-col gap-3 sm:flex-row">
                             <MenuItemPhoto
                               item={item}

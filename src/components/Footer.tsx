@@ -85,8 +85,17 @@ export default function Footer({ onSecretTap }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-3 border-t border-cream-200/10 pt-2.5 text-center text-[10px] leading-5 text-cream-200/70">
-          © {new Date().getFullYear()} {t('rights')}
+        <div className="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 border-t border-cream-200/10 pt-2.5 text-center text-[10px] leading-5 text-cream-200/70">
+          <span>
+            © {new Date().getFullYear()} {t('rights')}
+          </span>
+          <button
+            type="button"
+            onClick={onSecretTap}
+            className="font-bold text-cream-200/55 underline-offset-4 transition hover:text-gold-300 hover:underline"
+          >
+            {lang === 'ar' ? 'دخول الإدارة' : 'Admin'}
+          </button>
         </div>
       </div>
     </footer>

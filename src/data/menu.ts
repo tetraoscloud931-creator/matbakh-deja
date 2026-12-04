@@ -1,4 +1,5 @@
 import type { Category, CategoryId, MenuItem, PrepStatus } from '../types';
+import { MENU_OVERRIDES } from './menuOverrides';
 
 export const CATEGORIES: Category[] = [
   {
@@ -100,8 +101,8 @@ function item(
   };
 }
 
-/** The complete price list, reconciled from both original HTML files. */
-export const DEFAULT_MENU: MenuItem[] = [
+/** The shipped price list, before Mariam's published dashboard edits. */
+const BASE_MENU: MenuItem[] = [
   item(
     'g1',
     'grills',
@@ -110,6 +111,7 @@ export const DEFAULT_MENU: MenuItem[] = [
     110,
     'وجبة فردية',
     'Single Meal',
+    { imageUrl: '/dishes/g1.jpg' },
   ),
   item(
     'g2',
@@ -470,3 +472,47 @@ export const DEFAULT_MENU: MenuItem[] = [
   item('d5', 'desserts', 'سينابون', 'Cinnamon Bun', 120, 'قطعة', 'Piece'),
   item('d6', 'desserts', 'تشيز كيك', 'Cheesecake', 800, 'تكفي 6 أفراد', 'Serves 6'),
 ];
+
+/**
+ * Folds the exported dashboard changes into the shipped list. Known dishes keep
+ * their description, art and photo; brand-new dishes are appended as custom.
+ */
+export function applyMenuOverrides(
+  base: MenuItem[],
+  overrides: Array<Partial<MenuItem> & { id: string }> = MENU_OVERRIDES,
+): MenuItem[] {
+  const publishedIds = new Set(base.map((entry) => entry.id));
+  const overrideById = new Map(overrides.map((entry) => [entry.id, entry]));
+
+  const merged = base.map((entry) => {
+    const override = overrideById.get(entry.id);
+    return override ? { ...entry, ...override, id: entry.id } : entry;
+  });
+
+  const added = overrides.flatMap((override) => {
+    if (publishedIds.has(override.id) || !override.ar || !override.category) return [];
+    return [
+      item(
+        override.id,
+        override.category,
+        override.ar,
+        override.en || override.ar,
+        override.price === undefined ? null : override.price,
+        override.unitAr || 'صنف',
+        override.unitEn || 'Item',
+        {
+          available: override.available ?? true,
+          bestSeller: override.bestSeller ?? false,
+          ...(override.artType ? { artType: override.artType } : {}),
+          ...(override.descAr ? { descAr: override.descAr } : {}),
+          ...(override.descEn ? { descEn: override.descEn } : {}),
+          custom: true,
+        },
+      ),
+    ];
+  });
+
+  return [...merged, ...added];
+}
+
+export const DEFAULT_MENU: MenuItem[] = applyMenuOverrides(BASE_MENU);

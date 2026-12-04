@@ -6,6 +6,7 @@ import {
   DEFAULT_WA_TEMPLATE,
 } from '../data/constants';
 import { DEFAULT_MENU } from '../data/menu';
+import { MENU_REVISION } from '../data/menuOverrides';
 import { localized } from '../lib/format';
 import { getMinPickupIso } from '../lib/booking';
 import { normalizeContactPhotoUrl } from '../lib/contactPhoto';
@@ -125,6 +126,7 @@ export interface AppContextValue {
 const KEYS = {
   lang: 'matbakh-deja:v1:lang',
   menu: 'matbakh-deja:v1:menu',
+  menuRevision: 'matbakh-deja:v1:menu-revision',
   cart: 'matbakh-deja:v1:cart',
   banner: 'matbakh-deja:v1:banner',
   readiness: 'matbakh-deja:v1:readiness',
@@ -253,11 +255,41 @@ function syncMenuWithDefaults(stored: MenuItem[]): MenuItem[] {
   return [...merged, ...DEFAULT_MENU.filter((entry) => !known.has(entry.id))];
 }
 
+/**
+ * Published dashboard edits reach visitors who already have a saved copy by
+ * bumping the revision on deploy. Their own added dishes and uploaded photos
+ * survive; everything else is refreshed from the published menu.
+ */
+function hydrateMenu(stored: MenuItem[], storedRevision: string): MenuItem[] {
+  if (storedRevision === MENU_REVISION) return syncMenuWithDefaults(stored);
+
+  const photos = new Map(
+    stored.flatMap((entry) => (entry.imageUrl ? [[entry.id, entry.imageUrl] as const] : [])),
+  );
+  const ownDishes = stored.filter(
+    (entry) => entry.custom && !DEFAULT_MENU.some((published) => published.id === entry.id),
+  );
+
+  return [
+    ...DEFAULT_MENU.map((entry) => {
+      const imageUrl = photos.get(entry.id);
+      return imageUrl ? { ...entry, imageUrl } : entry;
+    }),
+    ...ownDishes,
+  ];
+}
+
 export function AppProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(() => readStorage<Lang>(KEYS.lang, 'ar', isLang));
-  const [menu, setMenu] = useState<MenuItem[]>(() =>
-    syncMenuWithDefaults(readStorage<MenuItem[]>(KEYS.menu, DEFAULT_MENU, isMenu)),
-  );
+  const [menu, setMenu] = useState<MenuItem[]>(() => {
+    const stored = readStorage<MenuItem[]>(KEYS.menu, DEFAULT_MENU, isMenu);
+    const revision = readStorage<string>(
+      KEYS.menuRevision,
+      '',
+      (value): value is string => typeof value === 'string',
+    );
+    return hydrateMenu(stored, revision);
+  });
   const [cart, setCart] = useState<Cart>(() => readStorage<Cart>(KEYS.cart, {}, isCart));
   const [banner, setBannerState] = useState<BannerSettings>(() =>
     readStorage<BannerSettings>(KEYS.banner, DEFAULT_BANNER, isBanner),
@@ -292,7 +324,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const toastTimers = useRef<number[]>([]);
 
   useEffect(() => writeStorage(KEYS.lang, lang), [lang]);
-  useEffect(() => writeStorage(KEYS.menu, menu), [menu]);
+  useEffect(() => {
+    writeStorage(KEYS.menu, menu);
+    writeStorage(KEYS.menuRevision, MENU_REVISION);
+  }, [menu]);
   useEffect(() => writeStorage(KEYS.cart, cart), [cart]);
   useEffect(() => writeStorage(KEYS.banner, banner), [banner]);
   useEffect(() => writeStorage(KEYS.readiness, readiness), [readiness]);
