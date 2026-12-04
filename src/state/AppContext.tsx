@@ -227,10 +227,27 @@ function shortId(prefix: string): string {
   return `${prefix}-${Date.now().toString(36).toUpperCase().slice(-7)}`;
 }
 
+/**
+ * Returning visitors keep their local menu, so new dishes and freshly confirmed
+ * prices have to be folded into what they already have saved.
+ */
+function syncMenuWithDefaults(stored: MenuItem[]): MenuItem[] {
+  const defaults = new Map(DEFAULT_MENU.map((entry) => [entry.id, entry]));
+  const merged = stored.map((entry) => {
+    const fallback = defaults.get(entry.id);
+    if (fallback && entry.price === null && fallback.price !== null) {
+      return { ...entry, price: fallback.price, unitAr: fallback.unitAr, unitEn: fallback.unitEn };
+    }
+    return entry;
+  });
+  const known = new Set(merged.map((entry) => entry.id));
+  return [...merged, ...DEFAULT_MENU.filter((entry) => !known.has(entry.id))];
+}
+
 export function AppProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(() => readStorage<Lang>(KEYS.lang, 'ar', isLang));
   const [menu, setMenu] = useState<MenuItem[]>(() =>
-    readStorage<MenuItem[]>(KEYS.menu, DEFAULT_MENU, isMenu),
+    syncMenuWithDefaults(readStorage<MenuItem[]>(KEYS.menu, DEFAULT_MENU, isMenu)),
   );
   const [cart, setCart] = useState<Cart>(() => readStorage<Cart>(KEYS.cart, {}, isCart));
   const [banner, setBannerState] = useState<BannerSettings>(() =>

@@ -1,5 +1,7 @@
+import { PHONE_DISPLAY, WHATSAPP_NUMBER } from '../data/constants';
 import { translate, type TranslationKey } from '../data/i18n';
 import { useApp } from '../state/useApp';
+import { WhatsAppIcon } from './Icons';
 
 const MAP_EMBED_URL =
   'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3607.8696713857516!2d31.424997999999995!3d30.0105226!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14583cc2370dad2b%3A0x607a753ebca8ae12!2s161%20Street%2033%2C%20street%2C%20New%20Cairo%201%2C%20Cairo%20Governorate%204723126%2C%20Egypt!5e1!3m2!1sen!2ssa!4v1796415324911!5m2!1sen!2ssa';
@@ -39,6 +41,20 @@ export default function LocationSection() {
         </div>
 
         <p className="mt-3 text-[11px] leading-relaxed text-cream-200/75">{t('locationNote')}</p>
+
+        <div className="mt-4 grid gap-3 rounded-2xl border border-cream-200/15 bg-espresso-900/55 p-4 sm:grid-cols-[1fr_auto] sm:items-center">
+          <p className="text-sm font-bold leading-6 text-cream-100">{t('locationDelivery')}</p>
+          <a
+            href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t('locationWhatsappText'))}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ghost-btn justify-center text-xs sm:justify-start"
+          >
+            <WhatsAppIcon className="h-4 w-4" />
+            <span>{t('locationInquiry')}</span>
+            <bdi dir="ltr">{PHONE_DISPLAY}</bdi>
+          </a>
+        </div>
       </div>
     </section>
   );

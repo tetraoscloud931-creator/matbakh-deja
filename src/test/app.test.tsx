@@ -113,6 +113,10 @@ describe('storefront', () => {
     expect(map).toHaveAttribute('loading', 'lazy');
     expect(map).toHaveAttribute('allowfullscreen');
     expect(map).toHaveAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+
+    expect(screen.getByText('ويوجد توصيل لحد المنزل في نطاق القاهرة فقط.')).toBeInTheDocument();
+    const inquiry = screen.getByRole('link', { name: /للاستفسار تواصل واتساب/ });
+    expect(inquiry).toHaveAttribute('href', expect.stringContaining('https://wa.me/201038856644'));
   });
 
   it('shows the saved WhatsApp contact name in the order card', () => {
@@ -125,5 +129,34 @@ describe('storefront', () => {
 
     const label = screen.getByText('التواصل مع');
     expect(label.parentElement).toHaveTextContent('مريم');
+  });
+
+  it('folds the new dishes and confirmed prices into an older saved menu', async () => {
+    localStorage.setItem(
+      'matbakh-deja:v1:menu',
+      JSON.stringify([
+        {
+          id: 'd2',
+          category: 'desserts',
+          ar: 'تيراميسو كلاسيك',
+          en: 'Classic Espresso Tiramisu',
+          unitAr: 'طاجن / قوالب',
+          unitEn: 'Tray / Cups',
+          price: null,
+          available: true,
+          bestSeller: false,
+        },
+      ]),
+    );
+
+    const user = userEvent.setup();
+    renderApp();
+
+    expect(screen.getAllByText('أم علي').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('كبسة لحم').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('350 جنيه').length).toBeGreaterThan(0);
+
+    await user.type(screen.getByPlaceholderText(/دوّر على صنف/), 'كبسة');
+    expect(screen.getByText(/بيجي معاها دقوس/)).toBeInTheDocument();
   });
 });

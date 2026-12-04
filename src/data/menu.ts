@@ -180,6 +180,10 @@ export const DEFAULT_MENU: MenuItem[] = [
   item('g11', 'grills', 'أرز بسمتي (كيلو)', 'Basmati Rice (1 Kg)', 220, 'كيلو', '1 Kg', {
     hasNutsOption: true,
   }),
+  item('g12', 'grills', 'كبسة لحم', 'Lamb Kabsa', 400, 'تكفي فردين', 'Serves 2', {
+    descAr: 'كبسة لحم تكفي فردين وبيجي معاها دقوس.',
+    descEn: 'Lamb kabsa for two, served with daqoos on the side.',
+  }),
 
   item(
     'c1',
@@ -414,8 +418,10 @@ export const DEFAULT_MENU: MenuItem[] = [
     'desserts',
     'تيراميسو كلاسيك',
     'Classic Espresso Tiramisu',
-    null,
-    'طاجن / قوالب',
-    'Tray / Cups',
+    350,
+    'يكفي فردين',
+    'Serves 2',
   ),
+  item('d3', 'desserts', 'أم علي', 'Umm Ali', 75, 'فرد واحد', '1 Person'),
+  item('d4', 'desserts', 'إنجلش كيك برتقال', 'Orange English Cake', 200, 'كيكة', 'Cake'),
 ];

@@ -165,6 +165,9 @@ const ar = {
   locationDesc: 'المطبخ في القاهرة الجديدة. الخريطة تحت من خرائط جوجل وتوضح المكان.',
   locationMapTitle: 'خريطة موقع مطبخ ديجا على خرائط جوجل',
   locationNote: 'لو محتاج عنوان تفصيلي أو تنسيق استلام، كلمنا على واتساب قبل الطلب.',
+  locationDelivery: 'ويوجد توصيل لحد المنزل في نطاق القاهرة فقط.',
+  locationInquiry: 'للاستفسار تواصل واتساب',
+  locationWhatsappText: 'استفسار عن التوصيل',
   orderDesc:
     'اختار الأصناف من المنيو، اكتب اسمك ومنطقتك وميعاد الاستلام، وهنفتحلك واتساب والطلب مكتوب جاهز. مريم هترد عليك لتأكيد الطلب والتوصيل.',
   copyPhone: 'نسخ الرقم',
@@ -398,6 +401,9 @@ const en: Record<TranslationKey, string> = {
   locationMapTitle: 'Map showing the Matbakh Deja location on Google Maps',
   locationNote:
     'Need the full address or a pickup arrangement? Message us on WhatsApp before ordering.',
+  locationDelivery: 'Home delivery is available within Cairo only.',
+  locationInquiry: 'For inquiries, contact WhatsApp',
+  locationWhatsappText: 'Delivery inquiry',
   orderDesc:
     'Pick items from the menu, add your name, area, and pickup date, and we will open WhatsApp with your order ready to send. Mariam will confirm it with you.',
   copyPhone: 'Copy number',
