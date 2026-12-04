@@ -231,12 +231,21 @@ function shortId(prefix: string): string {
  * Returning visitors keep their local menu, so new dishes and freshly confirmed
  * prices have to be folded into what they already have saved.
  */
+const PRICE_FIXES: Record<string, { from: number; to: number }> = {
+  // The sweet & sour kilo went up after the first price list was saved.
+  c11: { from: 550, to: 650 },
+};
+
 function syncMenuWithDefaults(stored: MenuItem[]): MenuItem[] {
   const defaults = new Map(DEFAULT_MENU.map((entry) => [entry.id, entry]));
   const merged = stored.map((entry) => {
     const fallback = defaults.get(entry.id);
     if (fallback && entry.price === null && fallback.price !== null) {
       return { ...entry, price: fallback.price, unitAr: fallback.unitAr, unitEn: fallback.unitEn };
+    }
+    const fix = PRICE_FIXES[entry.id];
+    if (fix && entry.price === fix.from) {
+      return { ...entry, price: fix.to };
     }
     return entry;
   });

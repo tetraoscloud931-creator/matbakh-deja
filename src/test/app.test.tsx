@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from '../App';
+import { DEFAULT_MENU } from '../data/menu';
 import { AppProvider } from '../state/AppContext';
 
 function renderApp() {
@@ -146,6 +147,17 @@ describe('storefront', () => {
           available: true,
           bestSeller: false,
         },
+        {
+          id: 'c11',
+          category: 'casseroles',
+          ar: 'كيلو دجاج سويت أند ساور',
+          en: '1 Kg Sweet & Sour Chicken',
+          unitAr: 'كيلو',
+          unitEn: '1 Kg',
+          price: 550,
+          available: true,
+          bestSeller: false,
+        },
       ]),
     );
 
@@ -155,8 +167,29 @@ describe('storefront', () => {
     expect(screen.getAllByText('أم علي').length).toBeGreaterThan(0);
     expect(screen.getAllByText('كبسة لحم').length).toBeGreaterThan(0);
     expect(screen.getAllByText('350 جنيه').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('650 جنيه').length).toBeGreaterThan(0);
 
     await user.type(screen.getByPlaceholderText(/دوّر على صنف/), 'كبسة');
     expect(screen.getByText(/بيجي معاها دقوس/)).toBeInTheDocument();
+  });
+
+  it('keeps the portions and prices Mariam sent for the new dishes', () => {
+    const byId = new Map(DEFAULT_MENU.map((entry) => [entry.id, entry]));
+
+    expect(byId.get('g12')).toMatchObject({ price: 400, unitAr: 'تكفي فردين' });
+    expect(byId.get('g13')).toMatchObject({ price: null });
+    expect(byId.get('g14')).toMatchObject({ price: 100, unitAr: 'وجبة فردية' });
+    expect(byId.get('c11')).toMatchObject({ price: 650 });
+    expect(byId.get('c14')).toMatchObject({ price: 300, unitAr: 'يكفي فردين' });
+    expect(byId.get('c15')).toMatchObject({ price: 300, unitAr: 'يكفي فردين' });
+    expect(byId.get('c16')).toMatchObject({ price: 400 });
+    expect(byId.get('c17')).toMatchObject({ price: 650, unitAr: 'كيلو' });
+    expect(byId.get('c18')).toMatchObject({ price: 600 });
+    expect(byId.get('c19')).toMatchObject({ price: 100 });
+    expect(byId.get('d2')).toMatchObject({ price: 350, unitAr: 'يكفي فردين' });
+    expect(byId.get('d3')).toMatchObject({ price: 75, unitAr: 'فرد واحد' });
+    expect(byId.get('d4')).toMatchObject({ price: 200 });
+    expect(byId.get('d5')).toMatchObject({ price: 120, unitAr: 'قطعة' });
+    expect(byId.get('d6')).toMatchObject({ price: 800, unitAr: 'تكفي 6 أفراد' });
   });
 });

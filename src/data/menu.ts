@@ -184,6 +184,19 @@ export const DEFAULT_MENU: MenuItem[] = [
     descAr: 'كبسة لحم تكفي فردين وبيجي معاها دقوس.',
     descEn: 'Lamb kabsa for two, served with daqoos on the side.',
   }),
+  item('g13', 'grills', 'ريب آي ستيك', 'Rib Eye Steak', null, 'وجبة', 'Meal', {
+    descAr: 'ريب آي بيجي معاه سماش بوتيتو أو رز أبيض.',
+    descEn: 'Rib eye served with smashed potato or white rice.',
+  }),
+  item(
+    'g14',
+    'grills',
+    'مقلوبة خضار ودجاج',
+    'Vegetable & Chicken Maqluba',
+    100,
+    'وجبة فردية',
+    'Single Meal',
+  ),
 
   item(
     'c1',
@@ -270,7 +283,7 @@ export const DEFAULT_MENU: MenuItem[] = [
     'casseroles',
     'كيلو دجاج سويت أند ساور',
     '1 Kg Sweet & Sour Chicken',
-    550,
+    650,
     'كيلو',
     '1 Kg',
   ),
@@ -284,6 +297,36 @@ export const DEFAULT_MENU: MenuItem[] = [
     'كيلو',
     '1 Kg',
   ),
+  item(
+    'c14',
+    'casseroles',
+    'صينية رقاق باللحمة (تكفي فردين)',
+    'Meat Roqaq Tray (Serves 2)',
+    300,
+    'يكفي فردين',
+    'Serves 2',
+  ),
+  item(
+    'c15',
+    'casseroles',
+    'طاجن مكرونة بشاميل (تكفي فردين)',
+    'Macarona Béchamel (Serves 2)',
+    300,
+    'يكفي فردين',
+    'Serves 2',
+  ),
+  item('c16', 'casseroles', 'رولز مسخن', 'Musakhan Chicken Rolls', 400, 'طبق', 'Platter'),
+  item(
+    'c17',
+    'casseroles',
+    'فراخ دبس الرمان',
+    'Chicken in Pomegranate Molasses',
+    650,
+    'كيلو',
+    '1 Kg',
+  ),
+  item('c18', 'casseroles', 'حمام بالجوز', 'Pigeon with Walnuts', 600, 'وجبة', 'Meal'),
+  item('c19', 'casseroles', 'موغوليان بيف', 'Mongolian Beef', 100, 'وجبة فردية', 'Single Meal'),
 
   item(
     'f1',
@@ -424,4 +467,6 @@ export const DEFAULT_MENU: MenuItem[] = [
   ),
   item('d3', 'desserts', 'أم علي', 'Umm Ali', 75, 'فرد واحد', '1 Person'),
   item('d4', 'desserts', 'إنجلش كيك برتقال', 'Orange English Cake', 200, 'كيكة', 'Cake'),
+  item('d5', 'desserts', 'سينابون', 'Cinnamon Bun', 120, 'قطعة', 'Piece'),
+  item('d6', 'desserts', 'تشيز كيك', 'Cheesecake', 800, 'تكفي 6 أفراد', 'Serves 6'),
 ];
