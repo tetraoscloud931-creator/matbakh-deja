@@ -1,5 +1,5 @@
 {
-  "revision": "2026-12-04T21:53:04.779Z",
+  "revision": "2026-12-04T21:59:41.962Z",
   "changes": [
     {
       "id": "g4",
@@ -104,6 +104,14 @@
     {
       "id": "g11",
       "imageUrl": "/dishes/g11.jpg"
+    },
+    {
+      "id": "g13",
+      "imageUrl": "/dishes/g13.jpg"
+    },
+    {
+      "id": "g14",
+      "imageUrl": "/dishes/g14.jpg"
     }
   ]
 }
