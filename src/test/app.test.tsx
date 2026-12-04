@@ -98,6 +98,23 @@ describe('storefront', () => {
     expect(screen.getByText('أكل لذيذ والخدمة ممتازة')).toBeInTheDocument();
   });
 
+  it('shows payment methods and the Google Maps location section', () => {
+    renderApp();
+
+    expect(screen.getByRole('heading', { name: 'إزاي تدفع طلبك؟' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'إنستا باي' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'الدفع عند الاستلام' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /نسخ رقم إنستا باي/ })).toBeInTheDocument();
+    expect(screen.getAllByText('01038856644').length).toBeGreaterThan(0);
+
+    const map = screen.getByTitle('خريطة موقع مطبخ ديجا على خرائط جوجل');
+    expect(map.tagName).toBe('IFRAME');
+    expect(map).toHaveAttribute('src', expect.stringContaining('google.com/maps/embed'));
+    expect(map).toHaveAttribute('loading', 'lazy');
+    expect(map).toHaveAttribute('allowfullscreen');
+    expect(map).toHaveAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+  });
+
   it('shows the saved WhatsApp contact name in the order card', () => {
     localStorage.setItem(
       'matbakh-deja:v1:contact',

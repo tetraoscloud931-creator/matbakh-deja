@@ -154,6 +154,21 @@ export const TikTokIcon = ({ className }: IconProps) => (
   </Icon>
 );
 
+export const InstaPayIcon = ({ className }: IconProps) => (
+  <Icon className={className}>
+    <rect x="6" y="2" width="12" height="20" rx="2" />
+    <path d="M10 18h4M9 9h6M12 6v6" />
+  </Icon>
+);
+
+export const CashIcon = ({ className }: IconProps) => (
+  <Icon className={className}>
+    <rect x="2" y="6" width="20" height="12" rx="2" />
+    <circle cx="12" cy="12" r="2.5" />
+    <path d="M6 9v.01M18 15v.01" />
+  </Icon>
+);
+
 export const SunIcon = ({ className }: IconProps) => (
   <Icon className={className}>
     <circle cx="12" cy="12" r="4" />

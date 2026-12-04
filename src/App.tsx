@@ -8,7 +8,9 @@ import FloatingCartBar from './components/FloatingCartBar';
 import Footer from './components/Footer';
 import Header from './components/Header';
 import Hero from './components/Hero';
+import LocationSection from './components/LocationSection';
 import MenuSection from './components/MenuSection';
+import PaymentMethodsSection from './components/PaymentMethodsSection';
 import OrderDrawer from './components/OrderDrawer';
 import PinModal from './components/PinModal';
 import ReviewsSection from './components/ReviewsSection';
@@ -126,6 +128,8 @@ export default function App() {
               <FeastsSection />
               <CalculatorSection />
               <CheckoutSection />
+              <PaymentMethodsSection />
+              <LocationSection />
             </main>
             <Footer onSecretTap={openPin} />
             {!drawerOpen && <FloatingCartBar onOpenOrder={openDrawer} />}

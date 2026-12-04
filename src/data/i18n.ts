@@ -146,6 +146,25 @@ const ar = {
   faqTitle: 'أسئلة شائعة',
   orderOver: 'اطلب دلوقتي',
   orderTitle: 'اطلب على واتساب',
+  paymentOver: 'طرق الدفع',
+  paymentTitle: 'إزاي تدفع طلبك؟',
+  paymentDesc:
+    'الدفع متاح بطريقتين: إنستا باي أو الدفع عند الاستلام. اختار الأنسب ليك، والتأكيد النهائي مع مريم على واتساب.',
+  paymentInstapay: 'إنستا باي',
+  paymentInstapayDesc:
+    'حوّل المبلغ على نفس رقم المطبخ على إنستا باي، وابعت صورة التحويل على واتساب.',
+  paymentPhoneLabel: 'رقم إنستا باي',
+  paymentCopy: 'نسخ رقم إنستا باي',
+  paymentCopied: 'تم نسخ رقم إنستا باي',
+  paymentCod: 'الدفع عند الاستلام',
+  paymentCodDesc: 'تدفع كاش للمندوب وقت استلام الطلب. متاح حسب المنطقة، والتأكيد على واتساب.',
+  paymentNote:
+    'الموقع مش بيعالج أي دفع أونلاين. التحويل أو الدفع عند الاستلام بيتأكد مباشرة مع مريم على واتساب قبل تسليم الطلب.',
+  locationOver: 'مكاننا',
+  locationTitle: 'موقع مطبخ ديجا',
+  locationDesc: 'المطبخ في القاهرة الجديدة. الخريطة تحت من خرائط جوجل وتوضح المكان.',
+  locationMapTitle: 'خريطة موقع مطبخ ديجا على خرائط جوجل',
+  locationNote: 'لو محتاج عنوان تفصيلي أو تنسيق استلام، كلمنا على واتساب قبل الطلب.',
   orderDesc:
     'اختار الأصناف من المنيو، اكتب اسمك ومنطقتك وميعاد الاستلام، وهنفتحلك واتساب والطلب مكتوب جاهز. مريم هترد عليك لتأكيد الطلب والتوصيل.',
   copyPhone: 'نسخ الرقم',
@@ -358,6 +377,27 @@ const en: Record<TranslationKey, string> = {
   faqTitle: 'Frequently asked questions',
   orderOver: 'Order now',
   orderTitle: 'Order on WhatsApp',
+  paymentOver: 'Payment',
+  paymentTitle: 'How to pay',
+  paymentDesc:
+    'Two ways to pay: InstaPay or cash on delivery. Pick what suits you — Mariam confirms the final details on WhatsApp.',
+  paymentInstapay: 'InstaPay',
+  paymentInstapayDesc:
+    'Send the amount to the same kitchen number on InstaPay, then share the transfer screenshot on WhatsApp.',
+  paymentPhoneLabel: 'InstaPay number',
+  paymentCopy: 'Copy InstaPay number',
+  paymentCopied: 'InstaPay number copied',
+  paymentCod: 'Cash on delivery',
+  paymentCodDesc:
+    'Pay the courier in cash when you receive your order. Available by area, confirmed on WhatsApp.',
+  paymentNote:
+    'This site does not process online payments. Transfers and cash on delivery are confirmed directly with Mariam on WhatsApp before handover.',
+  locationOver: 'Find us',
+  locationTitle: 'Matbakh Deja location',
+  locationDesc: 'The kitchen is in New Cairo. The Google map below shows the exact spot.',
+  locationMapTitle: 'Map showing the Matbakh Deja location on Google Maps',
+  locationNote:
+    'Need the full address or a pickup arrangement? Message us on WhatsApp before ordering.',
   orderDesc:
     'Pick items from the menu, add your name, area, and pickup date, and we will open WhatsApp with your order ready to send. Mariam will confirm it with you.',
   copyPhone: 'Copy number',
