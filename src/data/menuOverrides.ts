@@ -1,7 +1,8 @@
-// Written by `npm run menu:apply` — this file is the published version of the
-// changes Mariam exported from the local dashboard.
+import overrides from './menuOverrides.json';
 import type { MenuItem } from '../types';
 
-export const MENU_REVISION = '2026-12-04T21:05:00.000Z';
+export const MENU_REVISION: string = overrides.revision;
 
-export const MENU_OVERRIDES: Array<Partial<MenuItem> & { id: string }> = [];
+export const MENU_OVERRIDES = overrides.changes as unknown as Array<
+  Partial<MenuItem> & { id: string }
+>;

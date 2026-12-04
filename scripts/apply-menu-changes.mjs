@@ -26,7 +26,7 @@ try {
 }
 
 const revision = new Date().toISOString();
-const target = await writeMenuOverrides(process.cwd(), changes, revision);
+const { target } = await writeMenuOverrides(process.cwd(), changes, revision);
 
 console.log(`✔ Applied ${changes.length} change(s) to ${target.replace(process.cwd(), '.')}`);
 console.log(`  Revision: ${revision}`);

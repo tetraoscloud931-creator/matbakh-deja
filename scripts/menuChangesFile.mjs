@@ -1,11 +1,18 @@
 import path from 'node:path';
-import { writeFile } from 'node:fs/promises';
-import { format, resolveConfig } from 'prettier';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
 export const CATEGORY_IDS = new Set(['grills', 'casseroles', 'frozen', 'cooking', 'desserts']);
 
+const PHOTO_TYPES = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
+const DATA_URL = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/;
+const MAX_PHOTO_BYTES = 3_000_000;
+
 function fail(message) {
   throw new Error(message);
+}
+
+function overridesPath(root) {
+  return path.join(root, 'src/data/menuOverrides.json');
 }
 
 /** Accepts either the exported `{ changes }` file or a bare array. */
@@ -38,25 +45,62 @@ export function validateMenuChanges(payload) {
   return changes;
 }
 
-export async function writeMenuOverrides(root, changes, revision) {
-  const target = path.join(root, 'src/data/menuOverrides.ts');
-  const source = `// Written by \`npm run menu:apply\` — this file is the published version of the
-// changes Mariam exported from the local dashboard.
-import type { MenuItem } from '../types';
+export function validateMenuPhotos(payload) {
+  const photos = Array.isArray(payload?.photos) ? payload.photos : [];
+  photos.forEach((photo, index) => {
+    const where = `photo #${index + 1}`;
+    if (!photo || typeof photo !== 'object') fail(`${where} is not an object.`);
+    if (typeof photo.id !== 'string' || !/^[a-z0-9-]{1,64}$/i.test(photo.id)) {
+      fail(`${where} has an invalid id.`);
+    }
+    if (typeof photo.dataUrl !== 'string' || !DATA_URL.test(photo.dataUrl)) {
+      fail(`${where} is not a JPG, PNG or WebP data URL.`);
+    }
+    const bytes = Buffer.from(photo.dataUrl.split(',')[1], 'base64').length;
+    if (bytes > MAX_PHOTO_BYTES) fail(`${where} is larger than 3 MB.`);
+  });
+  return photos;
+}
 
-export const MENU_REVISION = ${JSON.stringify(revision)};
+async function readExistingChanges(root) {
+  try {
+    const parsed = JSON.parse(await readFile(overridesPath(root), 'utf8'));
+    return Array.isArray(parsed.changes) ? parsed.changes : [];
+  } catch (error) {
+    if (error.code === 'ENOENT') return [];
+    throw error;
+  }
+}
 
-export const MENU_OVERRIDES: Array<Partial<MenuItem> & { id: string }> = ${JSON.stringify(
-    changes,
-    null,
-    2,
-  )};
-`;
+async function savePhoto(root, photo) {
+  const match = DATA_URL.exec(photo.dataUrl);
+  const extension = PHOTO_TYPES[match[1]];
+  const folder = path.join(root, 'public/dishes');
+  await mkdir(folder, { recursive: true });
+  await writeFile(path.join(folder, `${photo.id}.${extension}`), Buffer.from(match[2], 'base64'));
+  return `/dishes/${photo.id}.${extension}`;
+}
 
-  await writeFile(
-    target,
-    await format(source, { ...(await resolveConfig(target)), parser: 'typescript' }),
-    'utf8',
-  );
-  return target;
+/**
+ * Merges a dashboard save into the published overrides. Exports only contain
+ * items that differ from the published menu, so previously published edits are
+ * kept as-is instead of being replaced.
+ */
+export async function writeMenuOverrides(root, changes, revision, photos = []) {
+  const merged = new Map((await readExistingChanges(root)).map((change) => [change.id, change]));
+
+  for (const change of changes) merged.set(change.id, change);
+
+  const savedPhotos = [];
+  for (const photo of photos) {
+    const imageUrl = await savePhoto(root, photo);
+    const current = merged.get(photo.id) ?? { id: photo.id };
+    merged.set(photo.id, { ...current, imageUrl });
+    savedPhotos.push({ id: photo.id, path: imageUrl });
+  }
+
+  const target = overridesPath(root);
+  const payload = { revision, changes: [...merged.values()] };
+  await writeFile(target, `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
+  return { target, photos: savedPhotos };
 }

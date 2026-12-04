@@ -1,12 +1,16 @@
 import { defineConfig, type Plugin } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
-import { validateMenuChanges, writeMenuOverrides } from './scripts/menuChangesFile.mjs';
+import {
+  validateMenuChanges,
+  validateMenuPhotos,
+  writeMenuOverrides,
+} from './scripts/menuChangesFile.mjs';
 
 /**
- * Lets the local dashboard write straight into `src/data/menuOverrides.ts`.
- * Dev-only: the deployed site is static, so the dashboard falls back to
- * exporting the changes file there.
+ * Lets the local dashboard write straight into `src/data/menuOverrides.json`
+ * and `public/dishes/`. Dev-only: the deployed site is static, so the dashboard
+ * falls back to exporting the changes file there.
  */
 function menuSavePlugin(): Plugin {
   return {
@@ -22,15 +26,24 @@ function menuSavePlugin(): Plugin {
         let body = '';
         request.on('data', (chunk) => {
           body += chunk;
-          if (body.length > 250_000) request.destroy();
+          if (body.length > 8_000_000) request.destroy();
         });
         request.on('end', async () => {
           response.setHeader('content-type', 'application/json; charset=utf-8');
           try {
-            const changes = validateMenuChanges(JSON.parse(body));
+            const payload = JSON.parse(body);
+            const changes = validateMenuChanges(payload);
+            const photos = validateMenuPhotos(payload);
             const revision = new Date().toISOString();
-            await writeMenuOverrides(server.config.root, changes, revision);
-            response.end(JSON.stringify({ ok: true, count: changes.length, revision }));
+            const saved = await writeMenuOverrides(server.config.root, changes, revision, photos);
+            response.end(
+              JSON.stringify({
+                ok: true,
+                count: changes.length,
+                revision,
+                photos: saved.photos,
+              }),
+            );
           } catch (error) {
             response.statusCode = 400;
             const message = error instanceof Error ? error.message : String(error);

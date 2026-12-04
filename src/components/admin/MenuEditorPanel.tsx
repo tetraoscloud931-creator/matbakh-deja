@@ -54,6 +54,17 @@ export default function MenuEditorPanel() {
   const defaultsById = useMemo(() => new Map(DEFAULT_MENU.map((item) => [item.id, item])), []);
   const changes = useMemo(() => collectMenuChanges(menu), [menu]);
   const changedIds = useMemo(() => new Set(changes.map((change) => change.id)), [changes]);
+  const photoDrafts = useMemo(
+    () => menu.filter((item) => item.imageUrl?.startsWith('data:')),
+    [menu],
+  );
+  const hasPendingWork = changes.length > 0 || photoDrafts.length > 0;
+  const pendingLabel = [
+    changes.length ? `${changes.length} تعديل` : '',
+    photoDrafts.length ? `${photoDrafts.length} صورة` : '',
+  ]
+    .filter(Boolean)
+    .join(' · ');
 
   const togglePhotoEditor = (itemId: string) => {
     setPhotoEditorId((current) => (current === itemId ? null : itemId));
@@ -173,20 +184,31 @@ export default function MenuEditorPanel() {
   };
 
   const saveToCode = async () => {
-    if (changes.length === 0) {
+    if (!hasPendingWork) {
       pushToast('مفيش تعديلات جديدة تتحفظ', 'error');
       return;
     }
     setSavingToCode(true);
     try {
+      const photos = photoDrafts.map((item) => ({
+        id: item.id,
+        dataUrl: item.imageUrl as string,
+      }));
       const response = await fetch('/__menu/save', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: exportPayload(),
+        body: JSON.stringify({ exportedAt: new Date().toISOString(), changes, photos }),
       });
-      const result = (await response.json()) as { ok?: boolean; error?: string };
+      const result = (await response.json()) as {
+        ok?: boolean;
+        error?: string;
+        photos?: { id: string; path: string }[];
+      };
       if (!response.ok || !result.ok) throw new Error(result.error ?? 'save failed');
-      pushToast('تم حفظ التعديلات في كود الموقع ✓');
+      for (const photo of result.photos ?? []) {
+        updateMenuItem(photo.id, { imageUrl: photo.path });
+      }
+      pushToast('تم حفظ التعديلات والصور في كود الموقع ✓');
     } catch {
       pushToast('الحفظ المباشر شغال على النسخة المحلية بس — نزّلي الملف وابعتهولنا', 'error');
     } finally {
@@ -215,11 +237,12 @@ export default function MenuEditorPanel() {
             <p className="mt-2 text-xs leading-6 text-cream-200/80">
               عدّلي اسم أي صنف أو سعره أو وصف الوحدة، والتعديل بيتحفظ على الجهاز ده وبيظهر فوراً في
               المنيو عندك. على النسخة المحلية اضغطي «حفظ في الكود» والتعديل بيتكتب في ملف المصدر على
-              طول. على الموقع المنشور نزّلي ملف التعديلات وابعتهولنا عشان نرفعه.
+              طول، والصور اللي رفعتيها بتترفع معاه كملفات في الموقع. على الموقع المنشور نزّلي ملف
+              التعديلات وابعتهولنا عشان نرفعه.
             </p>
           </div>
           <span className="rounded-full bg-espresso-950/60 px-3 py-1.5 text-[11px] font-extrabold text-gold-300">
-            {changes.length === 0 ? 'مفيش تعديلات' : `${changes.length} تعديل محفوظ محلياً`}
+            {hasPendingWork ? `${pendingLabel} محفوظ محلياً` : 'مفيش تعديلات'}
           </span>
         </div>
 
@@ -228,7 +251,7 @@ export default function MenuEditorPanel() {
             <button
               type="button"
               onClick={saveToCode}
-              disabled={changes.length === 0 || savingToCode}
+              disabled={!hasPendingWork || savingToCode}
               className="primary-btn disabled:cursor-not-allowed disabled:opacity-40"
             >
               {savingToCode ? 'بنحفظ…' : 'حفظ في الكود'}

@@ -1,0 +1,109 @@
+{
+  "revision": "2026-12-04T21:53:04.779Z",
+  "changes": [
+    {
+      "id": "g4",
+      "category": "grills",
+      "ar": "نص فرخة تكا على الفحم + أرز بسمتي",
+      "en": "Half Charcoal Tikka Chicken + Basmati Rice",
+      "price": 570,
+      "unitAr": "وجبة",
+      "unitEn": "Platter",
+      "available": true,
+      "bestSeller": false,
+      "imageUrl": "/dishes/g4.jpg"
+    },
+    {
+      "id": "g5",
+      "category": "grills",
+      "ar": "فرخة مشوية مندي + أرز بسمتي",
+      "en": "Whole Roasted Mandi Chicken + Basmati Rice",
+      "price": 970,
+      "unitAr": "تكفي 4 أفراد",
+      "unitEn": "Serves 4",
+      "available": true,
+      "bestSeller": true,
+      "imageUrl": "/dishes/g5.jpg"
+    },
+    {
+      "id": "g6",
+      "category": "grills",
+      "ar": "فرخة تكا على الفحم",
+      "en": "Whole Charcoal Tikka Chicken",
+      "price": 970,
+      "unitAr": "فرخة كاملة",
+      "unitEn": "Whole Chicken",
+      "available": true,
+      "bestSeller": false,
+      "imageUrl": "/dishes/g6.jpg"
+    },
+    {
+      "id": "g7",
+      "category": "grills",
+      "ar": "كيلو كفتة حاتي مشوية بالفرن",
+      "en": "1 Kg Oven-Roasted Hati Kofta",
+      "price": 650,
+      "unitAr": "كيلو",
+      "unitEn": "1 Kg",
+      "available": true,
+      "bestSeller": false,
+      "imageUrl": "/dishes/g7.jpg"
+    },
+    {
+      "id": "g8",
+      "category": "grills",
+      "ar": "كيلو كفتة حاتي على الفحم",
+      "en": "1 Kg Charcoal-Grilled Hati Kofta",
+      "price": 750,
+      "unitAr": "كيلو",
+      "unitEn": "1 Kg",
+      "available": true,
+      "bestSeller": false,
+      "imageUrl": "/dishes/g8.jpg"
+    },
+    {
+      "id": "g9",
+      "category": "grills",
+      "ar": "رغيف حواوشي + طحينة",
+      "en": "Hawawshi Loaf + Tahini",
+      "price": 120,
+      "unitAr": "رغيف",
+      "unitEn": "1 Loaf",
+      "available": true,
+      "bestSeller": false,
+      "imageUrl": "/dishes/g9.jpg"
+    },
+    {
+      "id": "g12",
+      "category": "grills",
+      "ar": "كبسة لحم",
+      "en": "Lamb Kabsa",
+      "price": 700,
+      "unitAr": "تكفي فردين",
+      "unitEn": "Serves 2",
+      "available": true,
+      "bestSeller": false,
+      "imageUrl": "/dishes/g12.jpg"
+    },
+    {
+      "id": "g1",
+      "imageUrl": "/dishes/g1.jpg"
+    },
+    {
+      "id": "g2",
+      "imageUrl": "/dishes/g2.jpg"
+    },
+    {
+      "id": "g3",
+      "imageUrl": "/dishes/g3.jpg"
+    },
+    {
+      "id": "g10",
+      "imageUrl": "/dishes/g10.jpg"
+    },
+    {
+      "id": "g11",
+      "imageUrl": "/dishes/g11.jpg"
+    }
+  ]
+}

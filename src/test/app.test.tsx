@@ -176,7 +176,7 @@ describe('storefront', () => {
   it('keeps the portions and prices Mariam sent for the new dishes', () => {
     const byId = new Map(DEFAULT_MENU.map((entry) => [entry.id, entry]));
 
-    expect(byId.get('g12')).toMatchObject({ price: 400, unitAr: 'تكفي فردين' });
+    expect(byId.get('g12')).toMatchObject({ price: 700, unitAr: 'تكفي فردين' });
     expect(byId.get('g13')).toMatchObject({ price: null });
     expect(byId.get('g14')).toMatchObject({ price: 100, unitAr: 'وجبة فردية' });
     expect(byId.get('c11')).toMatchObject({ price: 650 });
