@@ -1,5 +1,5 @@
 {
-  "revision": "2026-12-04T21:59:41.962Z",
+  "revision": "2026-12-05T20:15:58.282Z",
   "changes": [
     {
       "id": "g4",
@@ -112,6 +112,98 @@
     {
       "id": "g14",
       "imageUrl": "/dishes/g14.jpg"
+    },
+    {
+      "id": "c18",
+      "category": "casseroles",
+      "ar": "جوز حمام",
+      "en": "Pigeon with Walnuts",
+      "price": 600,
+      "unitAr": "وجبة",
+      "unitEn": "Meal",
+      "available": true,
+      "bestSeller": false,
+      "imageUrl": "/dishes/c18.jpg"
+    },
+    {
+      "id": "c19",
+      "category": "casseroles",
+      "ar": "موغوليان بيف",
+      "en": "Mongolian Beef",
+      "price": 700,
+      "unitAr": "وجبة فردية",
+      "unitEn": "Single Meal",
+      "available": true,
+      "bestSeller": false,
+      "imageUrl": "/dishes/c19.jpg"
+    },
+    {
+      "id": "c1",
+      "imageUrl": "/dishes/c1.jpg"
+    },
+    {
+      "id": "c2",
+      "imageUrl": "/dishes/c2.jpg"
+    },
+    {
+      "id": "c3",
+      "imageUrl": "/dishes/c3.jpg"
+    },
+    {
+      "id": "c4",
+      "imageUrl": "/dishes/c4.jpg"
+    },
+    {
+      "id": "c5",
+      "imageUrl": "/dishes/c5.jpg"
+    },
+    {
+      "id": "c6",
+      "imageUrl": "/dishes/c6.jpg"
+    },
+    {
+      "id": "c7",
+      "imageUrl": "/dishes/c7.jpg"
+    },
+    {
+      "id": "c8",
+      "imageUrl": "/dishes/c8.jpg"
+    },
+    {
+      "id": "c9",
+      "imageUrl": "/dishes/c9.jpg"
+    },
+    {
+      "id": "c10",
+      "imageUrl": "/dishes/c10.jpg"
+    },
+    {
+      "id": "c11",
+      "imageUrl": "/dishes/c11.jpg"
+    },
+    {
+      "id": "c12",
+      "imageUrl": "/dishes/c12.jpg"
+    },
+    {
+      "id": "c13",
+      "imageUrl": "/dishes/c13.jpg"
+    },
+    {
+      "id": "c14",
+      "imageUrl": "/dishes/c14.jpg"
+    },
+    {
+      "id": "c15",
+      "imageUrl": "/dishes/c15.jpg"
+    },
+    {
+      "id": "c16",
+      "imageUrl": "/dishes/c16.jpg"
+    },
+    {
+      "id": "c17",
+      "imageUrl": "/dishes/c17.jpg"
     }
   ]
 }

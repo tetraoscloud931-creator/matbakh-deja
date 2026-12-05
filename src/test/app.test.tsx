@@ -185,7 +185,7 @@ describe('storefront', () => {
     expect(byId.get('c16')).toMatchObject({ price: 400 });
     expect(byId.get('c17')).toMatchObject({ price: 650, unitAr: 'كيلو' });
     expect(byId.get('c18')).toMatchObject({ price: 600 });
-    expect(byId.get('c19')).toMatchObject({ price: 100 });
+    expect(byId.get('c19')).toMatchObject({ price: 700 });
     expect(byId.get('d2')).toMatchObject({ price: 350, unitAr: 'يكفي فردين' });
     expect(byId.get('d3')).toMatchObject({ price: 75, unitAr: 'فرد واحد' });
     expect(byId.get('d4')).toMatchObject({ price: 200 });
