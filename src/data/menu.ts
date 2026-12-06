@@ -18,8 +18,8 @@ export const CATEGORIES: Category[] = [
   },
   {
     id: 'frozen',
-    ar: 'المجمدات والتتبيلات الجاهزة',
-    en: 'Frozen & Marinated Ready-to-Cook',
+    ar: 'التتبيلات الجاهزة',
+    en: 'Marinated Ready-to-Cook',
     descAr: 'لحوم بلدي ودجاج فريش متبلة ومجهزة على التسوية مباشرة.',
     descEn: 'Baladi meats and fresh chicken, pre-marinated and ready to cook.',
   },
