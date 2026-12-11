@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Night palette: the original espresso-and-gold storefront. -->
+    <color name="app_bg">#120B07</color>
+    <color name="app_bg_center">#1C110A</color>
+    <color name="app_bg_deep">#0D0704</color>
+    <color name="surface">#1C110A</color>
+    <color name="surface_alt">#27170E</color>
+    <color name="surface_warm">#2B1A0F</color>
+    <color name="on_surface">#FDF3E4</color>
+    <color name="on_surface_soft">#F0DDBD</color>
+    <color name="on_surface_muted">#D8BB92</color>
+    <color name="on_gold">#120B07</color>
+    <color name="gold">#EABF6A</color>
+    <color name="gold_accent">#F5D89A</color>
+    <color name="gold_deep">#CF933D</color>
+    <color name="gold_wash">#33EABF6A</color>
+    <color name="outline">#33F0DDBD</color>
+    <color name="outline_faint">#1AF0DDBD</color>
+    <color name="field_bg">#352114</color>
+    <color name="surface_glass">#CC27170E</color>
+    <color name="nav_bg">#1C110A</color>
+    <color name="nav_shadow">#66000000</color>
+    <color name="hero_start">#352114</color>
+    <color name="hero_center">#27170E</color>
+    <color name="hero_end">#1C110A</color>
+    <color name="card_start">#CC27170E</color>
+    <color name="card_end">#1C110A</color>
+    <color name="success">#6EE7B7</color>
+    <color name="on_success">#120B07</color>
+    <color name="success_wash">#1F34D399</color>
+    <color name="danger">#FCA5A5</color>
+    <color name="danger_wash">#1FF87171</color>
+    <color name="toast_bg">#2B1A0F</color>
+    <color name="toast_text">#FFFAF1</color>
+    <color name="scrim">#99000000</color>
+</resources>

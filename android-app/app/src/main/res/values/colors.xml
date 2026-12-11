@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fixed brand palette (splash, launcher, WhatsApp mark). -->
+    <color name="espresso_950">#120B07</color>
+    <color name="espresso_900">#1C110A</color>
+    <color name="espresso_850">#27170E</color>
+    <color name="espresso_800">#352114</color>
+    <color name="espresso_700">#4A2F1D</color>
+    <color name="cream_50">#FFFAF1</color>
+    <color name="cream_100">#FDF3E4</color>
+    <color name="cream_200">#F0DDBD</color>
+    <color name="cream_300">#D8BB92</color>
+    <color name="gold_300">#F5D89A</color>
+    <color name="gold_400">#EABF6A</color>
+    <color name="gold_500">#CF933D</color>
+    <color name="gold_600">#A66A24</color>
+    <color name="emerald_300">#6EE7B7</color>
+    <color name="emerald_400">#34D399</color>
+    <color name="emerald_500">#10B981</color>
+    <color name="red_300">#FCA5A5</color>
+    <color name="red_400">#F87171</color>
+
+    <!-- Day palette: warm paper, espresso ink, brass accent. Layered tones keep
+         the light theme from reading as flat white. -->
+    <color name="app_bg">#F7EFE3</color>
+    <color name="app_bg_center">#FFF9EF</color>
+    <color name="app_bg_deep">#F3E5D0</color>
+    <color name="surface">#FFFDF9</color>
+    <color name="surface_alt">#F4E7D3</color>
+    <color name="surface_warm">#FBF2E2</color>
+    <color name="on_surface">#241710</color>
+    <color name="on_surface_soft">#4C3A2C</color>
+    <color name="on_surface_muted">#836D57</color>
+    <color name="on_gold">#2A1A0C</color>
+    <color name="gold">#C08A34</color>
+    <color name="gold_accent">#9A6418</color>
+    <color name="gold_deep">#7C5114</color>
+    <color name="gold_wash">#F8E7C6</color>
+    <color name="outline">#E2CFB2</color>
+    <color name="outline_faint">#EEE1CC</color>
+    <color name="field_bg">#FFFDF9</color>
+    <color name="surface_glass">#FFFDF9</color>
+    <color name="nav_bg">#FFFCF6</color>
+    <color name="nav_shadow">#1F5A3C1E</color>
+    <color name="hero_start">#FBE7C6</color>
+    <color name="hero_center">#F6D9AC</color>
+    <color name="hero_end">#EFC88C</color>
+    <color name="card_start">#FFFDF9</color>
+    <color name="card_end">#F7EAD8</color>
+    <color name="success">#1B7A50</color>
+    <color name="on_success">#FFFFFF</color>
+    <color name="success_wash">#E2F4EA</color>
+    <color name="danger">#B3402E</color>
+    <color name="danger_wash">#FBE6E2</color>
+    <color name="toast_bg">#241710</color>
+    <color name="toast_text">#FDF3E4</color>
+    <color name="scrim">#99000000</color>
+
+    <!-- Target canvases for the circular theme wipe (kept theme-independent). -->
+    <color name="theme_target_light">#F7EFE3</color>
+    <color name="theme_target_dark">#120B07</color>
+</resources>

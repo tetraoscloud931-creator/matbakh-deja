@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/splash_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_splash_ambient"
+    android:fitsSystemWindows="true">
+
+    <View
+        android:id="@+id/splash_ring_one"
+        android:layout_width="150dp"
+        android:layout_height="150dp"
+        android:layout_gravity="center"
+        android:background="@drawable/bg_splash_ring_gold" />
+
+    <View
+        android:id="@+id/splash_ring_two"
+        android:layout_width="150dp"
+        android:layout_height="150dp"
+        android:layout_gravity="center"
+        android:background="@drawable/bg_splash_ring_cream" />
+
+    <View
+        android:id="@+id/splash_ring_three"
+        android:layout_width="150dp"
+        android:layout_height="150dp"
+        android:layout_gravity="center"
+        android:background="@drawable/bg_splash_ring_emerald" />
+
+    <FrameLayout
+        android:id="@+id/splash_particles"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipChildren="false" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingStart="30dp"
+        android:paddingEnd="30dp">
+
+        <FrameLayout
+            android:id="@+id/splash_logo"
+            android:layout_width="118dp"
+            android:layout_height="118dp"
+            android:background="@drawable/bg_splash_logo"
+            android:elevation="8dp">
+
+            <ImageView
+                android:layout_width="58dp"
+                android:layout_height="58dp"
+                android:layout_gravity="center"
+                android:contentDescription="@string/cd_logo"
+                android:src="@drawable/ic_pot" />
+
+            <View
+                android:layout_width="7dp"
+                android:layout_height="7dp"
+                android:layout_gravity="top|start"
+                android:layout_marginStart="26dp"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_dot_gold" />
+
+            <View
+                android:layout_width="5dp"
+                android:layout_height="5dp"
+                android:layout_gravity="top|end"
+                android:layout_marginTop="34dp"
+                android:layout_marginEnd="18dp"
+                android:background="@drawable/bg_dot_cream" />
+
+            <View
+                android:layout_width="5dp"
+                android:layout_height="5dp"
+                android:layout_gravity="bottom|start"
+                android:layout_marginStart="32dp"
+                android:layout_marginBottom="20dp"
+                android:background="@drawable/bg_dot_emerald" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/splash_overline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:fontFamily="@font/cairo"
+            android:letterSpacing="0.34"
+            android:text="@string/hero_badge"
+            android:textColor="@color/gold_400"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/splash_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:fontFamily="@font/playfair"
+            android:gravity="center"
+            android:text="@string/app_name"
+            android:textColor="@color/cream_50"
+            android:textSize="44sp" />
+
+        <TextView
+            android:id="@+id/splash_tagline"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:fontFamily="@font/cairo"
+            android:gravity="center"
+            android:lineSpacingMultiplier="1.5"
+            android:maxWidth="340dp"
+            android:text="@string/splash_tagline"
+            android:textColor="#BFF0DDBD"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/splash_skip"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="30dp"
+            android:background="@drawable/bg_splash_skip"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="@font/cairo"
+            android:paddingStart="24dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="24dp"
+            android:paddingBottom="10dp"
+            android:text="@string/splash_skip"
+            android:textColor="@color/cream_200"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+</FrameLayout>
