@@ -49,3 +49,4 @@ src/
 
 - Prices and availability edited in the dashboard are stored in this browser only. To publish them to every visitor, connect the `matbakh-deja:v1:*` localStorage records to a backend when one is introduced.
 - Orders open WhatsApp with a ready-to-send message. Delivery and payment are confirmed with Mariam in the chat.
+
